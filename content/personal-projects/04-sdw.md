@@ -4,6 +4,7 @@ slug: "stardew-calculator"
 order: 4
 category: "Tools"
 tags: ["Product", "Data"]
+image: "/images/personal/stardew-calculator/national-gallery-of-art-sMRvotSDoew-unsplash.jpg"
 imageLabel: "Stardew Calculator"
 ---
 

@@ -4,6 +4,7 @@ slug: "satisfactory-factory-planning"
 order: 5
 category: "Systems"
 tags: ["Systems", "For Science"]
+image: "/images/personal/satisfactory-factory-planning/the-metropolitan-museum-of-art--FuddVrNMgw-unsplash.jpg"
 imageLabel: "Factory Plans"
 ---
 
