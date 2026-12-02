@@ -4,6 +4,7 @@ slug: "pan-de-jamon"
 order: 2
 category: "Branding"
 tags: ["Branding", "Packaging"]
+image: "/images/personal/pan-de-jamon/the-metropolitan-museum-of-art-lYBY8pUS0Aw-unsplash.jpg"
 imageLabel: "Pan de Jamón"
 ---
 

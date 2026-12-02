@@ -4,6 +4,7 @@ slug: "phoenix-home"
 order: 3
 category: "Spaces"
 tags: ["Interior", "Landscape"]
+image: "/images/personal/phoenix-home/the-new-york-public-library-WEu6wWC65Hw-unsplash.jpg"
 imageLabel: "A Phoenix Home"
 ---
 

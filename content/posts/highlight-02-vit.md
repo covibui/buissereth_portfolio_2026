@@ -8,6 +8,8 @@ summary: "Having fixed a practice that grew without a system, the same founder i
 order: 2
 featured: true
 coverLabel: "Vitality"
+cover: "/images/work/vitality/birmingham-museums-trust-6LvY8jlYlBs-unsplash.jpg"
+coverAlt: "Oil landscape: a rocky stream running through a dense, sunlit wooded gorge."
 liveUrl: ""
 ---
 
