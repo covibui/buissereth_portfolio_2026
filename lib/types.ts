@@ -158,7 +158,12 @@ export interface ResumeRole {
   title: string;
   company: string;
   dates: string;
-  blurb: string;
+  bullets: string[];
+}
+
+export interface ResumeSkillGroup {
+  label: string;
+  items: string[];
 }
 
 export interface ResumeEducationItem {
@@ -180,8 +185,7 @@ export interface ResumeFrontmatter {
   downloadCtaLabel: string;
   downloadHref: string;
   contact: ResumeContact;
-  focus: string[];
-  tools: string[];
+  skills: ResumeSkillGroup[];
   roles: ResumeRole[];
   education: ResumeEducationItem[];
 }

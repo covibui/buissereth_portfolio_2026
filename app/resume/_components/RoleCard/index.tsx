@@ -9,7 +9,11 @@ export default function RoleCard({ role }: { role: ResumeRole }) {
         <span className={`text-meta ${styles.dates}`}>{role.dates}</span>
       </div>
       <p className={`text-label ${styles.company}`}>{role.company}</p>
-      <p className={`text-body ${styles.blurb}`}>{role.blurb}</p>
+      <ul className={`text-body ${styles.bullets}`}>
+        {role.bullets.map((bullet) => (
+          <li key={bullet}>{bullet}</li>
+        ))}
+      </ul>
     </div>
   );
 }

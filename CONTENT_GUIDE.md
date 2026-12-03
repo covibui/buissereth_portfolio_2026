@@ -91,15 +91,14 @@ This page is *not* a `PageFrontmatter` — it's almost entirely structured data,
 | `eyebrow` | `string` | ✅ | — | e.g. "Curriculum Vitae". |
 | `name` | `string` | ✅ | — | Large `<h1>` name. |
 | `downloadCtaLabel` | `string` | ✅ | — | Label for the "Download PDF" pill button. |
-| `downloadHref` | `string` | ✅ | — | Link/path to an actual PDF once one exists (`#` until then). |
+| `downloadHref` | `string` | ✅ | — | Link/path to the PDF in `public/` (e.g. `/Brianna_Buissereth_Resume.pdf`). |
 | `contact.email` | `string` | ✅ | — | — |
 | `contact.phone` | `string` | optional | — | — |
 | `contact.location` | `string` | optional | — | — |
 | `contact.note` | `string` | optional | — | e.g. "Open to relocating". |
-| `focus` | `string[]` | ✅ | — | Sidebar "Focus" list. |
-| `tools` | `string[]` | ✅ | — | Sidebar "Tools" list. |
-| `roles` | `{ title, company, dates, blurb }[]` | ✅ | — | Experience section, in display order. |
-| `education` | `{ title, place, year }[]` | ✅ | — | Education & Recognition section, in display order. |
+| `skills` | `{ label, items }[]` | ✅ | — | Sidebar skill groups (UX, Tools, …), one list per group, in display order. |
+| `roles` | `{ title, company, dates, bullets }[]` | ✅ | — | Experience section, in display order; `bullets` is a list of accomplishment lines. |
+| `education` | `{ title, place, year }[]` | ✅ | — | Education & Affiliations section, in display order. |
 
 The Markdown **body** is the one-paragraph professional summary shown under the name.
 
