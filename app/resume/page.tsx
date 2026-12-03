@@ -45,8 +45,9 @@ export default async function ResumePage() {
       <section className={styles.content}>
         <aside className={styles.sidebar}>
           <SidebarSection label="Contact" items={contactItems} />
-          <SidebarSection label="Focus" items={frontmatter.focus} />
-          <SidebarSection label="Tools" items={frontmatter.tools} />
+          {frontmatter.skills.map((group) => (
+            <SidebarSection key={group.label} label={group.label} items={group.items} />
+          ))}
         </aside>
 
         <div className={styles.main}>
@@ -55,7 +56,7 @@ export default async function ResumePage() {
             <RoleCard key={`${role.company}-${role.dates}`} role={role} />
           ))}
 
-          <h2 className={`text-label ${styles.sectionTitle} ${styles.sectionTitleSpaced}`}>Education &amp; Recognition</h2>
+          <h2 className={`text-label ${styles.sectionTitle} ${styles.sectionTitleSpaced}`}>Education &amp; Affiliations</h2>
           {frontmatter.education.map((item) => (
             <EducationRow key={item.title} item={item} />
           ))}
