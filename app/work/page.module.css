@@ -11,14 +11,11 @@
 .archive {
   max-width: var(--container);
   margin: 0 auto;
-  padding: var(--space-96) var(--gutter) clamp(24px, 3vw, 40px);
+  padding: var(--space-128) var(--gutter) var(--space-40);
 }
 
 .sectionHeader {
-  display: flex;
-  justify-content: space-between;
   color: var(--muted);
-  letter-spacing: 0.18em;
   border-bottom: 1px solid var(--ink);
   padding-bottom: var(--space-16);
 }

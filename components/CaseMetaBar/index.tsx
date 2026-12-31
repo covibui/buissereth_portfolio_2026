@@ -13,7 +13,7 @@ export default function CaseMetaBar({ frontmatter }: { frontmatter: PostFrontmat
       {items.map((item) => (
         <div key={item.label}>
           <dt className={`text-label ${styles.label}`}>{item.label}</dt>
-          <dd className={styles.value}>{item.value}</dd>
+          <dd className="text-body">{item.value}</dd>
         </div>
       ))}
     </dl>

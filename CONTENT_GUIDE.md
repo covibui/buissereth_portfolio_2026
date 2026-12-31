@@ -67,7 +67,7 @@ content/
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `featuredLabel` | `string` | ✅ | — | Heading above the featured-cases strip (e.g. "Featured Cases"). |
-| `featuredCta` | `{ label, href }` | ✅ | — | Link next to that heading (e.g. "See selected work →" → `/work`). |
+| `featuredCta` | `{ label, href }` | ✅ | — | Link next to that heading (e.g. "See selected work" → `/work`; the arrow is added for you). |
 | `archiveTeaserHeadline` | `string` | ✅ | — | Headline in the closing "browse the archive" strip. |
 | `archiveTeaserCta` | `{ label, href }` | ✅ | — | CTA link in that strip (typically `/work`). |
 
@@ -115,11 +115,9 @@ One file per work case study. The route `/work/<filename-without-extension>` is 
 | `summary` | `string` | ✅ | — | One-line summary shown in list/card views and as the case detail page's sub-headline. |
 | `order` | `number` | ✅ | — | Sort order and the "01 —" style index number. Must be unique. |
 | `featured` | `boolean` | ✅ | — | `true` → shown in the "Live & Ongoing" featured strip (Home + top of Work index). `false` → compact archive row. |
-| `coverLabel` | `string` | optional | case title | Caption on the placeholder image box until a real cover photo exists. |
-| `gallery` | `string[]` | optional | — | Filenames to drop into `public/images/work/<slug>/` once real photos exist. Until then, each entry renders one placeholder "Artifact" box on the case detail page — the array length is what matters today, the filenames are for later. |
 | `liveUrl` | `string` | optional | — | Link to a live version of the project, if public. |
 | `pullQuote` | `string` | optional | — | Rendered as a large pull-quote near the top of the case detail page. Omit rather than inventing one — see the note on honesty below. |
-| `outcomes` | `{ label, description }[]` | optional | — | The dark "What changed" stat-style grid at the bottom of a case detail page. Keep `label` short (2–3 words) and `description` qualitative — no invented numbers (see below). |
+| `outcomes` | `{ label, description }[]` | optional | — | The "What changed" rows at the bottom of a case detail page. Keep `label` short (2–3 words) and `description` qualitative — no invented numbers (see below). |
 
 Body sections are conventionally `## Problem`, `## Approach`, `## Outcome` (see any file in `content/posts/` for the pattern), but any Markdown works — headings, paragraphs, blockquotes, lists, and links are all rendered.
 
@@ -135,7 +133,6 @@ One file per personal project on `/personal`. Unlike posts, these don't get indi
 | `order` | `number` | ✅ | — | Sort order and the "01 —" index number. Must be unique. |
 | `category` | `string` | ✅ | — | Short category shown next to the index number (e.g. "Cooking"). |
 | `tags` | `string[]` | ✅ | — | Pill tags under the description. The literal tag `"Live"` renders in the accent color; every other tag renders in the default muted style. |
-| `imageLabel` | `string` | ✅ | — | Caption on the placeholder image box. |
 | `liveUrl` | `string` | optional | — | Link to the live project, if public. |
 
 The Markdown body is the one-paragraph project description.

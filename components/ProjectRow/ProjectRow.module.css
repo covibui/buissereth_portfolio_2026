@@ -1,84 +1,70 @@
+/* The visual spans both text rows, so the heading and copy stack beside it. */
 .project {
-  display: flex;
-  gap: var(--space-48);
-  align-items: center;
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-24) var(--space-64);
 }
 
-/* Reverse image/text order from the parent alone — no per-child order. */
 .reversed {
-  flex-direction: row-reverse;
+  grid-template-columns: 5fr 7fr;
 }
 
-.imageWrap {
-  flex: 1 1 0;
-  aspect-ratio: 5 / 4;
-  background: var(--hairline);
-  border: 1px solid var(--hairline);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Placeholder art fills the block; object-fit keeps it cropped to the frame. */
-.image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.visual {
   display: block;
+  grid-row: 1 / span 2;
+  min-width: 0;
+  color: inherit;
 }
 
-/* Bottom scrim keeps the caption legible over lighter artwork. */
-.imageWrap::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0) 42%);
-  pointer-events: none;
+.reversed .visual {
+  grid-column: 2;
 }
 
+/* No art: the title takes the wide column and the copy sits beside it. */
+.typeOnly {
+  grid-template-columns: 7fr 5fr;
+  grid-template-rows: auto;
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-24);
+}
+
+.heading,
 .content {
-  flex: 1 1 0;
+  min-width: 0;
 }
 
-.imageLabel {
-  position: absolute;
-  z-index: 1;
-  bottom: var(--space-16);
-  left: var(--space-16);
-  color: #fff;
-  letter-spacing: 0.18em;
+.image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top;
 }
 
 .index {
-  color: var(--accent);
-  display: block;
+  color: var(--muted);
   margin-bottom: var(--space-16);
-}
-
-.title {
-  margin-bottom: var(--space-20);
 }
 
 .desc :global(p) {
   font-family: var(--font-serif);
-  font-size: 18px;
-  line-height: 1.58;
+  font-size: var(--type-body);
+  line-height: var(--lead-body);
   color: var(--muted);
   margin-bottom: var(--space-24);
-  max-width: 46ch;
   text-wrap: pretty;
 }
 
 .tags {
   display: flex;
-  gap: var(--space-8);
   flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-bottom: var(--space-32);
 }
 
 .titleLink {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
   transition: color 0.15s ease;
 }
 
@@ -87,31 +73,17 @@
   color: var(--accent);
 }
 
-/* Only rendered for projects with a case page. Sans caps in accent, matching
-   the design's "Read the case →" on the Personal index. */
-.cta {
-  display: inline-block;
-  margin-top: var(--space-20);
-  text-decoration: none;
-  font-family: var(--font-sans);
-  font-size: 10.5px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--accent);
-  transition: color 0.15s ease;
-}
-
-.cta:hover,
-.cta:focus-visible {
-  color: var(--ink);
-}
-
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .project,
-  .reversed {
-    flex-direction: column;
-    gap: var(--space-24);
-    align-items: stretch;
+  .reversed,
+  .typeOnly {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .visual,
+  .reversed .visual {
+    grid-row: auto;
+    grid-column: auto;
   }
 }

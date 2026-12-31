@@ -13,16 +13,14 @@ import styles from "./SafePassageCase.module.css";
    one of those breakpoints is a plain media query here, so this stays a server
    component. The design's momentsGround="ink" and showDeck=true defaults are baked in.
 
-   Images live in /public/images/work/dine-safe-passage/. An Exhibit with src: null
-   falls back to the project's standard labeled placeholder frame, so a missing
-   export degrades to a caption rather than a broken image. */
+   Images live in /public/images/work/dine-safe-passage/. */
 
 const IMG_DIR = "/images/work/dine-safe-passage";
 
 interface Exhibit {
-  src: string | null;
+  src: string;
   alt: string;
-  /** Caption shown under the frame, and inside it while the art is still a placeholder. */
+  /** Caption shown under the frame. */
   label: string;
 }
 
@@ -111,16 +109,8 @@ const moments = [
   },
 ];
 
-/** An exhibit frame: the real image once exported, otherwise a labeled placeholder. */
 function ExhibitFrame({ exhibit, className }: { exhibit: Exhibit; className?: string }) {
-  if (exhibit.src) {
-    return <img src={exhibit.src} alt={exhibit.alt} loading="lazy" decoding="async" className={className ?? styles.exhibitImg} />;
-  }
-  return (
-    <div className={styles.exhibitPlaceholder} role="img" aria-label={exhibit.alt}>
-      <span className={styles.exhibitPlaceholderLabel}>{exhibit.label}</span>
-    </div>
-  );
+  return <img src={exhibit.src} alt={exhibit.alt} loading="lazy" decoding="async" className={className ?? styles.exhibitImg} />;
 }
 
 export default function SafePassageCase() {
@@ -142,7 +132,7 @@ export default function SafePassageCase() {
               <div className={styles.coverImage}>
                 <ExhibitFrame
                   exhibit={{
-                    src: `${IMG_DIR}/dsp-00-hero.png`,
+                    src: `${IMG_DIR}/dsp-00-hero.jpg`,
                     alt: "Black-and-white photograph: a group crouched over someone on the ground at a trailside, one person supporting their head.",
                     label: "Lead image",
                   }}
@@ -203,7 +193,7 @@ export default function SafePassageCase() {
           </div>
         </section>
 
-        {/* 4 · The reframe — full-bleed band 1 of 2. */}
+        {/* 4 · The reframe — a statement on paper. */}
         <section>
           <div className={styles.band}>
             <blockquote className={styles.bandQuote}>
@@ -418,7 +408,7 @@ export default function SafePassageCase() {
             </div>
           </div>
 
-          {/* Key design moments — full-bleed band 2 of 2 */}
+          {/* Key design moments — the one full-bleed band */}
           <div className={styles.momentsBand}>
             <div className={styles.momentsInner}>
               <p className={styles.eyebrow}>Key design moments</p>

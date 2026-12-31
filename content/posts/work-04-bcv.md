@@ -7,8 +7,6 @@ disciplines: ["Financial Services", "Product Vision"]
 summary: "A forward-looking vision for branch-to-customer communication — closing the gap between what the bank's systems were built to send and what customers needed to hear, and when."
 order: 7
 featured: false
-coverLabel: "Branch Communication Vision"
-gallery: ["finance-3screen.jpg"]
 ---
 
 ## Problem

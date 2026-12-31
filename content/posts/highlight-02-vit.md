@@ -7,9 +7,6 @@ disciplines: ["Brand & Product Vision"]
 summary: "Having fixed a practice that grew without a system, the same founder is building the next venture the opposite way — brand, product, and operating model framed before launch, not after."
 order: 2
 featured: true
-coverLabel: "Vitality"
-cover: "/images/work/vitality/birmingham-museums-trust-6LvY8jlYlBs-unsplash.jpg"
-coverAlt: "Oil landscape: a rocky stream running through a dense, sunlit wooded gorge."
 liveUrl: ""
 ---
 

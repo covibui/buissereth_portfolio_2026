@@ -188,7 +188,7 @@ export default function CookbookCase() {
           </div>
         </section>
 
-        {/* 3 · The reframe — full-bleed quote band. */}
+        {/* 3 · The reframe — a statement on paper. */}
         <section className={styles.quoteBand}>
           <blockquote className={styles.quote}>
             <span aria-hidden="true" className={styles.quoteMark}>
@@ -340,7 +340,7 @@ export default function CookbookCase() {
               enough to trace every consequence of a bad model and big enough that the consequences are
               undeniable.
             </p>
-            <p className={styles.bodySmall}>
+            <p>
               The honest scorecard: v1 is live and stalled. v2 is four wireframes and two diagrams,
               unbuilt, possibly permanently. Nothing here was measured, because nobody was measuring —
               it&rsquo;s a family cookbook, not a product, and there is no version of this where I put a

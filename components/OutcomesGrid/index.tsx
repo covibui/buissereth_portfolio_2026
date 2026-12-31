@@ -4,15 +4,13 @@ import styles from "./OutcomesGrid.module.css";
 export default function OutcomesGrid({ outcomes }: { outcomes: CaseOutcome[] }) {
   return (
     <div className={styles.wrap}>
-      <p className={`text-eyebrow ${styles.label}`}>What changed</p>
-      <div className={styles.grid}>
-        {outcomes.map((outcome) => (
-          <div key={outcome.label}>
-            <p className={styles.outcomeLabel}>{outcome.label}</p>
-            <p className={styles.outcomeDesc}>{outcome.description}</p>
-          </div>
-        ))}
-      </div>
+      <h2 className="text-label">What changed</h2>
+      {outcomes.map((outcome) => (
+        <div key={outcome.label} className={styles.row}>
+          <p className="text-lead">{outcome.label}</p>
+          <p className={`text-body ${styles.desc}`}>{outcome.description}</p>
+        </div>
+      ))}
     </div>
   );
 }

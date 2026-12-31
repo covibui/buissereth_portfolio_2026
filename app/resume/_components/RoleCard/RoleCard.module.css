@@ -19,8 +19,7 @@
 }
 
 .company {
-  color: var(--accent);
-  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 .bullets {

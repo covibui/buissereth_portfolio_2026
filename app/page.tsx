@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import ArrowLink from "@/components/ArrowLink";
 import Hero from "@/components/Hero";
 import CaseFeaturedRow from "@/components/CaseFeaturedRow";
 import PointOfView from "@/components/PointOfView";
@@ -32,22 +32,18 @@ export default async function HomePage() {
       <section className={styles.featured}>
         <div className={styles.featuredHeader}>
           <h2 className={`text-label ${styles.featuredLabel}`}>{page.frontmatter.featuredLabel}</h2>
-          <Link href={page.frontmatter.featuredCta.href} className={styles.featuredCta}>
-            {page.frontmatter.featuredCta.label}
-          </Link>
+          <ArrowLink href={page.frontmatter.featuredCta.href}>{page.frontmatter.featuredCta.label}</ArrowLink>
         </div>
         {featured.map((post, index) => (
-          <CaseFeaturedRow key={post.slug} post={post} reversed={index % 2 === 1} index={index} />
+          <CaseFeaturedRow key={post.slug} post={post} reversed={index % 2 === 1} />
         ))}
       </section>
 
       <PointOfView content={pov.frontmatter} />
 
       <section className={styles.archiveTeaser}>
-        <h2 className={`text-serif-xl ${styles.archiveHeadline}`}>{page.frontmatter.archiveTeaserHeadline}</h2>
-        <Link href={page.frontmatter.archiveTeaserCta.href} className={styles.archiveCta}>
-          {page.frontmatter.archiveTeaserCta.label}
-        </Link>
+        <h2 className={`text-lead ${styles.archiveHeadline}`}>{page.frontmatter.archiveTeaserHeadline}</h2>
+        <ArrowLink href={page.frontmatter.archiveTeaserCta.href}>{page.frontmatter.archiveTeaserCta.label}</ArrowLink>
       </section>
     </>
   );

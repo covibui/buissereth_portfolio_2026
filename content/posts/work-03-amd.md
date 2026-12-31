@@ -7,7 +7,6 @@ disciplines: ["Logistics", "Service Design"]
 summary: "The documented delivery process and the one drivers and dispatch actually used had quietly diverged. I mapped how assets really moved, then redesigned the delivery experience around that reality instead of the org chart's version of it."
 order: 6
 featured: false
-coverLabel: "Asset Movement & Delivery"
 ---
 
 ## Problem

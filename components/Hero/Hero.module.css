@@ -1,10 +1,9 @@
 .hero {
-  --toggle-hover-ink: #fff;
   position: relative;
   overflow: hidden;
   max-width: var(--container);
   margin: 0 auto;
-  padding: var(--space-96) var(--gutter) var(--space-64);
+  padding: var(--space-56) var(--gutter) var(--space-64);
   cursor: default;
 }
 
@@ -13,13 +12,12 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-color: #d9d3c5;
-  background-image: repeating-linear-gradient(45deg, rgba(28, 26, 23, 0.055) 0 16px, transparent 16px 32px);
+  background-color: var(--hairline);
 }
 
 .placeholderLabel {
   position: absolute;
-  bottom: var(--space-20);
+  bottom: var(--space-24);
   left: var(--gutter);
   color: var(--muted);
 }
@@ -60,39 +58,25 @@
 /* Set once the revealed photo measures dark (see Hero/index.tsx): the eyebrow,
    headline, its emphasis and the reveal pill all read from --reveal-ink /
    --reveal-accent, so flipping the two here turns the whole hero white. The
-   pill inverts on hover — white fill, ink label — rather than accent-on-white. */
+   pill keeps its accent-fill hover, which takes ink text over any image. */
 .overDarkImage {
   --reveal-ink: #fff;
   --reveal-accent: #fff;
   --reveal-muted: rgba(255, 255, 255, 0.72);
   --reveal-hairline: rgba(255, 255, 255, 0.32);
-  --toggle-hover-ink: var(--ink);
 }
 
 /* Optional "← back" link, above the eyebrow on case covers. It sits on bare
    photo once the image is revealed — no paper box — so like the eyebrow and
    headline it reads from the --reveal-* tokens and flips over a dark image. */
 .back {
-  display: inline-block;
-  text-decoration: none;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-weight: 600;
   color: var(--reveal-muted, var(--muted));
   margin-bottom: var(--space-32);
-  transition: color 0.15s ease;
-}
-
-.back:hover,
-.back:focus-visible {
-  color: var(--reveal-accent, var(--accent));
 }
 
 .eyebrow {
-  color: var(--reveal-accent, var(--accent));
-  margin-bottom: var(--space-40);
+  color: var(--reveal-muted, var(--muted));
+  margin-bottom: var(--space-24);
   transition: color 0.4s ease;
 }
 
@@ -112,7 +96,7 @@
 /* Sets the emphasis in the serif face against a display headline (Cookbook cover). */
 .serifAccent :global(em) {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 200;
   letter-spacing: -0.02em;
 }
 
@@ -127,16 +111,15 @@
 .asideHighlight {
   display: inline-block;
   background: var(--paper);
-  padding: var(--space-12) var(--space-20);
-  margin-left: calc(-1 * var(--space-20));
-  border-radius: 4px;
+  padding: var(--space-16) var(--space-24);
+  margin-left: calc(-1 * var(--space-24));
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
 /* The divider row's aside (e.g. the Cookbook cover's live-site link) gets the
    same paper ground as the lede, so every word in the row survives the cursor
-   hole. Its copy is a single 11px line, so it needs less vertical room. */
+   hole. Its copy is a single short line, so it needs less vertical room. */
 .asideHighlight {
   padding-top: var(--space-8);
   padding-bottom: var(--space-8);
@@ -144,7 +127,7 @@
 
 .lede {
   color: var(--muted);
-  max-width: 58ch;
+  max-width: 62ch;
 }
 
 /* The row's hairline is the one part of the divider that stays on bare photo —
@@ -167,38 +150,18 @@
 }
 
 .toggle {
+  --button-ink: var(--reveal-ink, var(--ink));
   position: absolute;
   z-index: 3;
   right: var(--gutter);
   bottom: var(--space-64);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  font-family: var(--font-sans);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 600;
-  border: 1px solid var(--reveal-accent, var(--accent));
-  background: transparent;
-  color: var(--reveal-accent, var(--accent));
-  padding: var(--space-8) var(--space-16);
-  border-radius: 999px;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.4s ease;
-}
-
-.toggle:hover,
-.toggle:focus-visible {
-  background: var(--reveal-accent, var(--accent));
-  color: var(--toggle-hover-ink);
 }
 
 .dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  border: 1.5px solid currentColor;
+  border: 2px solid currentColor;
   background: transparent;
 }
 
@@ -212,5 +175,9 @@
      lines — the section needs extra bottom padding to keep the button clear. */
   .hero {
     padding-bottom: var(--space-96);
+  }
+
+  .toggle {
+    bottom: var(--space-24);
   }
 }

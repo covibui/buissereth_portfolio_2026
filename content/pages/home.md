@@ -10,10 +10,10 @@ heroRevealLabel: "Hero Image"
 heroRevealAlign: "left"
 featuredLabel: "Featured Cases"
 featuredCta:
-  label: "See selected work →"
+  label: "See selected work"
   href: "/work"
 archiveTeaserHeadline: "Six more — the enterprise work from the EPAM years — in the archive."
 archiveTeaserCta:
-  label: "Browse all work →"
+  label: "Browse all work"
   href: "/work"
 ---

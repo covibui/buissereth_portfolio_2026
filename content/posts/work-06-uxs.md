@@ -7,8 +7,6 @@ disciplines: ["UX Research", "Usability Testing", "UX Strategy"]
 summary: "A full research arc — heuristic evaluation, validated personas, and two rounds of usability testing — that rebuilt a platform's sign-up around the people actually signing up rather than the engineers who built it."
 order: 9
 featured: false
-coverLabel: "UX Showcase"
-gallery: ["cloud-2screen.jpg"]
 ---
 
 ## Problem

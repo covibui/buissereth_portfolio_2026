@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactElement } from "react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import ArrowLink from "@/components/ArrowLink";
+import CaseDiagram, { diagramCaption, hasDiagram } from "@/components/CaseDiagram";
+import Figure from "@/components/Figure";
 import Prose from "@/components/Prose";
 import CaseMetaBar from "@/components/CaseMetaBar";
 import OutcomesGrid from "@/components/OutcomesGrid";
@@ -58,43 +60,33 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
     <>
       <article>
         <header className={styles.header}>
-          <Link href="/work" className={`text-label ${styles.back}`}>
-            &larr; The archive
-          </Link>
-          <p className={`text-eyebrow ${styles.eyebrow}`}>
-            Case {String(frontmatter.order).padStart(2, "0")} &middot; {frontmatter.disciplines[0]} &middot;{" "}
-            {frontmatter.year}
+          <ArrowLink href="/work" direction="back" className={styles.back}>
+            The archive
+          </ArrowLink>
+          <p className={`text-data ${styles.index}`}>
+            Case {String(frontmatter.order).padStart(2, "0")} / {frontmatter.disciplines[0]} / {frontmatter.year}
           </p>
-          <h1 className={`text-display text-title ${styles.title}`}>{frontmatter.title}</h1>
-          <p className={`text-lede ${styles.lede}`}>{frontmatter.summary}</p>
+          <h1 className={`text-display text-headline ${styles.title}`}>{frontmatter.title}</h1>
+          <p className={`text-body ${styles.lede}`}>{frontmatter.summary}</p>
         </header>
 
         <div className={styles.metaWrap}>
           <CaseMetaBar frontmatter={frontmatter} />
         </div>
 
-        <div className={styles.leadImage}>
-          <span className={styles.leadImageLabel}>{frontmatter.coverLabel ?? frontmatter.title}</span>
+        {hasDiagram(slug) && (
+          <Figure className={styles.lead} caption={diagramCaption(slug)}>
+            <CaseDiagram slug={slug} />
+          </Figure>
+        )}
+
+        <div className={styles.body}>
+          <Prose html={html} layout="case" />
         </div>
 
-        <div className={styles.bodyWrap}>
-          {frontmatter.pullQuote && (
-            <div className={styles.quoteWrap}>
-              <PullQuote quote={frontmatter.pullQuote} />
-            </div>
-          )}
-          <Prose html={html} />
-        </div>
-
-        {frontmatter.gallery && frontmatter.gallery.length > 0 && (
-          <div className={styles.galleryWrap}>
-            <div className={styles.gallery}>
-              {frontmatter.gallery.map((filename) => (
-                <figure key={filename} className={styles.galleryItem}>
-                  <span className={styles.galleryLabel}>{filename}</span>
-                </figure>
-              ))}
-            </div>
+        {frontmatter.pullQuote && (
+          <div className={styles.quoteWrap}>
+            <PullQuote quote={frontmatter.pullQuote} />
           </div>
         )}
 

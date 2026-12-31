@@ -9,8 +9,8 @@ export default function Footer({ config }: { config: SiteConfig }) {
       <div className={styles.inner}>
         <div className={styles.top}>
           <div>
-            <p className={`text-eyebrow ${styles.ctaLabel}`}>{cta.label}</p>
-            <h2 className={`text-serif-xl ${styles.ctaHeadline}`}>{cta.headline}</h2>
+            <p className={`text-label ${styles.ctaLabel}`}>{cta.label}</p>
+            <h2 className={`text-lead ${styles.ctaHeadline}`}>{cta.headline}</h2>
           </div>
           <a href={`mailto:${config.email}`} className={styles.email}>
             {config.email}

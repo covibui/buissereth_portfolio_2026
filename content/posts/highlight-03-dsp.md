@@ -7,9 +7,6 @@ disciplines: ["Branding & Product Vision", "Business Strategy", "Design Strategy
 summary: "I was hired for the brand and spent most of the engagement stress-testing the business it was supposed to represent. Four fatal flaws found before anything reached a lender."
 order: 3
 featured: true
-coverLabel: "Safe Passage NEMT"
-cover: "/images/work/dine-safe-passage/dsp-00-hero.png"
-coverAlt: "Black-and-white photograph: a group crouched over someone on the ground at a trailside."
 liveUrl: ""
 ---
 

@@ -105,18 +105,14 @@ export interface PostFrontmatter {
   order: number;
   /** true = shown in the "Live & Ongoing" featured strip; false = compact archive row. */
   featured: boolean;
-  /** Caption shown over the cover block — on the placeholder art, or over a real `cover` photo. */
-  coverLabel?: string;
   /**
    * Real cover photo for the featured-case rows, as a path under /public
-   * (e.g. "/images/work/<slug>/hero.png"). When set it replaces the rotating
-   * placeholder art; when absent the row falls back to placeholderImageForIndex.
+   * (e.g. "/images/work/<slug>/hero.png"). When set it replaces the case
+   * diagram; when absent the row shows the one in components/CaseDiagram.
    */
   cover?: string;
   /** Alt text for `cover`. Required whenever `cover` is set — the image carries meaning in the row. */
   coverAlt?: string;
-  /** Filenames to drop into public/images/work/<slug>/ once real photos exist. */
-  gallery?: string[];
   liveUrl?: string;
   pullQuote?: string;
   outcomes?: CaseOutcome[];
@@ -131,12 +127,10 @@ export interface ProjectFrontmatter {
   category: string;
   tags: string[];
   /**
-   * Real cover art for the project row, as a path under /public. When set it
-   * replaces the rotating placeholder; when absent the row falls back to
-   * placeholderImageForIndex. Mirrors PostFrontmatter.cover.
+   * Real cover art for the project row, as a path under /public. Without it
+   * the row shows a CaseDiagram for the slug, or runs as type alone.
    */
   image?: string;
-  imageLabel: string;
   liveUrl?: string;
   /**
    * Destination for the "Read the case →" CTA. Doubles as the publish switch:

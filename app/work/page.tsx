@@ -29,20 +29,16 @@ export default async function WorkPage() {
       />
 
       <section className={styles.index}>
-        <div className={`text-label ${styles.sectionHeader}`}>
-          <span>Live &amp; Ongoing</span>
-        </div>
+        <h2 className={`text-label ${styles.sectionHeader}`}>Live &amp; ongoing</h2>
         {featured.map((post, index) => (
-          <CaseFeaturedRow key={post.slug} post={post} reversed={index % 2 === 1} index={index} />
+          <CaseFeaturedRow key={post.slug} post={post} reversed={index % 2 === 1} />
         ))}
       </section>
 
       <PointOfView content={pov.frontmatter} />
 
       <section className={styles.archive}>
-        <div className={`text-label ${styles.sectionHeader}`}>
-          <span>Enterprise Work &middot; EPAM &apos;21–&apos;23</span>
-        </div>
+        <h2 className={`text-label ${styles.sectionHeader}`}>Enterprise work, EPAM 2021&ndash;2023</h2>
         {archive.map((post) => (
           <CaseArchiveRow key={post.slug} post={post} />
         ))}

@@ -7,8 +7,6 @@ disciplines: ["Design Systems", "UX/UI", "Mobile Design"]
 summary: "One component library that let a single Virtual Try-On app wear a whole portfolio of brand identities, across iOS, Android, and every screen width in between — so each brand felt like the only brand without building the experience twelve times."
 order: 5
 featured: false
-coverLabel: "Virtual Try-On Component Library"
-gallery: ["vto-2screen.jpg", "vto-3screen.jpg"]
 ---
 
 ## Problem

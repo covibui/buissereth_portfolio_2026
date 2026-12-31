@@ -55,10 +55,6 @@ function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every(isString);
 }
 
-function isOptionalStringArray(value: unknown): value is string[] | undefined {
-  return value === undefined || isStringArray(value);
-}
-
 export function isNavLink(value: unknown): value is NavLink {
   return isRecord(value) && isString(value.label) && isString(value.href);
 }
@@ -167,10 +163,8 @@ export function isPostFrontmatter(value: unknown): value is PostFrontmatter {
     isString(value.summary) &&
     isNumber(value.order) &&
     isBoolean(value.featured) &&
-    isOptionalString(value.coverLabel) &&
     isOptionalString(value.cover) &&
     isOptionalString(value.coverAlt) &&
-    isOptionalStringArray(value.gallery) &&
     isOptionalString(value.liveUrl) &&
     isOptionalString(value.pullQuote) &&
     isOptionalCaseOutcomeArray(value.outcomes)
@@ -186,7 +180,6 @@ export function isProjectFrontmatter(value: unknown): value is ProjectFrontmatte
     isString(value.category) &&
     isStringArray(value.tags) &&
     isOptionalString(value.image) &&
-    isString(value.imageLabel) &&
     isOptionalString(value.liveUrl) &&
     isOptionalString(value.caseHref)
   );

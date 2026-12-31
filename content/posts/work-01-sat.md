@@ -7,8 +7,6 @@ disciplines: ["Product Design", "UX/UI", "Data Visualization"]
 summary: "A self-serve risk dashboard that told a growing security team which application to assess next, and why — replacing assessment-by-instinct with a clear, prioritized view of where the real exposure was."
 order: 4
 featured: false
-coverLabel: "Security Assessment Tool"
-gallery: ["security-tool-1.jpg", "security-tool-2.jpg"]
 ---
 
 ## Problem

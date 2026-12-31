@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Button from "@/components/Button";
 import Prose from "@/components/Prose";
 import { getResumePage } from "@/lib/pages";
 import EducationRow from "./_components/EducationRow";
@@ -33,12 +34,12 @@ export default async function ResumePage() {
     <>
       <section className={styles.intro}>
         <div className={styles.introTop}>
-          <p className={`text-eyebrow ${styles.eyebrow}`}>{frontmatter.eyebrow}</p>
-          <a href={frontmatter.downloadHref} className={styles.download}>
+          <p className={`text-label ${styles.eyebrow}`}>{frontmatter.eyebrow}</p>
+          <Button href={frontmatter.downloadHref} variant="solid">
             {frontmatter.downloadCtaLabel}
-          </a>
+          </Button>
         </div>
-        <h1 className={`text-display text-title ${styles.name}`}>{frontmatter.name}</h1>
+        <h1 className={`text-display text-hero ${styles.name}`}>{frontmatter.name}</h1>
         <Prose html={page.html} className={styles.summary} />
       </section>
 

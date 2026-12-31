@@ -7,8 +7,6 @@ disciplines: ["Content Strategy", "UX/UI"]
 summary: "An internal content hub serving two audiences with genuinely opposite needs — one skimming for the one update that matters, one reading in depth — without forcing either one into the other's format."
 order: 8
 featured: false
-coverLabel: "Internal Content Hub"
-gallery: ["hub-2screen.jpg"]
 ---
 
 ## Problem

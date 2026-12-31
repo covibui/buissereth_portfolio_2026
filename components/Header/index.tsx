@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import classNames from "classnames";
 import type { SiteConfig } from "@/lib/types";
+import Button from "@/components/Button";
 import styles from "./Header.module.css";
 
 export default function Header({ config }: { config: SiteConfig }) {
@@ -35,9 +36,9 @@ export default function Header({ config }: { config: SiteConfig }) {
             );
           })}
           <li>
-            <a href={`mailto:${config.email}`} className={styles.cta}>
+            <Button href={`mailto:${config.email}`} variant="solid">
               Contact
-            </a>
+            </Button>
           </li>
         </ul>
       </nav>

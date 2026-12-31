@@ -8,18 +8,17 @@ export default function PointOfView({ content }: { content: PointOfViewFrontmatt
   return (
     <section className={styles.pov}>
       <div className={styles.inner}>
-        <p className={`text-eyebrow ${styles.eyebrow}`}>{eyebrow}</p>
+        <p className={`text-label ${styles.eyebrow}`}>{eyebrow}</p>
         <h2
-          className={`text-serif-xl ${styles.lead}`}
+          className={`text-lead ${styles.lead}`}
           dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(lead) }}
         />
         <ol className={styles.principles}>
           {principles.map((principle, index) => (
             <li key={principle.title} className={styles.principle}>
-              <p className={`text-label ${styles.principleTitle}`}>
-                {String(index + 1).padStart(2, "0")} / {principle.title}
-              </p>
-              <p className={`text-body-sm ${styles.principleBody}`}>{principle.body}</p>
+              <span className={`text-data ${styles.num}`}>{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="text-subhead">{principle.title}</h3>
+              <p className={`text-body ${styles.principleBody}`}>{principle.body}</p>
             </li>
           ))}
         </ol>

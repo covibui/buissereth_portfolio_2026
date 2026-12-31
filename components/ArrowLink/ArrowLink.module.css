@@ -1,0 +1,18 @@
+.link {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: var(--space-4);
+  transition: border-color 0.15s ease;
+}
+
+.back {
+  border-bottom-color: transparent;
+}
+
+/* The label stays ink; only the rule under it turns accent. */
+.link:hover,
+.link:focus-visible {
+  border-bottom-color: var(--accent);
+}

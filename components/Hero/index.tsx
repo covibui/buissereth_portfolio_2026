@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import classNames from "classnames";
+import ArrowLink from "@/components/ArrowLink";
+import Button from "@/components/Button";
 import { renderInlineMarkdown } from "@/lib/markdown";
 import { pickRandomRevealImage } from "@/lib/revealImages";
 import { DARK_LUMINANCE_THRESHOLD, measureImageLuminance } from "@/lib/imageLuminance";
@@ -109,7 +110,7 @@ export default function Hero({
   }
 
   const ledeClasses = classNames(
-    "text-lede",
+    "text-body",
     ledeVariant === "divider" ? styles.metaLede : styles.lede,
     showReveal && styles.ledeHighlight,
   );
@@ -141,15 +142,15 @@ export default function Hero({
 
       <div className={styles.content}>
         {backHref && backLabel && (
-          <Link href={backHref} className={styles.back}>
-            &larr; {backLabel}
-          </Link>
+          <ArrowLink href={backHref} direction="back" className={styles.back}>
+            {backLabel}
+          </ArrowLink>
         )}
-        <p className={`text-eyebrow ${styles.eyebrow}`} dangerouslySetInnerHTML={{ __html: eyebrowHtml }} />
+        <p className={`text-label ${styles.eyebrow}`} dangerouslySetInnerHTML={{ __html: eyebrowHtml }} />
         <h1
           className={classNames(
             "text-display",
-            size === "large" ? "text-hero" : "text-title",
+            size === "large" ? "text-hero" : "text-headline",
             styles.headline,
             serifAccent && styles.serifAccent,
           )}
@@ -166,10 +167,10 @@ export default function Hero({
       </div>
 
       {showReveal && (
-        <button type="button" className={styles.toggle} onClick={() => setRevealed((value) => !value)}>
+        <Button className={styles.toggle} onClick={() => setRevealed((value) => !value)}>
           <span className={classNames(styles.dot, revealed && styles.dotFilled)} aria-hidden="true" />
           {revealed ? "Cover image" : "Reveal image"}
-        </button>
+        </Button>
       )}
     </section>
   );

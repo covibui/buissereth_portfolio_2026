@@ -7,10 +7,6 @@ disciplines: ["Branding", "Design Systems", "Operations"]
 summary: "VMC became a thriving practice before it had a brand system or a documented way of working. I rebuilt both into one source of truth the team now runs without a designer on call."
 order: 1
 featured: true
-coverLabel: "VMC Aesthetics"
-cover: "/images/work/vmc-aesthetics/europeana-4G-cF0iVy3A-unsplash.jpg"
-coverAlt: "Oil portrait: a woman in profile with a pink-and-gold flower in her hair, set against a loose green background."
-gallery: ["vmc-brand.jpg", "vmc-print.jpg", "vmc-system.jpg"]
 liveUrl: ""
 pullQuote: "The brand wasn't broken. It just lived in too many heads — and you can't scale what only exists in people."
 outcomes:

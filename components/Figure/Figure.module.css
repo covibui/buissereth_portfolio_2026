@@ -1,0 +1,16 @@
+.figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  color: var(--muted);
+  max-width: 62ch;
+  padding-top: var(--space-16);
+}

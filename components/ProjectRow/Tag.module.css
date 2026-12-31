@@ -1,17 +1,12 @@
 .tag {
-  font-family: var(--font-sans);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--muted);
   border: 1px solid var(--hairline);
-  padding: var(--space-4) var(--space-12);
   border-radius: 999px;
-  font-weight: 500;
+  padding: var(--space-4) var(--space-16);
 }
 
+/* A small accent mark, with the word itself in ink so it stays legible. */
 .tagLive {
-  color: var(--accent);
+  color: var(--ink);
   border-color: var(--accent);
-  font-weight: 600;
 }

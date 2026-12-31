@@ -4,8 +4,7 @@ slug: "del-buico-cookbook"
 order: 1
 category: "Cooking"
 tags: ["Web", "Branding", "Live"]
-image: "/images/personal/del-buico-cookbook/the-metropolitan-museum-of-art-gqiepFM5MRE-unsplash.jpg"
-imageLabel: "Del Buico Cookbook"
+image: "/images/personal/del-buico-cookbook/dbc-08-v2-home.jpg"
 liveUrl: ""
 caseHref: "/personal/del-buico-cookbook"
 ---

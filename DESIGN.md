@@ -2,9 +2,9 @@
 
 Binding design rules for this site. Read this file before every UI task and obey it. If a request conflicts with a rule, name the conflict and get a decision before building.
 
-- **Audited:** `main` at `a094afd`, 2026-12-31.
+- **Audited:** `main` at `a094afd`, 2026-12-31. Status tags updated after the redesign the same day.
 - **Precedence:** this file governs visual design. `BEST_PRACTICES.md` governs code structure. `CONTENT_GUIDE.md` governs content files.
-- **Tags:** **[now]** is already true in the code. **[change]** is a rule the code does not meet yet.
+- **Tags:** **[now]** is already true in the code. **[change]** is a rule the code does not fully meet yet.
 
 ## 1. Direction: editorial
 
@@ -36,9 +36,9 @@ The other four directions are rejected. Do not borrow from them: no raw brutalis
 | Role | Font | Weights | Token | Status |
 |---|---|---|---|---|
 | Display | **Pagio** (self-hosted, `/public/fonts`) | 400 only | `--font-display` | [now] |
-| Body | **Newsreader** | 200, 400, 800, plus italics | `--font-serif` | [change] loads 300 to 600 today |
-| Mono | **Martian Mono** | 200, 800 | `--font-mono` | [change] new |
-| Labels (support) | **Archivo** | 800 | `--font-sans` | [change] loads 400 to 700 today |
+| Body | **Newsreader** | 200, 400, 800, plus 200 and 400 italics | `--font-serif` | [now] |
+| Mono | **Martian Mono** | 200, 400, 800 | `--font-mono` | [now] |
+| Labels (support) | **Archivo** | 800 | `--font-sans` | [now] |
 
 **Who does what**
 
@@ -57,16 +57,16 @@ Each step is 3x the one before it. Nothing sits in between.
 
 | Step | Desktop | Mobile (720px and below) | Line height (desktop) | Use |
 |---|---|---|---|---|
-| Hero | 162px | 64px | 144px | Home headline only, once |
+| Hero | 162px | 64px | 144px | One h1 per page, 45 characters or fewer: home, résumé, and the three hand-built cases |
 | Headline | 54px | 48px | 56px | Page titles, section headlines, pull quotes, key figures |
 | Body | 18px | 16px | 28px | All reading text, leads, card titles |
 | Label | 12px | 12px | 16px | Labels, captions, navigation, buttons |
 
 - **Two exceptions to 3x.** Label to body is 1.5x, because 6px text is unreadable. The mobile hero is 64px, because "impossible" at 72px overflows a 375px screen.
 - **Hierarchy uses 200 against 800.** A 54px lead in Newsreader 200 sits against an 18px subhead in Newsreader 800. Do not use 300, 500, 600 or 700.
-- **400 is for running text only.** Newsreader 200 at 18px is too thin to read. 400 never signals importance.
+- **400 is for running text only,** including mono captions. A 200 weight is too thin to read at 18px or below. 400 never signals importance.
 - **To raise emphasis:** change weight first, then jump a full step. Never add 4px.
-- **12px is the floor.** Today the site sets text at 9px, 10px, 10.5px and 11px. **[change]**
+- **12px is the floor.** **[now]**
 - **Tracking:** Pagio -0.05em. Uppercase labels 0.16em. Always in `em`.
 - **Measure:** 62ch maximum for reading text, 15ch for headlines.
 
@@ -93,34 +93,33 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 | Accent on paper | 3.16 | Headline size and graphic marks only |
 | White or paper on accent | 3.56 / 3.16 | Never for buttons or labels |
 
-- **Small accent text on paper is banned.** Every orange eyebrow label on the site fails AA today. Labels become ink or muted. **[change]**
+- **Small accent text on paper is banned.** Labels are ink or muted. **[now]**
 - **Accent fills take ink text,** never white.
 - **One accent moment per screen height:** one emphasized headline word, one active state, or one data point.
 - **Accent means "look here."** In a chart it marks the single value that matters. Every other value is ink, muted or hairline.
-- **Retire** `--accent-on-dark` (#f6803f) and the stray `#C24E2E` in `SecurityCase`. Accent already passes on ink. **[change]**
-- **Retire** `--card` and `--card-border`. Panels are paper or ink. **[change]**
+- **Retired:** `--accent-on-dark`, `--card` and `--card-border`. Accent already passes on ink, and panels are paper or ink. Do not bring them back. **[now]**
 - **Banned:** purple or indigo gradients on white, and any decorative gradient. The caption scrim over photos is allowed.
-- **Exception:** client brand colors may appear inside an exhibit that documents them, such as the Safe Passage palette. They never leak into the interface.
+- **Exception:** other colors may appear inside an exhibit whose subject is color: the Safe Passage palette and the Virtual Try-On shade diagram. They never leak into the interface.
 
 ## 6. Spacing
 
 - **8px rhythm:** 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160. Use the `--space-*` tokens. **[now]**
 - `--space-4` is for optical nudges only, such as the gap between a link and its underline.
-- Retire `--space-12` and `--space-20`, and raw values such as 14px, 22px and 30px in `CaseNav` and the three hand-built cases. **[change]**
+- `--space-12` and `--space-20` are retired. **[now]**
 - Page bands use `--hero-gap` and `--section-gap`. Do not write new `clamp()` values in components.
 - Widths: `--container` 1160px, `--container-reading` 920px, text column 62ch.
 - **Space does the grouping.** Space between groups is at least 3x the space inside a group.
-- Breakpoints: 720px and 900px only. Eight different values are in use today. **[change]**
+- Breakpoints: 720px and 900px only. **[now]**
 
 ## 7. Hierarchy and surfaces
 
 - Order of tools: size, weight, space, then a rule line. A box is the last resort.
 - Hairlines separate rows and open sections. They do not wrap content on four sides.
 - Full-width ink bands: two per page maximum, not counting the footer.
-- Corner radius: 0 for images and panels, 999px for pill buttons. Retire the 4px radius. **[change]**
+- Corner radius: 0 for images and panels, 999px for pill buttons. **[now]**
 - Shadows: none. The code has zero today. Keep it that way. **[now]**
 - Layouts are left-aligned and asymmetric. Alternate wide and narrow columns.
-- Motion: 150ms color changes on links, plus the hero reveal. Respect `prefers-reduced-motion`. **[change]**
+- Motion: 150ms color changes on links, plus the hero reveal. Respect `prefers-reduced-motion`. **[now]**
 - Every `:hover` style has a matching `:focus-visible` style. **[now]**
 
 ## 8. Components
@@ -133,17 +132,20 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 
 | Component | Import | Key props |
 |---|---|---|
+| ArrowLink | `@/components/ArrowLink` | `children`, `href?` (omit inside a parent link), `direction?: "forward" \| "back"`, `className?` |
+| Figure | `@/components/Figure` | `caption?`, `src?` and `alt?`, or `children`, `className?` |
+| CaseDiagram | `@/components/CaseDiagram` | `slug`, `decorative?`; also exports `hasDiagram(slug)` and `diagramCaption(slug)` |
 | Header | `@/components/Header` | `config: SiteConfig` |
 | Footer | `@/components/Footer` | `config: SiteConfig` |
 | Hero | `@/components/Hero` | `eyebrow`, `headline`, `lede?`, `ledeVariant?: "plain" \| "divider"`, `size?: "large" \| "compact"`, `showReveal?`, `revealLabel?`, `revealAlign?`, `backHref?`, `backLabel?`, `ledeAside?`, `serifAccent?` |
-| CaseFeaturedRow | `@/components/CaseFeaturedRow` | `post`, `reversed`, `index` |
+| CaseFeaturedRow | `@/components/CaseFeaturedRow` | `post`, `reversed` |
 | CaseArchiveRow | `@/components/CaseArchiveRow` | `post` |
-| ProjectRow | `@/components/ProjectRow` | `project` (with `html`), `reversed`, `index` |
+| ProjectRow | `@/components/ProjectRow` | `project` (with `html`), `reversed` |
 | CaseMetaBar | `@/components/CaseMetaBar` | `frontmatter: PostFrontmatter` |
 | CaseNav | `@/components/CaseNav` | `prevHref`, `prevTitle`, `nextHref`, `nextTitle`, `prevKicker?`, `nextKicker?` |
 | OutcomesGrid | `@/components/OutcomesGrid` | `outcomes: CaseOutcome[]` |
 | PointOfView | `@/components/PointOfView` | `content: PointOfViewFrontmatter` |
-| Prose | `@/components/Prose` | `html`, `variant?: "light" \| "dark"`, `className?` |
+| Prose | `@/components/Prose` | `html`, `layout?: "plain" \| "case"`, `className?` |
 | PullQuote | `@/components/PullQuote` | `quote` |
 
 ### Components private to one parent
@@ -154,7 +156,6 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 | RoleCard | `app/resume/_components/RoleCard` | `role: ResumeRole` |
 | EducationRow | `app/resume/_components/EducationRow` | `item: ResumeEducationItem` |
 | SidebarSection | `app/resume/_components/SidebarSection` | `label`, `items: ReactNode[]` |
-| ExhibitFrame | inside `components/SafePassageCase/index.tsx` | `exhibit: { src, alt, label }`, `className?` |
 
 ### Hand-built case pages
 
@@ -162,16 +163,13 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 
 ### Type utilities in `app/globals.css`
 
-`.text-display`, `.text-hero`, `.text-title`, `.text-title-sm`, `.text-serif-xl`, `.text-serif-lg`, `.text-serif-md`, `.text-lede`, `.text-body`, `.text-body-sm`, `.text-eyebrow`, `.text-label`, `.text-meta`. These collapse to the four steps in section 4. **[change]**
+`.text-display` (Pagio, combine with a size), `.text-hero`, `.text-headline`, `.text-lead` (Newsreader 200 at headline size), `.text-subhead` (Newsreader 800), `.text-body`, `.text-label` (Archivo), `.text-data` (Martian Mono). **[now]**
 
 ### Missing primitives
 
 | Need | Today | Rule |
 |---|---|---|
-| Button | The pill is written separately in Header, Hero and the résumé page | Extract one `Button` before any new pill is written |
-| Text link with arrow | Repeated in CaseFeaturedRow, ProjectRow and the home page | Extract one `ArrowLink` |
-| Figure with caption | `ExhibitFrame` is locked inside SafePassageCase | Promote it to a shared `Figure` |
-| Card | Exists only in SecurityCase | Do not promote it. Use rows and rules. |
+| Card | Removed | Use rows and rules. |
 | Input, modal, table | None exist | Do not create them without a real need |
 
 ### Reuse rules
@@ -183,22 +181,23 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 
 ## 9. Forbidden patterns
 
-| Forbidden | Where it exists today | Use instead |
-|---|---|---|
-| Three rounded cards in a row | "Three moments" in SecurityCase | Stacked rows: number, claim, evidence |
-| Three equal text columns | PointOfView, OutcomesGrid, SecurityCase figures | An asymmetric list with a large figure or number |
-| Centered-everything heroes | None | Keep left-aligned |
-| 0.1-opacity shadows on everything | None | Keep at zero |
-| Boxes around text that space could group | White cards in SecurityCase | Space and one rule line |
-| Purple or indigo gradients | None | Never |
-| Empty gray frames with a filename | Generic case template | A real figure, or remove the slot |
-| Unrelated paintings as case covers | VMC, Vitality, the personal projects | Real work, or a diagram made for that case |
+| Forbidden | Use instead |
+|---|---|
+| Three rounded cards in a row | Stacked rows: number, claim, evidence |
+| Three equal text columns | An asymmetric list with a large figure or number |
+| Centered-everything heroes | Left-aligned type with an offset lede |
+| 0.1-opacity shadows on everything | No shadows |
+| Boxes around text that space could group | Space and one rule line |
+| Purple or indigo gradients | Never |
+| Empty gray frames with a filename | A real figure or diagram, or no slot |
+| Unrelated paintings as case covers | Real work, or a diagram made for that case |
 
 ## 10. Images and infographics
 
 - Every figure proves a claim in the text beside it. If it proves nothing, cut it.
 - Every figure has a mono caption that states the finding: "One project in sixteen is red," not "Dashboard screenshot."
 - **Diagrams** use paper, ink, muted and hairline, with accent on one element. Lines are 1px or 2px. Labels are Martian Mono, 12px or larger as displayed.
+- Diagrams for cases without publishable screens live in `components/CaseDiagram`, keyed by slug. Set `cover` on a case to replace its diagram with real art.
 - Build diagrams as inline SVG or components, so text stays sharp and readable by screen readers. Do not bake text into a PNG.
 - **Real data only.** Never invent a metric, a user quote or a chart value. A diagram of a process or structure needs no numbers. Mark illustrative values "Illustrative."
 - **NDA:** EPAM clients are never named, and no client logo or identifiable screen appears. Phoenix home: no homeowner name, occupation or address.
