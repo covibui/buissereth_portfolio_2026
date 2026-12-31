@@ -359,7 +359,7 @@ export default function SecurityCase() {
         prevHref="/work/vmc-aesthetics"
         prevTitle="VMC Aesthetics — a clinic rebuilt around one system"
         nextHref="/work/virtual-tryon-component-library"
-        nextTitle="Virtual Try-On Component Library — one system, many faces"
+        nextTitle="See the shade on your own face before you buy it"
       />
     </div>
   );
