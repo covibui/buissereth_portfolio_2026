@@ -23,6 +23,7 @@ import type {
   ResumeEducationItem,
   ResumeFrontmatter,
   ResumeRole,
+  ResumeSkillGroup,
   SiteConfig,
 } from "./types";
 
@@ -207,8 +208,12 @@ function isResumeRole(value: unknown): value is ResumeRole {
     isString(value.title) &&
     isString(value.company) &&
     isString(value.dates) &&
-    isString(value.blurb)
+    isStringArray(value.bullets)
   );
+}
+
+function isResumeSkillGroup(value: unknown): value is ResumeSkillGroup {
+  return isRecord(value) && isString(value.label) && isStringArray(value.items);
 }
 
 function isResumeRoleArray(value: unknown): value is ResumeRole[] {
@@ -233,8 +238,8 @@ export function isResumeFrontmatter(value: unknown): value is ResumeFrontmatter 
     isString(value.downloadCtaLabel) &&
     isString(value.downloadHref) &&
     isResumeContact(value.contact) &&
-    isStringArray(value.focus) &&
-    isStringArray(value.tools) &&
+    Array.isArray(value.skills) &&
+    value.skills.every(isResumeSkillGroup) &&
     isResumeRoleArray(value.roles) &&
     isResumeEducationArray(value.education)
   );

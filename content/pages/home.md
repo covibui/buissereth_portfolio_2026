@@ -1,9 +1,9 @@
 ---
-title: "Brianna Buissereth — Design Strategy"
-description: "I'm a designer moving from craft into strategy — brand systems, operations, and services concrete enough to act on."
-eyebrow: "Design Strategy  ·  Selected Work  ·  2026"
-heroHeadline: "Strategy stays an idea until someone *frames it.*"
-heroLede: "I'm a designer moving from craft into strategy. I work with founders and big-picture teams at the messy, early stage — when the work is still a hunch — and turn it into brand systems, operations, and services concrete enough to act on."
+title: "Brianna Buissereth — Product Designer"
+description: "I'm a product designer — I turn early, messy ideas into products, systems, and services concrete enough to ship."
+eyebrow: "Product Design  ·  Selected Work  ·  2026"
+heroHeadline: "A product stays an idea until someone *designs it.*"
+heroLede: "I'm a product designer. I work with founders and big-picture teams at the messy, early stage — when the work is still a hunch — and turn it into products, systems, and services concrete enough to ship."
 heroLedeVariant: "divider"
 showHeroReveal: true
 heroRevealLabel: "Hero Image"
