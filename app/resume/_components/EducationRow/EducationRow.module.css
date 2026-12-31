@@ -16,3 +16,8 @@
 .year {
   color: var(--muted);
 }
+
+/* Résumé only: h3s take the label face. Everywhere else subheads stay in the serif. */
+.row .title {
+  font-family: var(--font-sans);
+}

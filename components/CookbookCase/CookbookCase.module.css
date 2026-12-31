@@ -89,9 +89,9 @@
   color: var(--ink);
 }
 
-/* Field and UI names set in the mono face, inline in serif copy. */
+/* Field and UI names set in the sans face, inline in serif copy. */
 .code {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 400;
   font-size: var(--type-label);
   color: var(--ink);

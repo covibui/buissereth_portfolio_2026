@@ -344,7 +344,7 @@
 
 .figCaption {
   padding-top: var(--space-16);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 400;
   font-size: var(--type-label);
   line-height: var(--lead-body);
@@ -415,7 +415,7 @@
 }
 
 .swatchHex {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--type-label);
   line-height: var(--lead-label);
 }

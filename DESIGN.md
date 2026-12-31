@@ -37,19 +37,17 @@ The other four directions are rejected. Do not borrow from them: no raw brutalis
 |---|---|---|---|---|
 | Display | **Pagio** (self-hosted, `/public/fonts`) | 400 only | `--font-display` | [now] |
 | Body | **Newsreader** | 200, 400, 800, plus 200 and 400 italics | `--font-serif` | [now] |
-| Mono | **Martian Mono** | 200, 400, 800 | `--font-mono` | [now] |
-| Labels (support) | **Archivo** | 800 | `--font-sans` | [now] |
+| Labels and data | **Archivo** | 200, 400, 800 | `--font-sans` | [now] |
 
 **Who does what**
 
 - **Pagio:** page and section headlines. Never below 48px.
 - **Newsreader:** everything that is read, including leads and pull quotes.
-- **Martian Mono:** anything measured or indexed: figures, years, case numbers, chart axes, hex values, figure captions.
-- **Archivo:** navigation, buttons and short uppercase labels. Never sentences.
+- **Archivo:** navigation, buttons and short uppercase labels at 800. Anything measured or indexed at 400: figures, years, case numbers, chart axes, hex values, figure captions. Also the résumé h3s, on that page only. Never running text.
 
-**Never use:** Inter, Roboto, Open Sans, Arial, Helvetica, system-ui, or `ui-monospace` / Menlo as a chosen face. Fallbacks are the generic `serif`, `sans-serif` and `monospace` keywords only.
+**Never use:** Martian Mono or any other monospace face, Inter, Roboto, Open Sans, Arial, Helvetica, or system-ui. Fallbacks are the generic `serif` and `sans-serif` keywords only.
 
-**Pagio has one weight.** Never set it to 200 or 800. The browser would fake the bold. Pagio gets contrast from size. The 200 vs 800 contrast comes from Newsreader, Archivo and Martian Mono.
+**Pagio has one weight.** Never set it to 200 or 800. The browser would fake the bold. Pagio gets contrast from size. The 200 vs 800 contrast comes from Newsreader and Archivo.
 
 ## 4. Type scale
 
@@ -64,7 +62,7 @@ Each step is 3x the one before it. Nothing sits in between.
 
 - **Two exceptions to 3x.** Label to body is 1.5x, because 6px text is unreadable. The mobile hero is 64px, because "impossible" at 72px overflows a 375px screen.
 - **Hierarchy uses 200 against 800.** A 54px lead in Newsreader 200 sits against an 18px subhead in Newsreader 800. Do not use 300, 500, 600 or 700.
-- **400 is for running text only,** including mono captions. A 200 weight is too thin to read at 18px or below. 400 never signals importance.
+- **400 is for running text only,** plus Archivo captions. A 200 weight is too thin to read at 18px or below. 400 never signals importance.
 - **To raise emphasis:** change weight first, then jump a full step. Never add 4px.
 - **12px is the floor.** **[now]**
 - **Tracking:** Pagio -0.05em. Uppercase labels 0.16em. Always in `em`.
@@ -165,7 +163,7 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 
 ### Type utilities in `app/globals.css`
 
-`.text-display` (Pagio, combine with a size), `.text-hero`, `.text-headline`, `.text-lead` (Newsreader 200 at headline size), `.text-subhead` (Newsreader 800), `.text-body`, `.text-label` (Archivo), `.text-data` (Martian Mono). **[now]**
+`.text-display` (Pagio, combine with a size), `.text-hero`, `.text-headline`, `.text-lead` (Newsreader 200 at headline size), `.text-subhead` (Newsreader 800), `.text-body`, `.text-label` (Archivo), `.text-data` (Archivo 400). **[now]**
 
 ### Missing primitives
 
@@ -197,8 +195,8 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 ## 10. Images and infographics
 
 - Every figure proves a claim in the text beside it. If it proves nothing, cut it.
-- Every figure has a mono caption that states the finding: "One project in sixteen is red," not "Dashboard screenshot."
-- **Diagrams** use paper, ink, muted and hairline, with accent on one element. Lines are 1px or 2px. Labels are Martian Mono, 12px or larger as displayed.
+- Every figure has an Archivo caption that states the finding: "One project in sixteen is red," not "Dashboard screenshot."
+- **Diagrams** use paper, ink, muted and hairline, with accent on one element. Lines are 1px or 2px. Labels are Archivo, 12px or larger as displayed.
 - Diagrams for cases without publishable screens live in `components/CaseDiagram`, keyed by slug. Set `cover` on a case to replace its diagram with real art.
 - Build diagrams as inline SVG or components, so text stays sharp and readable by screen readers. Do not bake text into a PNG.
 - **Real data only.** Never invent a metric, a user quote or a chart value. A diagram of a process or structure needs no numbers. Mark illustrative values "Illustrative."

@@ -33,3 +33,8 @@
 .bullets li::marker {
   color: var(--accent);
 }
+
+/* Résumé only: h3s take the label face. Everywhere else subheads stay in the serif. */
+.role .title {
+  font-family: var(--font-sans);
+}

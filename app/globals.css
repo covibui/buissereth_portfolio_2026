@@ -69,7 +69,6 @@
   --font-display: "Pagio", serif;
   --font-serif: "Newsreader", serif;
   --font-sans: "Archivo", sans-serif;
-  --font-mono: "Martian Mono", monospace;
 
   /* Each step is 3x the one before it (label is the floor, not a third). */
   --type-hero: clamp(64px, 14vw, 162px);
@@ -190,7 +189,7 @@ img {
 
 /* Anything measured or indexed: years, case numbers, figure captions. */
 .text-data {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 400;
   font-size: var(--type-label);
   line-height: var(--lead-body);
