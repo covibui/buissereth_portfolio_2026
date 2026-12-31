@@ -13,7 +13,7 @@ The site is a publication about decisions. Type carries the argument, images are
 Why it fits:
 
 - The code is already editorial: Pagio headlines, Newsreader text, a warm paper ground, hairline rules, a narrow reading column. **[now]**
-- The product is reasoning. The cases are written narratives, and three of the nine have a long-form page or enough copy to become one.
+- The product is reasoning. Security Assessment, Safe Passage and the Cookbook already run as long-form written narratives.
 - Most enterprise work is under NDA and has few publishable screens. Editorial layouts can carry a case on type and diagrams. A screenshot-led style cannot.
 
 The other four directions are rejected. Do not borrow from them: no raw brutalist grids, no terminal styling, no soft beige minimalism, no black-and-white-only pages.
