@@ -23,6 +23,11 @@ export default async function ResumePage() {
     </a>,
     contact.phone,
     contact.location,
+    contact.linkedin ? (
+      <a key="linkedin" href={contact.linkedin} className={styles.contactLink}>
+        LinkedIn
+      </a>
+    ) : null,
     contact.note ? (
       <span key="note" className={styles.note}>
         {contact.note}
@@ -57,7 +62,7 @@ export default async function ResumePage() {
             <RoleCard key={`${role.company}-${role.dates}`} role={role} />
           ))}
 
-          <h2 className={`text-label ${styles.sectionTitle} ${styles.sectionTitleSpaced}`}>Education &amp; Affiliations</h2>
+          <h2 className={`text-label ${styles.sectionTitle} ${styles.sectionTitleSpaced}`}>Education</h2>
           {frontmatter.education.map((item) => (
             <EducationRow key={item.title} item={item} />
           ))}

@@ -145,6 +145,8 @@ export interface ResumeContact {
   email: string;
   phone?: string;
   location?: string;
+  /** Full LinkedIn profile URL. */
+  linkedin?: string;
   note?: string;
 }
 

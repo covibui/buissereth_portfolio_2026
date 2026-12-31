@@ -191,6 +191,7 @@ function isResumeContact(value: unknown): value is ResumeContact {
     isString(value.email) &&
     isOptionalString(value.phone) &&
     isOptionalString(value.location) &&
+    isOptionalString(value.linkedin) &&
     isOptionalString(value.note)
   );
 }

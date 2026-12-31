@@ -36,7 +36,7 @@ content/
 |---|---|---|---|---|
 | `name` | `string` | ✅ | — | Full name shown in the header wordmark and footer copyright. |
 | `discipline` | `string` | ✅ | — | Short discipline label next to the name in the header (hidden on mobile). |
-| `email` | `string` | ✅ | — | Contact email — used for the header "Contact" button and footer mailto link. |
+| `email` | `string` | ✅ | — | Contact email — copied by the header "Contact" button and used in the footer mailto link. |
 | `phone` | `string` | optional | — | Not currently rendered by `SiteConfig` consumers; kept for parity with the résumé's own contact block. |
 | `location` | `string` | optional | — | Same as `phone`. |
 | `nav` | `NavLink[]` (`{ label, href }`) | ✅ | — | Header navigation links, in order. |
@@ -88,17 +88,18 @@ This page is *not* a `PageFrontmatter` — it's almost entirely structured data,
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `title` / `description` | `string` | ✅ | — | `<title>` / meta description. |
-| `eyebrow` | `string` | ✅ | — | e.g. "Curriculum Vitae". |
+| `eyebrow` | `string` | ✅ | — | e.g. "Product Designer". |
 | `name` | `string` | ✅ | — | Large `<h1>` name. |
 | `downloadCtaLabel` | `string` | ✅ | — | Label for the "Download PDF" pill button. |
 | `downloadHref` | `string` | ✅ | — | Link/path to the PDF in `public/` (e.g. `/Brianna_Buissereth_Resume.pdf`). |
 | `contact.email` | `string` | ✅ | — | — |
 | `contact.phone` | `string` | optional | — | — |
 | `contact.location` | `string` | optional | — | — |
+| `contact.linkedin` | `string` | optional | — | Full LinkedIn profile URL, shown as "LinkedIn". |
 | `contact.note` | `string` | optional | — | e.g. "Open to relocating". |
 | `skills` | `{ label, items }[]` | ✅ | — | Sidebar skill groups (UX, Tools, …), one list per group, in display order. |
 | `roles` | `{ title, company, dates, bullets }[]` | ✅ | — | Experience section, in display order; `bullets` is a list of accomplishment lines. |
-| `education` | `{ title, place, year }[]` | ✅ | — | Education & Affiliations section, in display order. |
+| `education` | `{ title, place, year }[]` | ✅ | — | Education section, in display order. |
 
 The Markdown **body** is the one-paragraph professional summary shown under the name.
 

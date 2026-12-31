@@ -74,6 +74,22 @@
   border-bottom-color: var(--hairline);
 }
 
+.copyIcon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+/* Hangs below the bar, under the button that triggered it. */
+.toast {
+  position: absolute;
+  top: calc(100% + var(--space-16));
+  right: var(--gutter);
+}
+
 @media (max-width: 720px) {
   .header {
     flex-wrap: wrap;
@@ -86,6 +102,12 @@
 
   .nav {
     gap: var(--space-16);
+    letter-spacing: 0;
+  }
+
+  /* Tightened so the copy icon still fits inside the gutter at 375px. */
+  .nav .contact {
+    gap: var(--space-4);
     letter-spacing: 0.02em;
   }
 }

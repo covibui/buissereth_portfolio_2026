@@ -56,6 +56,7 @@ export default function Hero({
 }: HeroProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const placeholderRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState(false);
   // Whether a reveal image actually loaded, and whether it's dark enough that
   // ink/accent copy over it needs to flip to white.
@@ -94,9 +95,15 @@ export default function Hero({
   const headlineHtml = renderInlineMarkdown(headline);
   const ledeHtml = lede ? renderInlineMarkdown(lede) : undefined;
 
+  // The title layers are masked by the same cursor hole as the overlay, but from
+  // their own origin, so they get their own pair of coordinates.
   function handleMouseMove(event: MouseEvent<HTMLElement>) {
     const overlay = overlayRef.current;
-    if (!overlay) return;
+    const title = titleRef.current;
+    if (!overlay || !title) return;
+    const titleRect = title.getBoundingClientRect();
+    title.style.setProperty("--tx", `${event.clientX - titleRect.left}px`);
+    title.style.setProperty("--ty", `${event.clientY - titleRect.top}px`);
     const rect = event.currentTarget.getBoundingClientRect();
     overlay.style.setProperty("--mx", `${event.clientX - rect.left}px`);
     overlay.style.setProperty("--my", `${event.clientY - rect.top}px`);
@@ -104,10 +111,21 @@ export default function Hero({
 
   function handleMouseLeave() {
     const overlay = overlayRef.current;
-    if (!overlay) return;
+    const title = titleRef.current;
+    if (!overlay || !title) return;
+    title.style.setProperty("--tx", "-400px");
+    title.style.setProperty("--ty", "-400px");
     overlay.style.setProperty("--mx", "-400px");
     overlay.style.setProperty("--my", "-400px");
   }
+
+  const eyebrowClasses = classNames("text-label", styles.eyebrow);
+  const headlineClasses = classNames(
+    "text-display",
+    size === "large" ? "text-hero" : "text-headline",
+    styles.headline,
+    serifAccent && styles.serifAccent,
+  );
 
   const ledeClasses = classNames(
     "text-body",
@@ -119,7 +137,7 @@ export default function Hero({
 
   return (
     <section
-      className={classNames(styles.hero, showReveal && revealed && imageIsDark && styles.overDarkImage)}
+      className={classNames(styles.hero, showReveal && revealed && styles.revealed, showReveal && imageIsDark && styles.darkImage)}
       onMouseMove={showReveal ? handleMouseMove : undefined}
       onMouseLeave={showReveal ? handleMouseLeave : undefined}
     >
@@ -146,16 +164,19 @@ export default function Hero({
             {backLabel}
           </ArrowLink>
         )}
-        <p className={`text-label ${styles.eyebrow}`} dangerouslySetInnerHTML={{ __html: eyebrowHtml }} />
-        <h1
-          className={classNames(
-            "text-display",
-            size === "large" ? "text-hero" : "text-headline",
-            styles.headline,
-            serifAccent && styles.serifAccent,
+        <div ref={titleRef} className={styles.title}>
+          {showReveal && <div className={styles.scrim} aria-hidden="true" />}
+          <p className={eyebrowClasses} dangerouslySetInnerHTML={{ __html: eyebrowHtml }} />
+          <h1 className={headlineClasses} dangerouslySetInnerHTML={{ __html: headlineHtml }} />
+          {/* The same words in the color that reads over the photo, shown only
+              inside the cursor hole. */}
+          {showReveal && !revealed && (
+            <div className={styles.titleInHole} aria-hidden="true">
+              <p className={eyebrowClasses} dangerouslySetInnerHTML={{ __html: eyebrowHtml }} />
+              <p className={headlineClasses} dangerouslySetInnerHTML={{ __html: headlineHtml }} />
+            </div>
           )}
-          dangerouslySetInnerHTML={{ __html: headlineHtml }}
-        />
+        </div>
         {ledeVariant === "divider" ? (
           <div className={styles.metaRow}>
             {ledeEl}

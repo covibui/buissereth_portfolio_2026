@@ -98,7 +98,7 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 - **One accent moment per screen height:** one emphasized headline word, one active state, or one data point.
 - **Accent means "look here."** In a chart it marks the single value that matters. Every other value is ink, muted or hairline.
 - **Retired:** `--accent-on-dark`, `--card` and `--card-border`. Accent already passes on ink, and panels are paper or ink. Do not bring them back. **[now]**
-- **Banned:** purple or indigo gradients on white, and any decorative gradient. The caption scrim over photos is allowed.
+- **Banned:** purple or indigo gradients on white, and any decorative gradient. Two scrims are allowed: the caption scrim over photos, and the one behind the hero title.
 - **Exception:** other colors may appear inside an exhibit whose subject is color: the Safe Passage palette and the Virtual Try-On shade diagram. They never leak into the interface.
 
 ## 6. Spacing
@@ -135,6 +135,8 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 | ArrowLink | `@/components/ArrowLink` | `children`, `href?` (omit inside a parent link), `direction?: "forward" \| "back"`, `className?` |
 | Figure | `@/components/Figure` | `caption?`, `src?` and `alt?`, or `children`, `className?` |
 | CaseDiagram | `@/components/CaseDiagram` | `slug`, `decorative?`; also exports `hasDiagram(slug)` and `diagramCaption(slug)` |
+| Button | `@/components/Button` | `children`, `href` or `onClick`, `variant?: "solid" \| "outline"`, `ariaLabel?`, `className?` |
+| Toast | `@/components/Toast` | `message: { text, duration? } \| null`, `onDismiss`, `className?` (the parent positions it) |
 | Header | `@/components/Header` | `config: SiteConfig` |
 | Footer | `@/components/Footer` | `config: SiteConfig` |
 | Hero | `@/components/Hero` | `eyebrow`, `headline`, `lede?`, `ledeVariant?: "plain" \| "divider"`, `size?: "large" \| "compact"`, `showReveal?`, `revealLabel?`, `revealAlign?`, `backHref?`, `backLabel?`, `ledeAside?`, `serifAccent?` |

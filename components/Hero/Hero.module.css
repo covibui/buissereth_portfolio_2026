@@ -55,15 +55,83 @@
   z-index: 2;
 }
 
-/* Set once the revealed photo measures dark (see Hero/index.tsx): the eyebrow,
-   headline, its emphasis and the reveal pill all read from --reveal-ink /
-   --reveal-accent, so flipping the two here turns the whole hero white. The
-   pill keeps its accent-fill hover, which takes ink text over any image. */
-.overDarkImage {
-  --reveal-ink: #fff;
-  --reveal-accent: #fff;
-  --reveal-muted: rgba(255, 255, 255, 0.72);
+/* Copy over the photo takes one color, chosen by how dark the photo measures
+   (see Hero/index.tsx): ink over a light one, white over a dark one. The scrim
+   behind the title takes the opposite color, so an uneven photo can't swallow a
+   word. The accent never sits on a photo: it only passes on plain paper. */
+.hero {
+  --over-image: var(--ink);
+  --scrim: var(--paper);
+}
+
+.darkImage {
+  --over-image: #fff;
+  --scrim: var(--ink);
+}
+
+.revealed {
+  --reveal-ink: var(--over-image);
+  --reveal-accent: var(--over-image);
+  --reveal-muted: var(--over-image);
+}
+
+.revealed.darkImage {
   --reveal-hairline: rgba(255, 255, 255, 0.32);
+}
+
+.title {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* Soft-edged ground behind the title only. At rest it is masked away with the
+   hole; it is full strength under every glyph and fades out past the block.
+   0.64 keeps 12px white text above 4.5:1 even over a pure white patch. */
+.scrim {
+  --bleed: var(--space-48);
+  position: absolute;
+  inset: calc(-1 * var(--bleed));
+  z-index: -1;
+  pointer-events: none;
+  background: var(--scrim);
+  opacity: 0.64;
+  filter: blur(24px);
+  -webkit-mask-image: radial-gradient(
+    circle 240px at calc(var(--tx, -400px) + var(--bleed)) calc(var(--ty, -400px) + var(--bleed)),
+    #000 42%,
+    transparent 74%
+  );
+  mask-image: radial-gradient(
+    circle 240px at calc(var(--tx, -400px) + var(--bleed)) calc(var(--ty, -400px) + var(--bleed)),
+    #000 42%,
+    transparent 74%
+  );
+}
+
+.revealed .scrim {
+  -webkit-mask-image: none;
+  mask-image: none;
+  animation: scrimIn 0.55s ease;
+}
+
+@keyframes scrimIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Cuts over from the paper copy where the hole's soft edge is still dark enough
+   for it, so each letter is always in the color that reads on its own ground. */
+.titleInHole {
+  --reveal-ink: var(--over-image);
+  --reveal-accent: var(--over-image);
+  --reveal-muted: var(--over-image);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle 240px at var(--tx, -400px) var(--ty, -400px), #000 57%, transparent 59%);
+  mask-image: radial-gradient(circle 240px at var(--tx, -400px) var(--ty, -400px), #000 57%, transparent 59%);
 }
 
 /* Optional "← back" link, above the eyebrow on case covers. It sits on bare
