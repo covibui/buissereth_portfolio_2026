@@ -17,8 +17,13 @@
   height: auto;
 }
 
-.low {
-  align-self: end;
+.noteArt {
+  margin-top: var(--space-48);
+}
+
+.sharing {
+  display: grid;
+  gap: var(--space-32);
 }
 
 .under {

@@ -14,7 +14,7 @@ const STEPS = [
 const CAUGHT = [
   { title: "The cake changed size", text: "The sample cake was one size on the first step and another a few screens later." },
   { title: "It answered for the user", text: "On a blank builder, it suggested parts for flavors nobody had picked." },
-  { title: "It sent pictures of screens", text: "The first high-fidelity pass came back as screenshots. You can’t nudge a screenshot." },
+  { title: "It sent pictures of screens", text: "The first high-fidelity pass came back as screenshots. I couldn’t edit anything in them." },
 ];
 
 export default function ClaudeCase() {
@@ -38,10 +38,10 @@ export default function ClaudeCase() {
             <Col at={8} span={5}>
               <Copy>
                 <p>
-                  I still start on paper. What changed is everything after it. My first attempt was to send prompts straight into a design file, and it
-                  came back bare. 
+                  I still start on paper, but the steps after that are different now. My first attempt was to send prompts straight into a design file, and it
+                  came back bare.
                 </p>
-                <p>So I stopped prompting and started writing specs.</p>
+                <p>After that I started writing specs before asking for any screens.</p>
               </Copy>
             </Col>
           </Row>
@@ -58,7 +58,7 @@ export default function ClaudeCase() {
             ))}
           </ol>
           <p className={cx("text-body", styles.under)}>
-            Three of the four steps are mine. The one in the middle is the fast one, and it only works because of the two before it.
+            I do three of the four steps. Claude’s step is the fastest, but the result is only as good as the spec I give it.
           </p>
         </Band>
 
@@ -85,15 +85,15 @@ export default function ClaudeCase() {
           <Row>
             <Col at={1} span={9}>
               <Statement as="h2" className={styles.big}>
-                The facts stay mine. So do the redlines.
+                I supply the facts and I make the corrections.
               </Statement>
             </Col>
             <Col at={7} span={6}>
               <Copy>
                 <p>
-                  Claude can write the page around a fact. It doesn’t get to supply the fact.
+                  Claude can write around a fact I give it. It can’t make one up.
                 </p>
-                <p>I’m self-taught at this and figuring it out in public. The next skill is telling good output from a lucky guess.</p>
+                <p>I’m self-taught at this and still figuring it out. I want to get better at telling when the output is good and when it only looks good.</p>
               </Copy>
             </Col>
           </Row>
@@ -105,7 +105,7 @@ export default function ClaudeCase() {
               <h2 className="text-subhead">What I’m trying next</h2>
             </Col>
             <Col at={5} span={8}>
-              <Statement>On the Satisfactory planner I’m turning the order around, with the data and the math settled before any screen.</Statement>
+              <Statement>On the Satisfactory planner I’m finishing the data and the math before I design any screens.</Statement>
             </Col>
           </Row>
         </Band>

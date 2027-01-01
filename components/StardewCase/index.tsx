@@ -15,20 +15,39 @@ const CROPS = [
   { name: "Strawberry", season: "Spring", price: 120, days: 8, again: true },
 ];
 
-const WINE = [
-  { name: "Fruit", price: 550 },
-  { name: "Wine", price: 1650 },
-  { name: "Wine, with Artisan", price: 2310 },
-  { name: "Aged wine, with Artisan", price: 4620 },
+/* Ancient Fruit, by what it becomes. Prices are from the sheet, at regular quality. */
+const PROCESSED = [
+  { name: "Fruit", price: 550, artisan: 0 },
+  { name: "Jelly", price: 1150, artisan: 1610 },
+  { name: "Wine", price: 1650, artisan: 2310 },
+  { name: "Aged wine", price: 3300, artisan: 4620 },
+];
+const TOP = 4620;
+
+/* Animal products at regular quality. */
+const RANCH = [
+  { raw: "Egg", price: 50, good: "Mayonnaise", sells: 190, artisan: 266 },
+  { raw: "Duck egg", price: 95, good: "Duck mayonnaise", sells: 375, artisan: 525 },
+  { raw: "Milk", price: 125, good: "Cheese", sells: 230, artisan: 322 },
+  { raw: "Goat milk", price: 225, good: "Goat cheese", sells: 400, artisan: 560 },
+  { raw: "Wool", price: 340, good: "Cloth", sells: 470, artisan: 658 },
+  { raw: "Truffle", price: 625, good: "Truffle oil", sells: 1065, artisan: 1491 },
 ];
 
+const percent = (price: number) => `${Math.round((price / 550) * 100)}%`;
 const gold = (amount: number) => `${amount.toLocaleString("en-US")} g`;
 
 export default function StardewCase() {
   return (
     <>
       <article>
-        <Opening meta="Personal / App / Since 2019" title={["Is this worth", "my time?"]} back={{ label: "Personal work", href: "/personal" }} />
+        <Opening meta="Personal / App / Since 2019" title={["Is this worth", "my time?"]} back={{ label: "Personal work", href: "/personal" }}>
+          <p className={cx("text-body", styles.lede)}>
+            Stardew Valley is a farming game. You inherit your grandfather’s old farm, quit your office job and move to a small town to fix the
+            place up. You grow crops, raise animals, fish, mine and get to know the neighbors. Each season is 28 days long, so what you plant and
+            when you plant it matters.
+          </p>
+        </Opening>
         <div className={styles.field}>
           <Painting src="stardew" eager />
           <div className={styles.days} role="img" aria-label="28 days from planting. Pick on day 28.">
@@ -43,38 +62,26 @@ export default function StardewCase() {
 
         <Band>
           <Row>
-            <Col at={1} span={8}>
-              <Statement>Every crop in Stardew Valley sells for something and takes some number of days to grow.</Statement>
+            <Col at={1} span={7}>
+              <Statement as="h2">I love this game.</Statement>
             </Col>
-            <Col at={9} span={4}>
-              <p className="text-body">
-                I kept a spreadsheet of which ones paid for their time. For a class at Drexel I turned it into an app that worked offline.
-              </p>
+            <Col at={8} span={5}>
+              <Copy>
+                <p>
+                  I learned that it’s based on numbers, and that they were carefully curated by its creator, Eric Barone, who made the game by
+                  himself. Every crop has a price and a number of days it takes to grow.
+                </p>
+                <p>
+                  I started a spreadsheet to find out which ones were worth planting. For a class at Drexel I turned it into an app that worked
+                  offline.
+                </p>
+              </Copy>
             </Col>
           </Row>
         </Band>
 
-        <Band tone="sand">
-          <h2 className="text-data">The whole formula</h2>
-          <p className={cx("text-display", styles.formula)}>550 ÷ 28 = 19.6</p>
-          <dl className={styles.terms}>
-            <div>
-              <dt className="text-subhead">550 g</dt>
-              <dd className="text-body">Base price of one Ancient Fruit</dd>
-            </div>
-            <div>
-              <dt className="text-subhead">28 days</dt>
-              <dd className="text-body">From planting to the first harvest</dd>
-            </div>
-            <div>
-              <dt className="text-subhead">19.6 g a day</dt>
-              <dd className="text-body">What one plant earns for each day you wait</dd>
-            </div>
-          </dl>
-        </Band>
-
         <Band>
-          <h2 className={cx(kit.statement, styles.head)}>Sort by what each day is worth</h2>
+          <h2 className={cx(kit.statement, styles.head)}>What a crop earns per day</h2>
           <Table
             label="Six crops by gold a day"
             head={["Crop", "Base price", "Days", "Gold a day", "Season", "After that"]}
@@ -94,29 +101,35 @@ export default function StardewCase() {
               ];
             })}
           />
-          <p className={cx("text-data", kit.quiet, styles.note)}>First harvest only, at base price, before the cost of the seed.</p>
+          <p className={cx("text-data", kit.quiet, styles.note)}>Price divided by days to the first harvest, before the cost of the seed.</p>
         </Band>
 
         <Band tone="tan">
           <Row>
-            <Col at={1} span={5}>
-              <Statement as="h2">Ancient Fruit comes fourth, and then it keeps going.</Statement>
+            <Col at={1} span={4}>
+              <Statement as="h2">Ancient Fruit is worth more as wine.</Statement>
               <Copy className={styles.after}>
                 <p>
-                  It’s slow to start, but it keeps producing afterward, in three seasons out of four. It’s also worth a lot more as wine, which a list of crop prices doesn’t show.
+                  Selling the fruit as it is gets you 100 percent of its price. Jelly, wine and aged wine each sell for more, and the sheet tracks
+                  how much.
                 </p>
-                <p>
-                  So the sheet also counts professions. Tiller adds 10 percent to crops. Artisan adds 40 percent to anything you make from them.
-                </p>
+                <p>Artisan is a profession you can pick in the game. It adds 40 percent to anything you make from a crop or an animal product.</p>
               </Copy>
             </Col>
-            <Col at={7} span={6}>
-              <ol className={styles.wine}>
-                {WINE.map((step) => (
-                  <li key={step.name} style={{ "--bar": `${(step.price / 4620) * 100}%` } as CSSProperties}>
-                    <span className="text-data">{step.name}</span>
-                    <i aria-hidden="true" />
-                    <span className="text-subhead">{gold(step.price)}</span>
+            <Col at={6} span={7}>
+              <ol className={styles.growth}>
+                {PROCESSED.map((step) => (
+                  <li key={step.name}>
+                    <h3 className="text-subhead">{step.name}</h3>
+                    <p className={cx("text-display", styles.percent)}>{percent(step.price)}</p>
+                    <span className={styles.track} aria-hidden="true">
+                      <i style={{ width: `${(step.price / TOP) * 100}%` }} />
+                      {step.artisan > 0 && <i className={styles.extra} style={{ width: `${((step.artisan - step.price) / TOP) * 100}%` }} />}
+                    </span>
+                    <p className="text-data">
+                      {gold(step.price)}
+                      {step.artisan > 0 && `, or ${gold(step.artisan)} with Artisan (${percent(step.artisan)})`}
+                    </p>
                   </li>
                 ))}
               </ol>
@@ -124,20 +137,41 @@ export default function StardewCase() {
           </Row>
         </Band>
 
+        <Band title="Ranching">
+          <Row>
+            <Col at={1} span={7}>
+              <Statement>Ranching is my joy and my stable income, but farming makes more money.</Statement>
+            </Col>
+            <Col at={8} span={5}>
+              <p className="text-body">
+                Most crops stop in the winter, but most animals keep producing as long as they’re fed. Each product can go through a machine
+                before you sell it, so the sheet tracks both prices.
+              </p>
+            </Col>
+          </Row>
+          <div className={styles.ranch}>
+            <Table
+              label="Animal products, sold as they are and processed"
+              head={["Product", "Sold as it is", "Made into", "Sells for", "With Artisan"]}
+              columns="3fr 2fr 3fr 2fr 2fr"
+              rows={RANCH.map((row) => [row.raw, gold(row.price), row.good, gold(row.sells), gold(row.artisan)])}
+            />
+          </div>
+        </Band>
+
         <Band title="The app">
           <Row>
             <Col at={1} span={6}>
-              <Statement>The spreadsheet showed everything at once, and I was the only one who could use it.</Statement>
+              <Statement>The spreadsheet is HUGE and not easy to scan.</Statement>
             </Col>
             <Col at={8} span={5}>
               <Copy>
                 <p>
                   The class was Interactive App Design, so I rebuilt the sheet as a web app in JavaScript that could be installed and used offline. I
-                  modeled the interface on the game’s own menus, because anyone who plays already knows how to read them.
+                  modeled the interface in the game’s nostalgic pixel art.
                 </p>
                 <p>
                   The first pages were static HTML, and every new crop meant editing them by hand. I switched to building the pages from the data.
-                  Loading got slower as the list grew, so the class version shipped with a limited set of crops.
                 </p>
               </Copy>
             </Col>
@@ -149,12 +183,13 @@ export default function StardewCase() {
             <Col at={1} span={4}>
               <h2 className="text-subhead">Where it is now</h2>
               <p className="text-body">
-                I still have the school app, but the offline technology it relied on is deprecated. The original spreadsheet still works.
+                I still have the school app, but the offline technology it relied on is deprecated. The original spreadsheet still works, and I plan
+                to make a new companion app from it in the same pixel style.
               </p>
             </Col>
             <Col at={6} span={7}>
               <h2 className="text-subhead">What’s next</h2>
-              <Statement>A new companion app on the same model, in the same pixel style.</Statement>
+              <Statement>I’m waiting for another huge content update, or maybe even Haunted Chocolatier, the creator’s upcoming game.</Statement>
             </Col>
           </Row>
         </Band>

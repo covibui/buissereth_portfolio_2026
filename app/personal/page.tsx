@@ -132,7 +132,7 @@ export default async function PersonalPage() {
           </p>
           <p className={deck.body}>
             The first version had one problem. Everyone sent their recipes to me instead of adding them, so I became the family
-            typist. In the new one you paste a link, take a photo of the card, or type it in yourself.
+            typist. In the new one you paste a link or type it in yourself.
           </p>
           <ArrowLink href="/personal/del-buico-cookbook">Read the case</ArrowLink>
         </At>
@@ -178,8 +178,8 @@ export default async function PersonalPage() {
           </At>
           <At x={48} y={144} w={560}>
             <h2 className={headline} style={size(72, 48, 1)}>
-              <span className={deck.line}>A house they</span>
-              <span className={deck.line}>couldn&rsquo;t picture</span>
+              <span className={deck.line}>A house</span>
+              <span className={deck.line}>in Phoenix</span>
             </h2>
           </At>
           <At x={48} y={312} w={500}>

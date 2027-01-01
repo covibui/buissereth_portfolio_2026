@@ -4,25 +4,10 @@ import { Painting } from "@/components/Deck";
 import Figure from "@/components/Figure";
 import styles from "./PanDeJamonCase.module.css";
 
-/* The label and menu are set in type here, from the wording on the 2025 originals. */
+/* The label, the menu and the plan pages are exports of Bri's 2025 originals.
+   The plan's financial page stays out. */
 
-const MENU = [
-  {
-    group: "Pan",
-    items: [
-      { name: "Pan de Jamón", size: "20”", price: "$55", text: "A large, rolled loaf filled with ham, raisins, and green olives" },
-      { name: "Medio Pan de Jamón", size: "10”", price: "$35" },
-      { name: "Pan de Jamón con queso", size: "10” | 20”", price: "$65" },
-    ],
-  },
-  {
-    group: "Panecillos",
-    items: [
-      { name: "Panecillos de Jamón", size: "12", price: "$35", text: "12 hambread rolls filled with ham, raisins, and green olives" },
-      { name: "Panecillos de Jamón con queso", size: "12", price: "$35" },
-    ],
-  },
-];
+const IMG = "/images/personal/pan-de-jamon";
 
 export default function PanDeJamonCase() {
   return (
@@ -47,14 +32,13 @@ export default function PanDeJamonCase() {
         <Band>
           <Row>
             <Col at={1} span={7}>
-              <Statement as="h2">It had to make sense to somebody who’d never heard of it.</Statement>
+              <Statement as="h2">Bringing holiday cheer wrapped in dough</Statement>
             </Col>
             <Col at={8} span={5}>
               <Copy>
                 <p>
-                  The buyers were families and holiday hosts, busy households and people looking for a gift. Some of them grew up with this bread. Others were reading the name for the first time.
+                  The buyers were families and holiday hosts, busy households and people looking for a gift. Venezuelans grew up with this bread.
                 </p>
-                <p>So the label says hambread, and the menu says what’s inside. On the menu the bread keeps its real name.</p>
               </Copy>
             </Col>
           </Row>
@@ -63,77 +47,74 @@ export default function PanDeJamonCase() {
         <Band tone="tan">
           <Row>
             <Col at={1} span={7}>
-              <div className={styles.label}>
-                <p className={styles.brand}>Abuelita’s Hambread</p>
-                <p className={styles.tagline}>Baked with Love. Shared with Tradition.</p>
-                <p className={styles.year}>2025</p>
-              </div>
+              <Figure
+                src={`${IMG}/label.webp`}
+                alt="The 2025 label. A sepia portrait of a smiling older woman, then Abuelita’s Hambread, Baked with Love, Shared with Tradition."
+                caption="The label, 2025"
+              />
             </Col>
             <Col at={9} span={4} className={styles.beside}>
               <h2 className={cx("text-display", kit.title, kit.titleSmall)}>The label</h2>
-              <Copy>
-                <p>
-                  “Hambread” does the explaining. “Abuelita” says whose recipe it feels like. The label goes on a gift, so I kept it close to a handwritten tag: a name, one line and the year.
-                </p>
-                
-              </Copy>
+              <p className="text-body">
+                Many of the loaves are given as gifts, so the label is simple. It has a portrait, the name, one line and the year.
+              </p>
             </Col>
           </Row>
         </Band>
 
         <Band>
           <Row>
-            <Col at={1} span={4}>
+            <Col at={1} span={4} className={styles.beside}>
               <h2 className={cx("text-display", kit.title, kit.titleSmall)}>The menu</h2>
               <Copy>
-                <p>
-                  Two shapes, a whole loaf or a dozen rolls, and each one comes with cheese if you want it. Under the first item of each group is a
-                  line that says what’s inside, so nobody has to ask before they order.
-                </p>
+                <p>You can order a whole loaf, a half loaf or a dozen rolls, with or without cheese. The names stay in Spanish and the line under each one says what’s inside.</p>
                 <p>Orders are placed ahead and picked up locally.</p>
               </Copy>
             </Col>
             <Col at={6} span={7}>
-              <Figure caption="Label and menu, rebuilt for this page from the wording on the 2025 originals.">
-                <div className={styles.menu}>
-                  {MENU.map((section) => (
-                    <section key={section.group}>
-                      <h3>{section.group}</h3>
-                      <ul>
-                        {section.items.map((item) => (
-                          <li key={item.name}>
-                            <span>{item.name}</span>
-                            <span>{item.size}</span>
-                            <span>{item.price}</span>
-                            {item.text && <p>{item.text}</p>}
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  ))}
-                </div>
-              </Figure>
+              <Figure
+                src={`${IMG}/menu.webp`}
+                alt="The 2025 menu card. Pan de Jamón 20 inch, $55. Medio Pan de Jamón 10 inch, $35. Pan de Jamón con queso, $65. Panecillos de Jamón, 12 for $35. Panecillos de Jamón con queso, 12 for $35."
+                caption="The menu card, 2025"
+              />
             </Col>
           </Row>
         </Band>
 
-        <Band tone="ink">
+        <Band title="The plan" tone="stone">
           <Row>
-            <Col at={1} span={3}>
-              <h2 className="text-subhead">The plan had four steps</h2>
+            <Col at={1} span={7}>
+              <Figure src={`${IMG}/deck-cover.webp`} alt="Cover of the plan: Holiday Project, with three photos of sliced pan de jamón" caption="Cover of the plan, October 2025" />
+            </Col>
+            <Col at={9} span={4} className={styles.beside}>
+              <Copy>
+                <p>I also wrote a plan for the season: who would buy it, how they would order it and what it would take to make.</p>
+                <p>It had four steps, with a soft launch on November 1st.</p>
+              </Copy>
               <ol className={cx("text-body", styles.plan)}>
-                <li>Tasting</li>
+                <li>Menu and recipe tasting</li>
                 <li>Branding and packaging</li>
-                <li>Marketing</li>
-                <li>Launch</li>
+                <li>Marketing and distribution</li>
+                <li>Launch and evaluation</li>
               </ol>
             </Col>
-            <Col at={5} span={8}>
+          </Row>
+          <div className={styles.canvas} role="region" aria-label="The business model canvas, scroll sideways on a phone" tabIndex={0}>
+            <Figure
+              src={`${IMG}/deck-canvas.webp`}
+              alt="The business model canvas: partners, activities, resources, value, customer relationships, channels, customer segments, costs and revenue streams"
+              caption="The business model canvas"
+            />
+          </div>
+        </Band>
+
+        <Band tone="ink">
+          <Row>
+            <Col at={1} span={7}>
               <Statement>From one kitchen to the whole block.</Statement>
-              <p className={cx("text-body", styles.after)}>
-                The tasting came before any design work. The branding line in the budget
-                was $0. My note next to it says “I can do this for free!”
-              </p>
+            </Col>
+            <Col at={9} span={4} className={styles.beside}>
+              <p className="text-body">The branding line in the budget was $0. My note next to it says “I can do this for free!”</p>
             </Col>
           </Row>
         </Band>

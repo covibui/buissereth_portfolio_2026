@@ -1,3 +1,8 @@
+.lede {
+  max-width: 56ch;
+  margin-block: var(--space-32) var(--space-48);
+}
+
 .field {
   position: relative;
   height: clamp(440px, 68vw, 980px);
@@ -32,19 +37,6 @@
   bottom: var(--space-8);
 }
 
-.formula {
-  font-size: clamp(44px, 13.4vw, 196px);
-  line-height: 1.05;
-  white-space: nowrap;
-}
-
-.terms {
-  display: grid;
-  grid-template-columns: 5fr 3fr 4fr;
-  gap: var(--space-24);
-  margin-top: var(--space-32);
-}
-
 .head {
   margin-bottom: var(--space-48);
 }
@@ -75,34 +67,49 @@
   margin-top: var(--space-32);
 }
 
-.wine {
+/* What each step adds: the dark bar is the price, the orange one is Artisan. */
+
+.growth {
   display: grid;
-  gap: var(--space-24);
+  gap: var(--space-32);
   list-style: none;
 }
 
-.wine li {
+.growth li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: var(--space-4) var(--space-16);
+  gap: var(--space-8) var(--space-16);
 }
 
-.wine li > span:first-child {
+.percent {
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1;
+}
+
+.track {
+  display: flex;
   grid-column: 1 / -1;
+  height: 40px;
 }
 
-.wine i {
-  width: var(--bar);
-  height: 56px;
+.track i {
   background: #5b2238;
 }
 
-@media (max-width: 720px) {
-  .terms {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.track .extra {
+  background: var(--accent);
+}
 
+.growth li > p:last-child {
+  grid-column: 1 / -1;
+}
+
+.ranch {
+  margin-top: var(--space-64);
+}
+
+@media (max-width: 720px) {
   .days {
     height: 88%;
   }

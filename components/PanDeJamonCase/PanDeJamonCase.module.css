@@ -13,78 +13,6 @@
   align-self: center;
 }
 
-/* Gift label: warm cream, one ink, small capitals. */
-
-.label {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: var(--space-16);
-  aspect-ratio: 7 / 5;
-  padding: var(--space-32);
-  background: #fbf3e2;
-  color: #3a2418;
-  text-align: center;
-}
-
-.brand {
-  font-family: var(--font-serif);
-  font-size: clamp(36px, 5.4vw, 80px);
-  font-variant-caps: small-caps;
-  line-height: 0.95;
-}
-
-.tagline {
-  font-family: var(--font-serif);
-  font-size: clamp(16px, 1.5vw, 22px);
-}
-
-.year {
-  font-family: var(--font-serif);
-  font-variant-numeric: oldstyle-nums;
-  letter-spacing: 0.12em;
-}
-
-.menu {
-  display: grid;
-  gap: var(--space-40);
-  padding: clamp(24px, 4vw, 56px);
-  background: #fbf3e2;
-  color: #3a2418;
-  font-family: var(--font-serif);
-}
-
-.menu h3 {
-  font-size: clamp(36px, 4vw, 56px);
-  font-weight: 400;
-  font-variant-caps: small-caps;
-  line-height: 1;
-}
-
-.menu ul {
-  display: grid;
-  gap: var(--space-16);
-  margin-top: var(--space-16);
-  list-style: none;
-}
-
-.menu li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content 48px;
-  gap: 0 var(--space-16);
-  font-size: clamp(18px, 1.7vw, 24px);
-}
-
-.menu li > span:nth-child(n + 2) {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.menu li > p {
-  grid-column: 1;
-  font-size: 16px;
-}
-
 .plan {
   display: grid;
   gap: var(--space-4);
@@ -92,7 +20,18 @@
   padding-left: 1.25em;
 }
 
-.after {
-  max-width: 56ch;
-  margin-top: var(--space-32);
+.canvas {
+  margin-top: var(--space-64);
+}
+
+@media (max-width: 720px) {
+  .canvas {
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  .canvas figure {
+    width: 1040px;
+  }
 }

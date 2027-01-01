@@ -19,7 +19,7 @@ export default function PhoenixCase() {
   return (
     <>
       <article>
-        <Opening meta="Personal / Interiors and yard / 2025" title={["A house they", "couldn’t picture"]} back={{ label: "Personal work", href: "/personal" }} className={kit.flushBottom}>
+        <Opening meta="Personal / Interiors and yard / 2025" title={["A house", "in Phoenix"]} back={{ label: "Personal work", href: "/personal" }} className={kit.flushBottom}>
           <p className={cx("text-body", styles.lede)}>
             Someone in my family bought a house and couldn’t picture living in it. The yard was bare dirt and a pool.
           </p>
@@ -31,32 +31,25 @@ export default function PhoenixCase() {
         <Band>
           <Row>
             <Col at={1} span={7}>
-              <Statement as="h2">Make the most of what’s already there.</Statement>
+              <Statement as="h2">I gave myself a crash course in landscaping.</Statement>
             </Col>
             <Col at={8} span={5}>
               <Copy>
                 <p>
-                  They already owned good furniture, but it wasn’t arranged into rooms. So I planned around the pieces they had before adding anything,
-                  then drew the yard so they could see it too.
+                  I made a great effort to learn landscaping, landscape architecture, how to read and make blueprints, and how to plan the
+                  space.
                 </p>
+                <p>My sketch was handed off to contractors for quotes. I successfully learned a new skill.</p>
               </Copy>
               <p className={cx("text-data", kit.quiet, styles.note)}>A Gauguin stands in for the real yard. The home and its owner stay private.</p>
             </Col>
           </Row>
-          <ol className={styles.layers}>
-            {LAYERS.map((layer) => (
-              <li key={layer.name}>
-                <h3 className={kit.intro}>{layer.name}</h3>
-                <p className="text-body">{layer.text}</p>
-              </li>
-            ))}
-          </ol>
         </Band>
 
         <Band title="The yard" tone="stone">
           <Row>
             <Col at={1} span={7}>
-              <Figure caption="The backyard from above. Address and lot details are removed.">
+              <Figure caption="The sketch I handed off to contractors for quotes. Address and lot details are removed.">
                 <Pinned
                   src={`${IMG}/yard-plan.webp`}
                   alt="Plan of the backyard from above, with the pool, turf, patio and planting beds around the house"
@@ -75,12 +68,11 @@ export default function PhoenixCase() {
               </Figure>
             </Col>
             <Col at={8} span={5}>
-              <p className={cx("text-body", styles.gap)}>I treated the empty yard as a space to compose, the same way I’d lay out a page.</p>
               <Notes
                 items={[
                   { title: "Side path", text: "Stepping stones through gravel, beside a planting bed that runs the length of the wall." },
                   { title: "Turf", text: "A curved lawn, kept to the corner beside the pool." },
-                  { title: "Pool", text: "It was already there, and so was the deck around it. Both stay." },
+                  { title: "Pool", text: "The pool and the deck around it were already there, and both stay." },
                   { title: "Pergola", text: "The deck extends to hold a seating area that faces the pool." },
                   { title: "Dining and kitchen", text: "A table under the covered patio, next to an outdoor kitchen on new decking." },
                   { title: "Gate side", text: "Trees and low planting along the wall, with lights on the way in." },
@@ -100,7 +92,7 @@ export default function PhoenixCase() {
             <Figure src={`${IMG}/kitchen.webp`} alt="Render of the outdoor dining and kitchen area" caption="Dining and kitchen" />
           </div>
           <p className={cx("text-body", styles.under)}>
-            I built the yard in The Sims 4. It’s a strange tool for a landscape plan, but it shows the yard from eye level, by day and by night, and it cost nothing extra.
+            I built the yard in The Sims 4. It’s a strange tool for a landscape plan, but it shows the yard from eye level, by day and by night and other angles.
           </p>
         </Band>
 
@@ -111,20 +103,31 @@ export default function PhoenixCase() {
             columns="3fr 5fr 4fr"
             rows={[
               ["Planting", "Native cacti, agave, Texas sage and brittlebush", "They live on very little water."],
-              ["Ground", "Natural rock, with pavers that match the existing ones", "Less to water, and nothing to rip out."],
+              ["Ground", "Natural rock, with pavers that match the existing ones", "Rock doesn’t need water, and the existing pavers can stay."],
               ["Privacy", "Arizona cypress, juniper, Carolina cherry or oleander", "A hedge screens the neighbors without a taller wall."],
               ["Light", "Solar lights in the gaps between pavers", "No wiring to run across the yard."],
-              ["Shade", "Outdoor curtains on the west side", "They block the late sun and open when it’s gone."],
+              ["Shade", "Outdoor curtains on the west side", "They block the sun in the late afternoon."],
             ]}
           />
         </Band>
 
-        <Band>
+        <Band title="The rooms">
           <Row>
-            <Col at={4} span={8}>
-              <Statement>This page stops at the proposal, July 2025.</Statement>
+            <Col at={1} span={7}>
+              <Statement>They already owned good furniture, but it wasn’t arranged into rooms.</Statement>
+            </Col>
+            <Col at={8} span={5}>
+              <p className="text-body">I planned each room around the pieces they had before adding anything new. I worked in three passes.</p>
             </Col>
           </Row>
+          <ol className={styles.layers}>
+            {LAYERS.map((layer) => (
+              <li key={layer.name}>
+                <h3 className={kit.intro}>{layer.name}</h3>
+                <p className="text-body">{layer.text}</p>
+              </li>
+            ))}
+          </ol>
         </Band>
       </article>
       <NextCase title="Stardew planner" href="/personal/stardew-calculator" count="Personal 3 of 7" />

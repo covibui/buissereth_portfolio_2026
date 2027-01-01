@@ -18,118 +18,109 @@
   margin-bottom: var(--space-48);
 }
 
-.tools {
-  list-style: none;
+.art {
+  height: clamp(300px, 50vw, 720px);
 }
 
-.tools li {
-  display: grid;
-  grid-template-columns: 4fr 4fr 4fr;
-  gap: var(--space-4) var(--space-24);
-  padding-block: var(--space-16);
-  border-top: 1px solid var(--hairline);
-}
-
-.under {
-  max-width: 56ch;
-  margin-top: var(--space-32);
-}
-
-/* The line: four stops that snake down over the painting. */
-
-.lineBand {
-  position: relative;
-}
-
-.lineBand > :first-child {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.lineInner {
-  position: relative;
-  max-width: 1440px;
-  margin-inline: auto;
-  padding: var(--case-gap) var(--gutter);
-}
-
-.lineInner > h2 {
-  width: fit-content;
-  padding: var(--space-8) var(--space-24);
-  margin-left: calc(-1 * var(--space-24));
-  background: var(--paper);
-}
-
-.line {
-  display: grid;
-  list-style: none;
-}
-
-.line li {
-  position: relative;
-  display: grid;
-  gap: var(--space-8);
-  width: 54%;
-  padding: var(--space-32);
-  background: var(--paper);
-}
-
-.line li:nth-child(even) {
-  justify-self: end;
-}
-
-/* The belt between stops. */
-.line li + li {
-  margin-top: var(--space-64);
-}
-
-.line li + li::before {
-  content: "";
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  width: 4px;
-  height: var(--space-64);
-  background: var(--accent);
-}
-
-.line li:nth-child(even)::before {
-  left: 4%;
-}
-
-.line li:nth-child(odd)::before {
-  left: 96%;
-}
-
-.amount {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--space-16);
-}
-
-.figure {
-  font-size: clamp(56px, 6.6vw, 96px);
-  line-height: 1;
-}
-
-.review {
-  margin-top: var(--space-64);
-}
-
+.review,
 .verdict {
   margin-top: var(--space-64);
 }
 
-.rated {
-  width: fit-content;
-  padding: var(--space-8) var(--space-24);
-  border: 3px solid var(--accent);
-  color: var(--accent);
-  rotate: -3deg;
+.verdict {
+  align-items: center;
+}
+
+.plate {
+  width: 100%;
+  height: auto;
+}
+
+/* The example: two inputs, a block of machines, one output, joined by belts. */
+
+.flow {
+  --belt: 8px solid var(--accent);
+  display: grid;
+  grid-template-columns: 4fr 6fr 4fr;
+  align-items: center;
+}
+
+.inputs {
+  display: grid;
+  gap: var(--space-48);
+}
+
+.amount {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
+}
+
+.amount::after {
+  content: "";
+  grid-row: 1;
+  grid-column: 2;
+  border-top: var(--belt);
+}
+
+.amount > :last-child {
+  grid-column: 1 / -1;
+}
+
+.figure {
+  font-size: clamp(56px, 6.6vw, 96px);
+  line-height: 0.9;
+}
+
+.output {
+  grid-template-columns: minmax(0, 1fr) max-content;
+}
+
+.output::after {
+  grid-column: 1;
+}
+
+.output > * {
+  grid-column: 2;
+}
+
+.output > :last-child {
+  grid-column: 2;
+}
+
+.machines {
+  display: grid;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.machines > div {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-8);
+}
+
+.machines i {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--paper-72);
+  font-style: normal;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-32) var(--space-24);
+  margin-top: var(--space-64);
+  list-style: none;
+}
+
+.steps h3 {
+  margin-bottom: var(--space-8);
 }
 
 @media (max-width: 900px) {
@@ -142,16 +133,32 @@
     display: block;
   }
 
-  .tools li {
+  .counts {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .line li {
-    width: 92%;
-    padding: var(--space-24);
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-32);
   }
 
-  .line li:nth-child(n)::before {
-    left: 50%;
+  .inputs {
+    gap: var(--space-24);
+  }
+
+  .amount::after {
+    display: none;
+  }
+
+  .output {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .output > :nth-child(n) {
+    grid-column: 1;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
