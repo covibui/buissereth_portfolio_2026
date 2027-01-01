@@ -17,9 +17,10 @@
   top: 12%;
   width: 46%;
   height: 52%;
-  background: radial-gradient(closest-side, var(--shade) 55%, transparent);
+  background: var(--shade);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
   mix-blend-mode: soft-light;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease, background-color 0.5s ease;
 }
 
 .controls {

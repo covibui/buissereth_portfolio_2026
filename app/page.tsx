@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import cx from "classnames";
 import ArrowLink from "@/components/ArrowLink";
 import ContactSlide from "@/components/ContactSlide";
-import Deck, { At, Half, Painting, SelectionBox, Slide, Thread, after, deck, paintingSource, size } from "@/components/Deck";
+import Deck, { At, Cursor, Half, Painting, SelectionBox, Slide, Thread, after, deck, paintingSource, size } from "@/components/Deck";
 import { getSiteConfig } from "@/lib/config";
 import { getHomePage, getPointOfView } from "@/lib/pages";
 import CaseIndex from "./_components/CaseIndex";
@@ -30,7 +30,20 @@ const FINDINGS = [
   { name: "Compliance", text: "The route matched a past fraud case, so audits had to be part of the plan.", x: 1157, y: 598, pin: [89.7, 60] },
 ];
 
+/** In design px from the corner of the "product designer" box. The tail runs on for tall windows. */
+const INTRO_LINE =
+  "M0 0C36 4 42-38 10-56C-22-72-30-28 16-32C58-36 62-116 125-122C240-132 318-30 360 71C428 230 375 485 255 535C135 575 75 485 143 457C215 435 195 565 115 605C35 645 35 745 35 869V1500";
+
 const FLOW = ["Heuristics", "Personas", "Usability test 1", "Usability test 2", "Two prototypes"];
+
+const MADE = ["Brand identity", "Glow into Summer campaign", "Social templates", "Website design"];
+
+/** Three petals of the logo: a circle with one square corner. The pen starts at the corner. */
+const PETALS = [
+  "M0.5 0.5H200A199.5 199.5 0 1 1 0.5 200Z",
+  "M399.5 0.5V200A199.5 199.5 0 1 1 200 0.5Z",
+  "M0.5 399.5V200A199.5 199.5 0 1 1 200 399.5Z",
+];
 
 export default async function HomePage() {
   const { frontmatter: pov } = await getPointOfView();
@@ -43,7 +56,7 @@ export default async function HomePage() {
           <div className={styles.canvas} aria-hidden="true">
             <img {...paintingSource("cover-back")} sizes="(max-aspect-ratio: 1 / 1) 110vw, 100vw" alt="" className={styles.back} fetchPriority="high" />
           </div>
-          <h1 className={cx(headline, styles.coverTitle)} style={size(200, 66)}>
+          <h1 className={cx(headline, styles.coverTitle)} style={size(144, 56)}>
             <span className={deck.line}>Thoughtful</span>
             <span className={deck.line}>by design</span>
           </h1>
@@ -57,10 +70,7 @@ export default async function HomePage() {
       </Slide>
 
       <Slide id="introduction" label="Introduction" className={styles.intro}>
-        <At x={560} y={32} w={354} h={991} className={deck.deskOnly} aria-hidden>
-          <Thread viewBox="0 0 354 991" d="M0 991C0 867 0 767 80 727C160 687 180 557 108 579C40 607 100 697 220 657C340 607 393 353 325 193C277 81 193-8 61 0" />
-        </At>
-        <At x={800} y={320} w={900} h={648} fit="art" enter="rise" drift={-0.03} className={styles.flower} aria-hidden>
+        <At x={800} y={320} w={900} h={648} fit="art" className={styles.flower} aria-hidden>
           <Painting src="flower" />
         </At>
         <At x={48} y={112}>
@@ -72,8 +82,9 @@ export default async function HomePage() {
             <span className={styles.boxed}>
               product designer.
               <SelectionBox className={styles.boxGrow} />
-              <span className={styles.curl} aria-hidden="true">
-                <Thread viewBox="0 0 115 119" d="M0 4C42-14 62 36 30 54C0 68-10 26 36 30C80 34 115 62 115 120" />
+              {/* One line, measured from the box's corner: round the statement and down to the next slide. */}
+              <span className={styles.line} aria-hidden="true">
+                <Thread viewBox="0 0 54 54" seconds={4} delay={1300} d={INTRO_LINE} />
               </span>
             </span>{" "}
             I work with big-picture ideas &mdash; and turn it into products, systems, and services to ship.
@@ -96,9 +107,9 @@ export default async function HomePage() {
       </Slide>
 
       <Slide id="work" label="Selected work" className={styles.index}>
-        <At x={560} y={0} w={42} h={120} className={deck.deskOnly} aria-hidden>
+        <At x={560} y={0} w={42} h={120} className={cx(deck.deskOnly, styles.indexLine)} aria-hidden>
           <Thread viewBox="0 0 42 120" d="M0 0C0 80 0 120 42 120" />
-          <i className={styles.dotEnd} />
+          <i className={cx(styles.dotEnd, deck.pop)} style={after(1500)} />
         </At>
         <At x={0} y={112} w={336} h={424} className={cx(deck.bleed, styles.numeral)}>
           <Painting src="index-9" />
@@ -106,14 +117,14 @@ export default async function HomePage() {
             9
           </span>
         </At>
-        <At x={48} y={562} w={540}>
-          <h2 className={headline} style={size(54, 44, 1.03)}>
+        <At x={48} y={568} w={540}>
+          <h2 className={headline} style={size(48, 40, 1.05)}>
             <span className={deck.line}>problems that</span>
             <span className={deck.line}>started as</span>
             <span className={cx(deck.line, deck.accent)}>someone&rsquo;s idea.</span>
           </h2>
         </At>
-        <At x={48} y={768} w={456}>
+        <At x={48} y={744} w={456}>
           <p className={cx(deck.body, deck.muted)}>
             My job is to find the real problem inside the mess, then frame it into something a team could actually decide on and build.
           </p>
@@ -128,56 +139,59 @@ export default async function HomePage() {
           <p className={meta}>01 / Branding, Design Systems, Operations / 2025</p>
         </At>
         <div className={styles.vmcArt} aria-hidden="true">
-          <At x={0} y={404} w={322} h={408} fit="art" drift={0.05}>
+          <At x={0} y={404} w={322} h={408} fit="art" >
             <Painting src="vmc-v" />
           </At>
-          <At x={322} y={112} w={372} h={700} fit="art" drift={0.12}>
+          <At x={322} y={112} w={372} h={700} fit="art" >
             <Painting src="vmc-m" />
-            <SelectionBox className={deck.fade} />
+            <span className={cx(styles.picked, deck.fade)} style={after(2600)}>
+              <SelectionBox />
+            </span>
           </At>
-          <At x={694} y={428} w={312} h={384} fit="art" drift={0.02}>
+          <At x={694} y={428} w={312} h={384} fit="art" >
             <Painting src="vmc-c" />
           </At>
           <span className={cx(deck.type, deck.display, styles.letters)} style={size(497, 170)}>
             VMC
           </span>
         </div>
-        <At x={48} y={833} w={540}>
-          <h2 className={headline} style={size(54, 44, 1.04)}>
+        <At x={48} y={836} w={540}>
+          <h2 className={headline} style={size(48, 40, 1.05)}>
             <span className={deck.line}>One brand for</span>
             <span className={deck.line}>two specialties</span>
           </h2>
         </At>
-        <At x={618} y={828} w={560}>
+        <At x={618} y={836} w={560}>
           <p className={deck.body}>
             Vital Medical Care &amp; Aesthetics is an internal medicine practice and an aesthetics clinic with one front desk. It grew
             fast, and it looked like a different business everywhere it showed up. I built one brand for both sides, then documented
             how the clinic runs.
           </p>
         </At>
-        <At x={1230} y={832} w={162}>
+        <At x={1230} y={836} w={162}>
           <ArrowLink href="/work/vmc-aesthetics">Read the case</ArrowLink>
         </At>
         <At x={1050} y={112} w={342}>
           <h3 className="text-label">Made with it</h3>
           <ul className={cx(deck.small, styles.made)}>
-            <li>Brand identity</li>
-            <li>Glow into Summer campaign</li>
-            <li>Social templates</li>
-            <li>Website design</li>
+            {MADE.map((item, index) => (
+              <li key={item} className={deck.fade} style={after(1400 + index * 200)}>
+                {item}
+              </li>
+            ))}
           </ul>
         </At>
         <At x={1050} y={620} w={342}>
           <dl className={styles.outcomes}>
-            <div>
+            <div className={deck.rise} style={after(2200)}>
               <dt className={cx(deck.body, deck.strong)}>One brand</dt>
               <dd className={deck.small}>Internal medicine and aesthetics use the same logo, type and color.</dd>
             </div>
-            <div>
+            <div className={deck.rise} style={after(2500)}>
               <dt className={cx(deck.body, deck.strong)}>Templates</dt>
               <dd className={deck.small}>Safe-zone guides let the staff make their own social posts.</dd>
             </div>
-            <div>
+            <div className={deck.rise} style={after(2800)}>
               <dt className={cx(deck.body, deck.strong)}>Procedures</dt>
               <dd className={deck.small}>Booking, billing and cancellations each have a written guide.</dd>
             </div>
@@ -187,25 +201,25 @@ export default async function HomePage() {
 
       <Slide id="vitality" label="Vitality" className={styles.vitality}>
         <At x={0} y={0} w={1440} h={1024} className={cx(deck.bleed, styles.vitalityArt)}>
-          <Painting src="vitality" />
+          <Painting src="vitality" className={styles.branch} />
           <span className={styles.vitalityShade} />
         </At>
-        <At x={-24} y={176} w={1464} enter="wipe" className={styles.vitalityTitle}>
+        <At x={-24} y={176} w={1464} enter="wipe" delay={900} className={styles.vitalityTitle}>
           <h2 className={light} style={size(486, 118)}>
             Vitality
           </h2>
         </At>
-        <At x={48} y={638} w={420}>
+        <At x={48} y={640} w={420} enter="fade" delay={2300}>
           <p className={deck.small}>02 / Brand &amp; Product Vision / Ongoing</p>
         </At>
-        <At x={48} y={670} w={232}>
+        <At x={48} y={672} w={232} enter="rise" delay={2400}>
           <p className={deck.body}>
             Having fixed a practice that grew without a system, the same founder is building the next venture the opposite way &mdash;
             brand, product, and operating model framed before launch, not after.
           </p>
         </At>
-        <At x={792} y={778} w={600} className={cx(deck.end, styles.vitalityLine)}>
-          <h3 className={headline} style={size(54, 34, 1.04)}>
+        <At x={792} y={788} w={600} enter="rise" delay={2600} className={cx(deck.end, styles.vitalityLine)}>
+          <h3 className={headline} style={size(48, 34, 1.05)}>
             <span className={deck.line}>A second venture,</span>
             <span className={deck.line}>designed deliberately</span>
           </h3>
@@ -214,17 +228,17 @@ export default async function HomePage() {
       </Slide>
 
       <Slide id="safe-passage" label="Safe Passage" className={styles.passage}>
-        <At x={732} y={64} w={708} h={903} className={styles.panel} aria-hidden />
-        <At x={48} y={96} w={500}>
+        <At x={732} y={64} w={708} h={903} className={styles.panel} aria-hidden data-ground="ink" />
+        <At x={48} y={112} w={500}>
           <p className={meta}>03 / Branding, Business and Design Strategy / 2026</p>
         </At>
-        <At x={48} y={233} w={560}>
+        <At x={48} y={144} w={560}>
           <h2 className={light} style={size(54, 44)}>
             <span className={deck.line}>Making the case</span>
             <span className={deck.line}>for the journey.</span>
           </h2>
         </At>
-        <At x={48} y={368} w={500} className={styles.passageCopy}>
+        <At x={48} y={280} w={500} className={styles.passageCopy}>
           <p className={deck.body}>
             The project started with a pitch deck, but there was an opportunity to do more than put a presentation together. I helped
             shape the business documentation and give the company its first visual identity, creating a more cohesive and credible
@@ -232,8 +246,8 @@ export default async function HomePage() {
           </p>
           <ArrowLink href="/work/dine-safe-passage">Read the case</ArrowLink>
         </At>
-        <At x={48} y={723} w={1344} className={cx(deck.end, styles.passageName)}>
-          <p className={cx(deck.type, deck.display, deck.accent)} style={size(198, 76)}>
+        <At x={48} y={768} w={1344} enter="wipe" delay={2900} className={cx(deck.end, styles.passageName)}>
+          <p className={cx(deck.type, deck.display, deck.accent)} style={size(144, 60)}>
             Safe Passage
           </p>
         </At>
@@ -243,8 +257,8 @@ export default async function HomePage() {
             {FINDINGS.map((finding, index) => (
               <span
                 key={finding.name}
-                className={cx("text-data", styles.pin, deck.pop)}
-                style={{ left: `${finding.pin[0]}%`, top: `${finding.pin[1]}%`, "--delay": `${300 + index * 220}ms` } as CSSProperties}
+                className={cx("text-data", styles.pin)}
+                style={{ left: `${finding.pin[0]}%`, top: `${finding.pin[1]}%`, "--delay": `${500 + index * 550}ms` } as CSSProperties}
                 aria-hidden="true"
               >
                 {index + 1}
@@ -253,7 +267,7 @@ export default async function HomePage() {
           </At>
           <ol className={styles.findings}>
             {FINDINGS.map((finding, index) => (
-              <li key={finding.name}>
+              <li key={finding.name} className={deck.rise} style={after(700 + index * 550)}>
                 <span className={cx("text-data", deck.accent)} aria-hidden="true">
                   {index + 1}
                 </span>
@@ -266,13 +280,13 @@ export default async function HomePage() {
       </Slide>
 
       <Slide id="small-decisions" label="A hundred small decisions" ground="ink" className={styles.decisions}>
-        <At x={-102} y={-77} w={1025} h={1230} fit="art" enter="fade" className={styles.hands} aria-hidden>
+        <At x={-102} y={-77} w={1025} h={1230} fit="art" enter="fade" delay={300} className={styles.hands} aria-hidden>
           <Painting src="hands" />
         </At>
         <At x={387} y={714} w={345} h={310} className={deck.deskOnly} aria-hidden>
-          <Thread viewBox="0 0 345 181" d="M0 0C0 78 41 160 122 129C254 78 345 133 345 181" />
+          <Thread viewBox="0 0 345 181" seconds={2.4} delay={3600} d="M0 0C0 78 41 160 122 129C254 78 345 133 345 181" />
         </At>
-        <At x={400} y={177} w={992} className={deck.end}>
+        <At x={400} y={176} w={992} enter="fade" delay={500} className={deck.end}>
           <p className={cx(light, deck.run)} style={size(54, 30)}>
             <span className={deck.line}>The difference between good design</span>
             <span className={deck.line}>and great design is rarely one big idea,</span>
@@ -280,19 +294,19 @@ export default async function HomePage() {
           </p>
         </At>
         <h2 className={styles.hundred}>
-          <At as="span" x={130} y={470} w={700} className={styles.focus}>
-            <span className={cx(deck.type, deck.display, deck.accent, deck.line)} style={size(350, 190)}>
+          <At as="span" x={200} y={470} w={700} className={styles.focus} delay={1400}>
+            <span className={cx(deck.type, deck.display, deck.accent, deck.line)} style={size(288, 160)}>
               100
             </span>
           </At>
-          <At as="span" x={561} y={508} w={831} className={cx(deck.end, styles.focus)} delay={150}>
-            <span className={cx(deck.type, deck.display, deck.accent, deck.line)} style={size(150, 74, 0.68)}>
+          <At as="span" x={561} y={488} w={831} className={cx(deck.end, styles.focus)} delay={2100}>
+            <span className={cx(deck.type, deck.display, deck.accent, deck.line)} style={size(120, 64, 0.75)}>
               <span className={deck.line}>small</span>
               <span className={deck.line}>decisions</span>
             </span>
           </At>
         </h2>
-        <At x={572} y={748} w={820} className={deck.end}>
+        <At x={572} y={748} w={820} enter="fade" delay={3600} className={deck.end}>
           <p className={light} style={size(54, 30)}>
             made with care.
           </p>
@@ -301,22 +315,25 @@ export default async function HomePage() {
 
       <Slide id="point-of-view" label="Point of view" className={styles.pov}>
         <At x={625} y={0} h={100} w={1} className={deck.deskOnly} aria-hidden>
-          <Thread viewBox="0 0 1 100" d="M0 0V100" />
-          <i className={styles.dotEnd} />
+          <Thread viewBox="0 0 1 100" seconds={0.6} delay={100} d="M0 0V100" />
+          <i className={cx(styles.dotEnd, deck.pop)} style={after(600)} />
         </At>
         <At x={625} y={892} h={132} w={1} className={deck.deskOnly} aria-hidden>
-          <Thread viewBox="0 0 1 132" d="M0 0V132" />
-          <i className={styles.dotStart} />
+          <Thread viewBox="0 0 1 132" seconds={0.6} delay={5400} d="M0 0V132" />
+          <i className={cx(styles.dotStart, deck.pop)} style={after(5200)} />
         </At>
-        <At x={48} y={111} w={560}>
-          <h2 className={headline} style={size(162, 92, 0.89)}>
+        <At x={48} y={112} w={560}>
+          <h2 className={headline} style={size(96, 64, 0.95)}>
             <span className={deck.line}>Point</span>
             <span className={deck.line}>of view</span>
           </h2>
         </At>
         <div className={styles.petals}>
           {pov.principles.map((principle, index) => (
-            <div key={principle.title} className={cx(styles.petal, deck.pop)} style={after(index * 180)}>
+            <div key={principle.title} className={styles.petal} style={after(600 + index * 800)}>
+              <svg viewBox="0 0 400 400" className={styles.outline} aria-hidden="true">
+                <path d={PETALS[index]} pathLength={1} />
+              </svg>
               <span className={cx("text-data", deck.muted)}>0{index + 1}</span>
               <h3 className={cx(deck.body, deck.strong)}>{principle.title}</h3>
               <p className={deck.body}>{principle.body}</p>
@@ -327,7 +344,10 @@ export default async function HomePage() {
               <Painting src="petal" />
             </div>
             <SelectionBox />
-            <i className={styles.radius} />
+            <span className={styles.radius}>
+              <i />
+              <Cursor className={styles.radiusCursor} />
+            </span>
           </div>
         </div>
       </Slide>
@@ -338,24 +358,24 @@ export default async function HomePage() {
             <Painting src="security" alt="Woodblock print under a grid of 25 cells. The darkest orange cells mark the applications to assess first. Illustrative." />
             <span className={styles.heat} aria-hidden="true">
               {RISK.map((level, index) => (
-                <i key={index} data-level={level} className={deck.fade} style={after(200 + (2 - level) * 400 + index * 20)} />
+                <i key={index} data-level={level} className={deck.fade} style={after(300 + (2 - level) * 900 + index * 30)} />
               ))}
             </span>
-            <span className={cx(styles.worst, deck.fade)} style={after(1900)}>
+            <span className={cx(styles.worst, deck.fade)} style={after(3200)}>
               <SelectionBox />
             </span>
           </At>
           <At x={618} y={112} w={774}>
             <p className={meta}>04 / An enterprise information-security organization</p>
           </At>
-          <At x={618} y={150} w={774}>
-            <h2 className={cx(headline, deck.run)} style={size(54, 40, 1.03)}>
+          <At x={618} y={144} w={774}>
+            <h2 className={cx(headline, deck.run)} style={size(48, 40, 1.05)}>
               <span className={deck.line}>A sprawling security audit,</span>
               <span className={deck.line}>rebuilt into a tool a team</span>
               <span className={deck.line}>could actually run</span>
             </h2>
           </At>
-          <At x={618} y={328} w={774} className={styles.copy}>
+          <At x={618} y={320} w={774} className={styles.copy}>
             <p className={deck.body}>
               A self-serve risk dashboard that told a growing security team which application to assess next, and why &mdash; replacing
               assessment-by-instinct with a clear, prioritized view of where the real exposure was.
@@ -368,14 +388,14 @@ export default async function HomePage() {
           <At x={276} y={552} w={546}>
             <p className={meta}>05 / A global cosmetics company</p>
           </At>
-          <At x={276} y={590} w={560}>
-            <h2 className={headline} style={size(54, 40, 1.03)}>
+          <At x={276} y={584} w={560}>
+            <h2 className={headline} style={size(48, 40, 1.05)}>
               <span className={deck.line}>See the shade</span>
               <span className={deck.line}>on your own face</span>
               <span className={deck.line}>before you buy it</span>
             </h2>
           </At>
-          <At x={276} y={768} w={546} className={styles.copy}>
+          <At x={276} y={760} w={546} className={styles.copy}>
             <p className={deck.body}>
               Color shows up differently on everybody. I designed a virtual try-on proof of concept for one cosmetics brand, so a
               shopper could compare shades on their own skin tone before committing to one.
@@ -388,17 +408,16 @@ export default async function HomePage() {
 
       <Slide id="asset-movement" label="Asset movement and branch communication" header="solid" className={styles.pair}>
         <Half>
-          <At x={48} y={96} w={624}>
+          <At x={48} y={112} w={624}>
             <p className={meta}>06 / A logistics organization</p>
           </At>
-          <At x={48} y={134} w={672}>
-            <h2 className={cx(headline, deck.run)} style={size(54, 38, 1.03)}>
-              <span className={deck.line}>Mapping how assets really</span>
-              <span className={deck.line}>move, then designing the</span>
-              <span className={deck.line}>delivery around the reality</span>
+          <At x={48} y={144} w={624}>
+            <h2 className={cx(headline, deck.run)} style={size(48, 40, 1.05)}>
+              <span className={deck.line}>How assets</span>
+              <span className={deck.line}>really move</span>
             </h2>
           </At>
-          <At x={48} y={312} w={624} className={styles.copy}>
+          <At x={48} y={272} w={624} className={styles.copy}>
             <p className={deck.body}>
               The written delivery process and the one drivers and dispatch used no longer matched. I mapped how assets really moved,
               then redesigned the delivery around that.
@@ -408,16 +427,20 @@ export default async function HomePage() {
           <At x={720} y={64} w={720} h={452} className={cx(deck.bleed, styles.map)}>
             <Painting src="route" alt="Japanese landscape print with two routes drawn over it: a straight documented one, and the longer one people actually took" />
             <svg viewBox="0 0 720 452" className={styles.routes} aria-hidden="true">
-              <path d="M56 388L656 112" className={styles.documented} />
+              {/* A dashed line can't draw itself, so a solid one uncovers it. */}
+              <mask id="documented-pen" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="452">
+                <path d="M56 388L656 112" className={styles.pen} pathLength={1} />
+              </mask>
+              <path d="M56 388L656 112" className={styles.documented} mask="url(#documented-pen)" />
               <path d="M56 388C180 416 290 396 380 366C520 326 570 286 490 258C420 236 570 166 656 112" className={styles.actual} pathLength={1} />
-              {[[56, 388], [380, 366], [490, 258], [656, 112]].map(([left, top]) => (
-                <circle key={left} cx={left} cy={top} r={9} className={styles.stop} />
+              {[[56, 388], [380, 366], [490, 258], [656, 112]].map(([left, top], index) => (
+                <circle key={left} cx={left} cy={top} r={9} className={cx(styles.stop, deck.pop)} style={after([200, 2700, 3500, 4300][index] ?? 0)} />
               ))}
             </svg>
-            <span className={cx("text-data", styles.tag)} style={{ left: "29%", top: "60%" }}>
+            <span className={cx("text-data", styles.tag, deck.fade)} style={{ left: "29%", top: "60%", ...after(1200) }}>
               Documented
             </span>
-            <span className={cx("text-data", styles.tag, styles.tagAccent)} style={{ left: "72%", top: "71%" }}>
+            <span className={cx("text-data", styles.tag, styles.tagAccent, deck.fade)} style={{ left: "72%", top: "71%", ...after(3600) }}>
               Actual
             </span>
           </At>
@@ -427,29 +450,29 @@ export default async function HomePage() {
           <At x={0} y={516} w={720} h={451} className={cx(deck.bleed, styles.threads)}>
             <Painting src="branch" />
             <ul>
-              <li className={deck.rise} style={after(200)}>
+              <li style={after(600)}>
                 <Comment who="Branch associate" text="My scanner isn’t detected. Who do I ask?" />
                 <Comment who="Home office" text="Send it to us from the hub. We answer in about 30 minutes." />
               </li>
-              <li className={deck.rise} style={after(600)}>
+              <li style={after(1900)}>
                 <Comment who="Home office" text="A stock split affects some of your clients. I added 34 tasks to your list." />
               </li>
-              <li className={deck.rise} style={after(1000)}>
+              <li style={after(3200)}>
                 <Comment who="Branch associate" text="Found it in the hub. No call needed." />
               </li>
             </ul>
           </At>
-          <At x={768} y={548} w={624}>
+          <At x={768} y={552} w={624}>
             <p className={meta}>07 / A financial services institution</p>
           </At>
-          <At x={768} y={586} w={640}>
-            <h2 className={headline} style={size(54, 40, 1.03)}>
+          <At x={768} y={584} w={624}>
+            <h2 className={headline} style={size(48, 40, 1.05)}>
               <span className={deck.line}>How a branch gets</span>
               <span className={deck.line}>an answer from</span>
               <span className={deck.line}>the home office</span>
             </h2>
           </At>
-          <At x={768} y={768} w={624} className={styles.copy}>
+          <At x={768} y={760} w={624} className={styles.copy}>
             <p className={deck.body}>
               Getting help from the home office depended on who picked up. I designed three scenarios: an associate finds the answer
               alone, a harder question goes to the home office, and one notice reaches every branch with its tasks attached.
@@ -467,19 +490,19 @@ export default async function HomePage() {
               8
             </span>
           </At>
-          <At x={390} y={112} w={284} h={396}>
+          <At x={384} y={112} w={284} h={396}>
             <HubScreen />
           </At>
           <At x={732} y={112} w={660}>
             <p className={meta}>08 / An enterprise organization</p>
           </At>
-          <At x={732} y={150} w={660}>
-            <h2 className={cx(headline, deck.run)} style={size(54, 42, 1.03)}>
+          <At x={732} y={144} w={660}>
+            <h2 className={cx(headline, deck.run)} style={size(48, 40, 1.05)}>
               <span className={deck.line}>One search across</span>
               <span className={deck.line}>every research team</span>
             </h2>
           </At>
-          <At x={732} y={276} w={660} className={styles.copy}>
+          <At x={732} y={272} w={660} className={styles.copy}>
             <p className={deck.body}>
               Independent research teams kept their work in different places, so other teams couldn&rsquo;t find it. We left the files
               where they were and put one search on top. Leaders get the overview, and researchers can open the documents behind it. I
@@ -491,17 +514,17 @@ export default async function HomePage() {
         <At x={48} y={530} w={1344} className={cx(deck.deskOnly, styles.rule)} aria-hidden />
         <Half>
           <span id="ux-research" className={styles.anchor} />
-          <At x={48} y={568} w={660}>
+          <At x={48} y={552} w={660}>
             <p className={meta}>09 / A major cloud-data platform</p>
           </At>
-          <At x={48} y={606} w={700}>
-            <h2 className={cx(headline, deck.run)} style={size(54, 42, 1.03)}>
+          <At x={48} y={584} w={700}>
+            <h2 className={cx(headline, deck.run)} style={size(48, 40, 1.05)}>
               <span className={deck.line}>Testing a cloud service</span>
               <span className={deck.line}>on people who don&rsquo;t</span>
               <span className={deck.line}>write code</span>
             </h2>
           </At>
-          <At x={48} y={784} w={690} className={styles.copy}>
+          <At x={48} y={760} w={690} className={styles.copy}>
             <p className={deck.body}>
               A small EPAM team and I studied the landing page and sign-up for a cloud data service. We checked it against usability
               heuristics, interviewed people, and ran two rounds of testing. That gave us two personas and a prototype for each.
@@ -511,7 +534,7 @@ export default async function HomePage() {
           <At x={818} y={584} w={180} h={360}>
             <ol className={cx("text-data", styles.flow)}>
               {FLOW.map((step, index) => (
-                <li key={step} className={deck.fade} style={after(200 + index * 200)}>
+                <li key={step} className={deck.pop} style={after(500 + index * 600)}>
                   <span>{step}</span>
                 </li>
               ))}

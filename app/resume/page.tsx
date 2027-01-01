@@ -46,8 +46,8 @@ export default async function ResumePage() {
             {frontmatter.eyebrow}
           </p>
         </At>
-        <At x={42} y={177} w={1200} className={styles.coverTitle}>
-          <h1 className={cx(headline, styles.name)} style={size(196, 68, 0.9)}>
+        <At x={48} y={176} w={1200} className={styles.coverTitle}>
+          <h1 className={cx(headline, styles.name)} style={size(144, 56, 0.95)}>
             {frontmatter.name}
           </h1>
         </At>
@@ -62,20 +62,20 @@ export default async function ResumePage() {
       </Slide>
 
       <Slide id="short-version" label="The short version" className={styles.short}>
-        <At x={48} y={148} w={540}>
-          <h2 className={headline} style={size(96, 64, 1.02)}>
+        <At x={48} y={144} w={540}>
+          <h2 className={headline} style={size(72, 48, 1)}>
             <span className={deck.line}>The short</span>
             <span className={cx(deck.line, deck.accent)}>version</span>
           </h2>
         </At>
-        <At x={48} y={352} w={490}>
+        <At x={48} y={312} w={490}>
           <Prose html={html} className={cx(deck.body, styles.summary)} />
         </At>
         <At x={48} y={690} w={456} h={214} className={deck.deskOnly}>
           <Painting src="resume-short" />
         </At>
         <At x={600} y={0} w={1} h={848} className={deck.deskOnly} aria-hidden>
-          <Thread viewBox="0 0 1 832" d="M0 0V832" />
+          <Thread viewBox="0 0 1 832" seconds={2.2} delay={200} d="M0 0V832" />
         </At>
         <At x={592} y={112} w={800} h={792} className={styles.timelineBox}>
           <ol className={styles.timeline}>
@@ -86,11 +86,11 @@ export default async function ResumePage() {
                 place={companyName(role)}
                 when={range(role.dates)}
                 current={role.dates.includes("Present")}
-                delay={index * 110}
+                delay={300 + index * 280}
               />
             ))}
             {education.map((item) => (
-              <TimelineRow key={item.title} title={item.title.split(",")[0] ?? item.title} place={item.place} when={range(item.year)} delay={roles.length * 110} />
+              <TimelineRow key={item.title} title={item.title.split(",")[0] ?? item.title} place={item.place} when={range(item.year)} delay={300 + roles.length * 280} />
             ))}
           </ol>
         </At>
@@ -98,16 +98,16 @@ export default async function ResumePage() {
 
       {CHAPTERS.map((chapter, index) => (
         <Slide key={chapter.word} id={chapter.word.toLowerCase()} label={`Experience: ${chapter.word}`} className={styles.chapter}>
-          <At x={36} y={98} w={1300}>
+          <At x={48} y={112} w={1300}>
             <h2
               className={cx(headline, styles.word)}
-              style={{ ...size(420, 144), backgroundImage: `url(/images/deck/${chapter.art}.webp)` }}
+              style={{ ...size(288, 112), backgroundImage: `url(/images/deck/${chapter.art}.webp)` }}
             >
               {chapter.word}
             </h2>
           </At>
           {roles.slice(index * 2, index * 2 + 2).map((role, column) => (
-            <At key={`${role.title}-${role.company}`} x={column === 0 ? 48 : 744} y={472} w={648} enter="rise" delay={150 + column * 150}>
+            <At key={`${role.title}-${role.company}`} x={column === 0 ? 48 : 744} y={400} w={648} enter="rise" delay={150 + column * 150}>
               <RoleColumn role={role} />
             </At>
           ))}
@@ -118,8 +118,8 @@ export default async function ResumePage() {
         <At x={800} y={72} w={592} h={430} fit="art" className={styles.parrot} aria-hidden>
           <Painting src="parrot" />
         </At>
-        <At x={46} y={140} w={760}>
-          <h2 className={headline} style={size(120, 72, 1)}>
+        <At x={48} y={144} w={760}>
+          <h2 className={headline} style={size(72, 48, 1)}>
             <span className={deck.line}>What I</span>
             <span className={cx(deck.line, deck.accent)}>work with</span>
           </h2>

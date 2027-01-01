@@ -1,3 +1,16 @@
+/* The painting fills in from the left, tile by tile. */
+:global(html[data-motion] [data-stage]) .tiles {
+  clip-path: inset(0);
+}
+
+:global(html[data-motion] [data-stage][data-in]) .tiles {
+  transition: clip-path 1.8s steps(6, end) 0.2s;
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) .tiles {
+  clip-path: inset(0 100% 0 0);
+}
+
 .mark {
   width: 100%;
   filter: brightness(0) invert(1);

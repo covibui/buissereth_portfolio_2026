@@ -57,7 +57,17 @@
   height: 5px;
   margin-top: 7px;
   background: rgba(28, 26, 23, 0.22);
-  transition: height 0.3s ease;
+  transform-origin: left;
+}
+
+:global(html[data-motion]) .groups i {
+  animation: fill 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 .groups .hit {

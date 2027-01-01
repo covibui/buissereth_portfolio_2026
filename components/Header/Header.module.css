@@ -118,14 +118,39 @@
   background: transparent;
 }
 
-:global(html[data-header-tone="paper"]) .overlay .wordmark,
-:global(html[data-header-tone="paper"]) .overlay .navLink {
+/* The header query (components/Deck/headerQuery.ts) answers for each side. */
+.overlay :is(.wordmark, .navLink, .contact) {
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+:global(html[data-mark-tone~="paper"]) .overlay .wordmark,
+:global(html[data-nav-tone~="paper"]) .overlay .navLink {
   color: var(--paper);
 }
 
-:global(html[data-header-tone="paper"]) .overlay .contact:not(:hover, :focus-visible) {
+:global(html[data-nav-tone~="paper"]) .overlay .contact:not(:hover, :focus-visible) {
   background: var(--paper);
   color: var(--ink);
+}
+
+/* Where neither color reads on its own, the picture is softened behind the type. */
+.overlay::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -24px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(var(--veil, var(--paper)) 30%, transparent);
+  transition: opacity 0.25s ease;
+}
+
+:global(html:is([data-mark-tone~="veil"], [data-nav-tone~="veil"])) .overlay::before {
+  opacity: 0.72;
+}
+
+:global(html:is([data-mark-tone~="paper"], [data-nav-tone~="paper"])) .overlay::before {
+  --veil: var(--ink);
 }
 
 @media (max-width: 720px) {

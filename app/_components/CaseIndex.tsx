@@ -2,7 +2,7 @@
 
 import { useRef, useState, type PointerEvent } from "react";
 import classNames from "classnames";
-import { deck } from "@/components/Deck";
+import { after, deck } from "@/components/Deck";
 import { INDEX_CASES } from "./cases";
 import styles from "./CaseIndex.module.css";
 
@@ -23,7 +23,7 @@ export default function CaseIndex() {
     <div ref={list} className={styles.frame} onPointerMove={follow} onPointerLeave={() => setActive(null)}>
       <ol className={styles.list}>
         {INDEX_CASES.map((item, index) => (
-          <li key={item.slug} onPointerEnter={(event) => event.pointerType === "mouse" && setActive(item.slug)}>
+          <li key={item.slug} className={deck.fade} style={after(500 + index * 110)} onPointerEnter={(event) => event.pointerType === "mouse" && setActive(item.slug)}>
             <a href={item.href} className={styles.row}>
               <span className={classNames(deck.small, styles.number)}>{String(index + 1).padStart(2, "0")}</span>
               <span className={styles.name}>

@@ -37,6 +37,7 @@ export function Slide({ id, label, ground = "paper", header, className, children
       id={id}
       aria-label={label}
       data-slide
+      data-stage
       data-header={header ?? (ground === "ink" ? "paper" : "ink")}
       className={classNames(styles.slide, ground === "ink" && styles.ink, className)}
     >
@@ -47,7 +48,11 @@ export function Slide({ id, label, ground = "paper", header, className, children
 
 /** Two cases share a desktop slide and become two screens on a phone. */
 export function Half({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={classNames(styles.half, className)}>{children}</div>;
+  return (
+    <div data-stage className={classNames(styles.half, className)}>
+      {children}
+    </div>
+  );
 }
 
 export interface AtProps {
@@ -62,27 +67,26 @@ export interface AtProps {
    */
   fit?: "frame" | "art";
   /** Entrance when the slide arrives. */
-  enter?: "rise" | "fade" | "pop" | "wipe";
+  enter?: "rise" | "fade" | "pop" | "wipe" | "unroll";
   /** Entrance delay in milliseconds. */
   delay?: number;
-  /** Scroll drift: the part of a screen this travels against the page. Halved on phones. */
-  drift?: number;
   /** Use "span" inside a heading or paragraph, where a div is invalid HTML. */
   as?: "div" | "span";
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
   "aria-hidden"?: boolean;
+  /** Tells the header query that this box is a ground of its own. */
+  "data-ground"?: "ink" | "paper";
 }
 
-export function At({ x, y, w, h, fit = "frame", enter, delay, drift, as: Tag = "div", className, style, children, ...rest }: AtProps) {
+export function At({ x, y, w, h, fit = "frame", enter, delay, as: Tag = "div", className, style, children, ...rest }: AtProps) {
   const vars = {
     "--x": x,
     "--y": y,
     "--w": w,
     "--h": h,
     "--delay": delay === undefined ? undefined : `${delay}ms`,
-    "--drift": drift,
     ...style,
   } as CSSProperties;
   return (
@@ -93,7 +97,6 @@ export function At({ x, y, w, h, fit = "frame", enter, delay, drift, as: Tag = "
         w !== undefined && styles.hasW,
         h !== undefined && styles.hasH,
         enter && styles[enter],
-        drift !== undefined && styles.drift,
         className,
       )}
       style={vars}
@@ -117,11 +120,20 @@ export function SelectionBox({ tag, tone = "accent", className }: { tag?: string
   );
 }
 
-/** An orange line that draws itself as its slide scrolls into view. */
-export function Thread({ d, viewBox, className }: { d: string; viewBox: string; className?: string }) {
+/** An orange line that draws itself, start to end, when its slide arrives. */
+export function Thread({ d, viewBox, seconds = 1.6, delay = 300, className }: { d: string; viewBox: string; seconds?: number; delay?: number; className?: string }) {
   return (
     <svg className={classNames(styles.thread, className)} viewBox={viewBox} preserveAspectRatio="none" aria-hidden="true">
-      <path d={d} />
+      <path d={d} pathLength={1} style={{ "--draw": `${seconds}s`, "--delay": `${delay}ms` } as CSSProperties} />
+    </svg>
+  );
+}
+
+/** The editor cursor that does the demonstrating on a slide. */
+export function Cursor({ tone = "ink", className, style }: { tone?: "ink" | "accent"; className?: string; style?: CSSProperties }) {
+  return (
+    <svg className={classNames(styles.cursor, tone === "accent" && styles.cursorAccent, className)} style={style} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 2l18 8-8 3-3 8z" />
     </svg>
   );
 }

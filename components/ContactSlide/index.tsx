@@ -11,12 +11,12 @@ export default function ContactSlide({ config, more }: { config: SiteConfig; mor
   return (
     <Slide id="contact" label="Contact" ground="ink" header="solid" className={styles.slide}>
       <At x={0} y={0} w={1440} h={517} className={classNames(deck.bleed, styles.art)}>
-        <Painting src="contact" />
+        <Painting src="contact" className={styles.tiles} />
       </At>
-      <At x={48} y={552} fit="art" w={150} className={deck.deskOnly} aria-hidden>
+      <At x={48} y={552} fit="art" w={150} enter="pop" delay={1900} className={deck.deskOnly} aria-hidden>
         <img src="/logo-final.svg" alt="" className={styles.mark} />
       </At>
-      <At x={48} y={872} w={600} className={styles.copy}>
+      <At x={48} y={872} w={600} enter="rise" delay={1500} className={styles.copy}>
         <CopyEmailButton email={config.email} className={styles.pill} toastClassName={styles.toast}>
           Copy {config.email}
         </CopyEmailButton>

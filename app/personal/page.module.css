@@ -3,8 +3,50 @@
   display: inline-block;
 }
 
+/* Cover: the painting lags behind the type and is the last to fade. */
+.coverArt {
+  overflow: clip;
+}
+
+.coverArt img {
+  translate: 0 calc(var(--p, 0) * 18vh);
+  opacity: calc(1 - max(var(--p, 0) - 0.35, 0) * 1.5);
+}
+
+.coverTitle {
+  opacity: calc(1 - var(--p, 0) * 1.8);
+}
+
 .titleBox {
   inset: -0.02em -0.1em 0.02em -0.1em;
+  transform-origin: top left;
+}
+
+.titleCursor {
+  left: calc(100% + 0.16em);
+  top: calc(100% + 0.06em);
+}
+
+/* The cursor pulls the box open, then lets go of the corner. */
+:global(html[data-motion]) .cover[data-in] .titleBox {
+  transition: clip-path 1.2s cubic-bezier(0.5, 0, 0.2, 1) 0.6s;
+}
+
+:global(html[data-motion]) .titleBox {
+  clip-path: inset(-10px);
+}
+
+:global(html[data-motion]) .cover:not([data-in]) .titleBox {
+  clip-path: inset(-10px calc(100% + 10px) calc(100% + 10px) -10px);
+}
+
+:global(html[data-motion]) .cover[data-in] .titleCursor {
+  transition: left 1.2s cubic-bezier(0.5, 0, 0.2, 1) 0.6s, top 1.2s cubic-bezier(0.5, 0, 0.2, 1) 0.6s;
+}
+
+:global(html[data-motion]) .cover:not([data-in]) .titleCursor {
+  left: -0.1em;
+  top: -0.05em;
 }
 
 /* Seven loose cutouts on one thread */
@@ -22,6 +64,18 @@
 .toy a {
   display: block;
   text-decoration: none;
+  transition: opacity 0.3s ease, translate 0.3s ease;
+}
+
+/* Hover lifts one cutout and quiets the rest. */
+@media (hover: hover) {
+  .toys:has(a:hover) a:not(:hover) {
+    opacity: 0.35;
+  }
+
+  .toy a:hover {
+    translate: 0 -8px;
+  }
 }
 
 .toy a > span {
@@ -52,6 +106,10 @@
   scale: 1.05;
 }
 
+.splitArt {
+  overflow: clip;
+}
+
 .copy > * + * {
   margin-top: var(--space-16);
 }
@@ -60,7 +118,43 @@
   margin-top: var(--space-16);
 }
 
+/* The recipe page slides up over the painting. */
+:global(html[data-motion]) .split[data-in] .recipe {
+  transition: translate 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s, opacity 0.5s ease 0.3s;
+}
+
+:global(html[data-motion]) .split:not([data-in]) .recipe {
+  translate: 0 60vh;
+  opacity: 0;
+}
+
 /* Pan de Jamón: the painting fades up into the ink behind the title. */
+:global(html[data-motion]) .pan[data-in] .panArt img {
+  transition: opacity 2.2s ease 0.2s;
+}
+
+:global(html[data-motion]) .pan:not([data-in]) .panArt img {
+  opacity: 0;
+}
+
+/* The box snaps onto the loaf, then its label owns up. */
+:global(html[data-motion]) .pan[data-in] .loaf {
+  transition: scale 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 2.2s, opacity 0.2s ease 2.2s;
+}
+
+:global(html[data-motion]) .pan:not([data-in]) .loaf {
+  scale: 1.5;
+  opacity: 0;
+}
+
+:global(html[data-motion] [data-stage][data-in]) :is(.loaf, .rotated) b {
+  transition: opacity 0.5s ease 3s;
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) :is(.loaf, .rotated) b {
+  opacity: 0;
+}
+
 .panArt img {
   mask-image: linear-gradient(transparent, #000 45%);
 }
@@ -94,6 +188,16 @@
 
 .days > span:last-child {
   background: var(--accent);
+}
+
+/* The grid is empty until each day passes. The last one is the harvest. */
+:global(html[data-motion]) .split[data-in] .days > span {
+  transition: background-color 0.35s ease var(--delay, 0ms), color 0.2s ease var(--delay, 0ms);
+}
+
+:global(html[data-motion]) .split:not([data-in]) .days > span {
+  background-color: transparent;
+  color: transparent;
 }
 
 .days b {
@@ -138,6 +242,15 @@
   line-height: 1.4;
 }
 
+/* Typed like a company notice. */
+:global(html[data-motion]) .split[data-in] .typed {
+  transition: opacity 0.01s linear var(--delay, 0ms);
+}
+
+:global(html[data-motion]) .split:not([data-in]) .typed {
+  opacity: 0;
+}
+
 .nodes li:first-child {
   background: var(--accent);
   color: var(--ink);
@@ -171,6 +284,49 @@
   top: 46%;
   width: 24.5%;
   height: 20%;
+}
+
+.rotatedCursor {
+  left: calc(100% + 2px);
+  top: calc(100% + 2px);
+}
+
+/* The collage lands slightly off, then settles. The box picks the square and asks. */
+:global(html[data-motion] [data-stage][data-in]) .collage {
+  transition: translate 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s, rotate 1.3s cubic-bezier(0.3, 1.5, 0.5, 1) 0.2s, scale 1.3s ease 0.2s;
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) .collage {
+  translate: 30% 4%;
+  rotate: 5deg;
+  scale: 1.12;
+}
+
+:global(html[data-motion] [data-stage][data-in]) .rotated {
+  transition: scale 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 1.9s, opacity 0.2s ease 1.9s;
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) .rotated {
+  scale: 1.5;
+  opacity: 0;
+}
+
+/* Steps light in order. */
+:global(html[data-motion] [data-stage][data-in]) .steps li {
+  transition: opacity 0.5s ease var(--delay, 0ms);
+}
+
+:global(html[data-motion] [data-stage][data-in]) .steps li > span {
+  transition: background-color 0.5s ease var(--delay, 0ms), scale 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--delay, 0ms);
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) .steps li {
+  opacity: 0.3;
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) .steps li > span {
+  background-color: transparent;
+  scale: 0.7;
 }
 
 .steps {

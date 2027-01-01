@@ -230,13 +230,25 @@ Each page is a run of viewport slides, built from `@/components/Deck`. The sourc
 - A slide is drawn at 1440 x 1024 and fills the window. `--u` is one design pixel. `<At x y w h>` places things in that frame. `fit="art"` keeps proportions, for circles and letters.
 - At 1100px and below, or whenever the window is taller than it is wide, the slides stack in normal flow and the `At` coordinates are ignored. There is no scroll lock anywhere. Desktop has proximity snapping only.
 - A slide that carries two cases uses `<Half>`, and becomes two screens on a phone.
-- The header lies over the slides. Each slide names its header treatment: `ink`, `paper`, `solid` or `clear`.
+- The header lies over the slides. Each slide names its header treatment: `ink`, `paper`, `solid` or `clear`. On `clear`, `headerQuery.ts` reads the picture behind the logo and behind the links and picks ink or paper for each, with a soft veil when neither reaches 4.5:1.
+
+**Positions, in design pixels**
+
+- Left and right margin 48. Label line at y 112. Title at y 144.
+- Body under a two-line 72 title at y 312, under a two-line 48 title at y 272, under a three-line 48 title at y 320.
+- In the lower half of a shared slide: label 552, title 584, body 760.
+- 24 between a paragraph and its link.
+
+**Pagio sizes:** 144 covers and names, 96 second covers and big statements, 72 slide titles, 48 case titles. On phones 56 to 60, 40 to 64, 48 and 40. Painted numerals and letters are artwork and sit outside this scale.
 
 **What these pages may do that the others may not**
 
-- Use Pagio at any size from 54px up, and the painted letters. Body stays 18px (17px on phones), with a 16px floor. Labels keep the 12px floor.
+- Use the larger Pagio sizes above, and the painted letters. Body stays 18px (17px on phones), with a 16px floor. Labels keep the 12px floor.
 - Use the public-domain paintings as the ground for interface pieces. The painting is never passed off as the work. If it stands in for something, the slide says so.
-- Use motion, once per slide, to show an idea: a box being drawn, cells filling by risk, a route being traced. Nothing loops.
+- Use motion, once per visit to a slide, to show an idea: a box being drawn, cells filling by risk, a route being traced. Nothing loops.
+- An entrance starts when 60% of the slide is on screen and its painting has loaded. It resets once the slide is fully out of sight, so it plays again on the way back.
+- The progress line is one element for the whole page. It glides to the scroll position, and the slides pass under it.
+- Scrolling away from a cover fades it into the paper.
 - `prefers-reduced-motion`, or no JavaScript, shows every slide finished.
 
 **What orange means here:** the interface layer. Selection boxes, pins, routes, threads and the one active value. Plus one line of a title.
