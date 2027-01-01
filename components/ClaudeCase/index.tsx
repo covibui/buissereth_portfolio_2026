@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import cx from "classnames";
+import ArrowLink from "@/components/ArrowLink";
 import { Band, Col, Copy, NextCase, Opening, Row, Statement, kit } from "@/components/Case";
 import { Painting } from "@/components/Deck";
 import styles from "./ClaudeCase.module.css";
@@ -11,10 +12,10 @@ const STEPS = [
   { name: "QA", who: "Me", text: "I go through all of it until it’s specific again." },
 ];
 
-const CAUGHT = [
-  { title: "The cake changed size", text: "The sample cake was one size on the first step and another a few screens later." },
-  { title: "It answered for the user", text: "On a blank builder, it suggested parts for flavors nobody had picked." },
-  { title: "It sent pictures of screens", text: "The first high-fidelity pass came back as screenshots. I couldn’t edit anything in them." },
+const PLANNER = [
+  { title: "What I gave it", text: "My planning sheet, my calculator links, the board where I sketched the factories, and the data file from the game." },
+  { title: "What it wrote", text: "A statement of work, a roadmap, a checklist, a build specification and the discovery notes." },
+  { title: "What it found", text: "My sheet had the wrong screw recipe on it, and the concrete plan had left out the water." },
 ];
 
 export default function ClaudeCase() {
@@ -62,15 +63,15 @@ export default function ClaudeCase() {
           </p>
         </Band>
 
-        <Band title="What QA caught">
+        <Band title="Where I’m using it">
           <Row>
             <Col at={1} span={4}>
-              <p className={cx("text-display", styles.count)}>45</p>
-              <p className="text-body">screens, each at three sizes, for the cake planner in the Mirror Study. I went through all of them.</p>
+              <p className={cx("text-display", styles.count)}>5</p>
+              <p className="text-body">documents for the Satisfactory planner, before any screens.</p>
             </Col>
             <Col at={6} span={7}>
               <ol className={styles.caught}>
-                {CAUGHT.map((item) => (
+                {PLANNER.map((item) => (
                   <li key={item.title}>
                     <h3 className={kit.intro}>{item.title}</h3>
                     <p className="text-body">{item.text}</p>
@@ -90,22 +91,28 @@ export default function ClaudeCase() {
             </Col>
             <Col at={7} span={6}>
               <Copy>
-                <p>
-                  Claude can write around a fact I give it. It can’t make one up.
-                </p>
                 <p>I’m self-taught at this and still figuring it out. I want to get better at telling when the output is good and when it only looks good.</p>
               </Copy>
             </Col>
           </Row>
         </Band>
 
-        <Band>
+        <Band title="What I’m doing next" tone="tan">
           <Row>
-            <Col at={1} span={4}>
-              <h2 className="text-subhead">What I’m trying next</h2>
+            <Col at={1} span={7}>
+              <Statement>An LLM app that makes interactive 3D plans for Satisfactory.</Statement>
             </Col>
-            <Col at={5} span={8}>
-              <Statement>On the Satisfactory planner I’m finishing the data and the math before I design any screens.</Statement>
+            <Col at={9} span={4}>
+              <Copy>
+                <p>
+                  Satisfactory is a game about building factories. I want to type in what a factory has to make and get back a 3D plan that I can
+                  turn around and edit.
+                </p>
+                <p>I’m finishing the data and the math first, and the screens come after that.</p>
+              </Copy>
+              <p className={styles.link}>
+                <ArrowLink href="/personal/satisfactory-factory-planning">Satisfactory planner</ArrowLink>
+              </p>
             </Col>
           </Row>
         </Band>

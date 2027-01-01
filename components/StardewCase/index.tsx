@@ -44,8 +44,10 @@ export default function StardewCase() {
         <Opening meta="Personal / App / Since 2019" title={["Is this worth", "my time?"]} back={{ label: "Personal work", href: "/personal" }}>
           <p className={cx("text-body", styles.lede)}>
             Stardew Valley is a farming game. You inherit your grandfather’s old farm, quit your office job and move to a small town to fix the
-            place up. You grow crops, raise animals, fish, mine and get to know the neighbors. Each season is 28 days long, so what you plant and
-            when you plant it matters.
+            place up. You grow crops, raise animals, fish, mine and get to know the neighbors.
+          </p>
+          <p className={cx("text-body", styles.lede)}>
+            Each day only has so many hours in it and each season only has 28 days. So how do I optimize the gameplay?
           </p>
         </Opening>
         <div className={styles.field}>

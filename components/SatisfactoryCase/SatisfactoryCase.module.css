@@ -123,7 +123,70 @@
   margin-bottom: var(--space-8);
 }
 
+/* The eleven-part factory: three ores on the left, what they become on the right. */
+
+.chain {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: var(--space-48) var(--space-64);
+  margin-top: var(--space-64);
+}
+
+.rates {
+  display: grid;
+  column-gap: var(--space-48);
+  margin-top: var(--space-8);
+  list-style: none;
+}
+
+.out .rates {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rates li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-8);
+  background: linear-gradient(var(--ink), var(--ink)) left bottom / calc(var(--share) * 100%) 4px no-repeat;
+}
+
+.out .rates li {
+  background-image: linear-gradient(var(--accent), var(--accent));
+}
+
+.rate {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.problems {
+  columns: 2;
+  column-gap: var(--space-64);
+  list-style: none;
+}
+
+.problems li {
+  break-inside: avoid;
+  padding-bottom: var(--space-40);
+}
+
+.problems p {
+  max-width: 52ch;
+}
+
 @media (max-width: 900px) {
+  .chain,
+  .out .rates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .problems {
+    columns: 1;
+  }
+
   /* Two sentences, so they keep their own lines. */
   .header h1 {
     font-size: clamp(40px, 11.8vw, 72px);

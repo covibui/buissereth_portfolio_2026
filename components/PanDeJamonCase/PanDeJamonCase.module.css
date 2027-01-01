@@ -13,6 +13,27 @@
   align-self: center;
 }
 
+/* The Pan de Lexi brand colors, from Bri's brand file. */
+
+.blush {
+  background: #ffe8d6;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  height: 96px;
+  margin-top: var(--space-32);
+}
+
+.swatches i:nth-child(1) { background: #6b705c; }
+.swatches i:nth-child(2) { background: #ddbea9; }
+.swatches i:nth-child(3) { background: #ffffff; }
+
+.samples {
+  margin-top: var(--space-64);
+}
+
 .plan {
   display: grid;
   gap: var(--space-4);

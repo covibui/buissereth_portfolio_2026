@@ -1,135 +1,177 @@
 import cx from "classnames";
-import { Band, Col, Copy, NextCase, Opening, Row, Statement, kit } from "@/components/Case";
+import { Band, Col, Copy, NextCase, Opening, Row, Statement, Table, kit } from "@/components/Case";
 import { Painting } from "@/components/Deck";
+import Figure from "@/components/Figure";
 import styles from "./MirrorCase.module.css";
 
-const ROUNDS = [
-  { name: "An interview about the problem", text: "The problems were trust, quantities and timing." },
-  { name: "A check of 14 assumptions", text: "Ten were right. The other four changed the order of the questions." },
-  { name: "Synthesis and a design review", text: "A persona, a journey and nine written decisions. The review amended two of them." },
-  { name: "New wireframes", text: "Every screen was rebuilt against the decisions from round 3." },
-  {
-    name: "A usability test",
-    text: "Mean ease came out at 4.7 of 7. Only one answer in five was clear about where the baking advice came from. I had tested features one at a time, when a person bakes one cake from start to finish.",
-  },
-  { name: "The same app, told as a story", text: "I rewrote the tasks as one cake in six acts. Every act scored 7 of 7, and the sources were clear five times out of five." },
-  { name: "The first outside tester", text: "They sorted all five sources correctly, then gave up on logging the bake. Ease was 5.7 of 7." },
-  { name: "The second outside tester", text: "They only finished with help, and editing a recipe failed again. I stopped testing after this one." },
-];
+/* The screens are rendered from Bri's own high-fidelity files. The cakes and names in them are samples. */
 
-const BEFORE = ["Shape", "Flavor", "Components"];
-const AFTER = ["Type of cake", "Size and servings", "Flavors", "What goes inside"];
+const IMG = "/images/personal/mirror-study";
+
+const CHANGES = [
+  ["They couldn’t find how to change a recipe.", "Every part of the cake has its own Change recipe button."],
+  ["The bake log came up right after a long bake.", "It’s optional now. Each saved cake has a small link for adding notes."],
+  ["They didn’t know where to go next.", "Every step ends with a button that names the next one."],
+  ["New bakers may not own a springform pan or a mixer.", "The shopping list covers equipment too, and gives a stand-in for each tool."],
+];
 
 export default function MirrorCase() {
   return (
     <>
       <article>
-        <Opening meta="Personal / App and method / 2026" title={["I was my own", "test subject."]} back={{ label: "Personal work", href: "/personal" }} className={styles.opening}>
+        <Opening meta="Personal / App and method / 2026" title={["Elevate your", "cake game."]} back={{ label: "Personal work", href: "/personal" }} className={styles.opening}>
           <p className={cx("text-body", styles.lede)}>
-            I designed and built a cake planner, then tested it for eight rounds. I was the tester for the first six. Before each round I wrote down
-            what I expected, then compared it with what happened.
+            I love to bake, and I challenge myself to make complicated entremet-style desserts. I want other people to be able to do the same, so I
+            designed and built an app that plans the cake with them.
           </p>
           <div className={styles.disc} aria-hidden="true">
             <Painting src="mirror" eager />
           </div>
         </Opening>
 
-        <Band title="Eight rounds">
-          <ol className={styles.rounds}>
-            {ROUNDS.map((round, index) => (
-              <li key={round.name}>
-                <span className={cx("text-display", styles.number)} aria-hidden="true">
-                  {index + 1}
-                </span>
-                <h3 className={kit.intro}>{round.name}</h3>
-                <p className="text-body">{round.text}</p>
-                <p className={cx("text-data", kit.quiet)}>Tested by {index < 6 ? "me" : "someone else"}</p>
-              </li>
-            ))}
-          </ol>
-        </Band>
-
-        <Band tone="sand">
+        <Band>
           <Row>
             <Col at={1} span={6}>
-              <div className={styles.grid} role="img" aria-label="Fourteen assumptions. Ten were right, four were wrong.">
-                {Array.from({ length: 14 }, (_, index) => (
-                  <i key={index} className={cx(index >= 10 && styles.failed)} />
-                ))}
-              </div>
+              <Statement as="h2">An entremet is a mousse cake with other layers set inside it.</Statement>
             </Col>
-            <Col at={8} span={5} className={styles.low}>
-              <Statement as="h2">I was right about ten of the fourteen.</Statement>
-              <p className={cx("text-body", styles.after)}>
-                The other four had put the questions in the wrong order. I had started with how
-                the cake looks. A person planning one starts with what it is and how many people it has to feed.
+            <Col at={8} span={5}>
+              <Copy>
+                <p>
+                  That means three or four recipes for one cake. The sponge is from one site and the filling is from a cookbook, and each one was
+                  written for a different pan.
+                </p>
+                <p>
+                  Coming up with ideas is the easy part. It’s hard to know which recipes you can trust, how much of each one to make, and when to
+                  start.
+                </p>
+              </Copy>
+            </Col>
+          </Row>
+        </Band>
+
+        <Band title="Cake Builder" tone="tan">
+          <Row>
+            <Col at={1} span={7}>
+              <Figure
+                src={`${IMG}/home.webp`}
+                alt="The Cake Builder home screen. Saved cakes sit in a bakery display case, each drawn with a slice cut out so the layers show."
+              />
+            </Col>
+            <Col at={9} span={4} className={styles.beside}>
+              <Copy>
+                <p>
+                  You can start from what you already know, answer a few questions about who the cake is for, or open a blank builder and stack the
+                  parts yourself.
+                </p>
+                <p>It does layer cakes, cupcakes, entremets, cheesecakes, tarts, bundts and roll cakes.</p>
+              </Copy>
+            </Col>
+          </Row>
+        </Band>
+
+        <Band title="How it helps">
+          <Row>
+            <Col at={1} span={4} className={styles.beside}>
+              <h3 className={kit.intro}>It plans the layers</h3>
+              <p className="text-body">
+                You pick the type of cake, how many people it’s for and the flavors. The app suggests what goes inside, and you can add, move or
+                remove any layer.
+              </p>
+            </Col>
+            <Col at={6} span={7}>
+              <Figure src={`${IMG}/layers.webp`} alt="The layer step. A cross-section lists buttercream, sponge, syrup, a raspberry insert and filling, in order, with the thickness of each." className={styles.screen} />
+            </Col>
+          </Row>
+          <Row>
+            <Col at={1} span={7}>
+              <Figure src={`${IMG}/recipe.webp`} alt="The recipes, scaled for the pans. Lines from a real recipe have a green mark and assumptions have a dashed underline and a question mark." className={styles.screen} />
+            </Col>
+            <Col at={9} span={4} className={styles.beside}>
+              <h3 className={kit.intro}>It tells you what to trust</h3>
+              <p className="text-body">
+                The recipes are scaled to your pans. If a line came from a recipe a person wrote, it’s marked. If the AI assumed it, it’s marked
+                differently, and you can tap it to see why.
               </p>
             </Col>
           </Row>
-        </Band>
-
-        <Band title="The order changed">
-          <Flow label="Before" steps={BEFORE} />
-          <Flow label="After" steps={AFTER} changed />
-          <p className={cx("text-body", styles.after)}>
-            Size comes early now, because every quantity after it depends on the answer.
-          </p>
-        </Band>
-
-        <Band tone="ink">
-          <blockquote className={cx(kit.statement, styles.quote)}>“A 6 out of 7 in usability that needed hand-holding is not a 6.”</blockquote>
-          <p className={cx("text-data", kit.quiet, styles.after)}>My note on round 8. The tester needed help, so I didn’t count the score.</p>
-        </Band>
-
-        <Band title="Fixing the test">
           <Row>
-            <Col at={1} span={6}>
-              <Statement>Some of the problems came from the way I asked, and had nothing to do with the app.</Statement>
+            <Col at={1} span={4} className={styles.beside}>
+              <h3 className={kit.intro}>It spreads out the work</h3>
+              <p className="text-body">
+                The timeline counts back from the day you’re serving the cake. You can bake it over one, two or three days, and it warns you about
+                parts that need hours to set.
+              </p>
             </Col>
-            <Col at={8} span={5}>
-              <ul className={cx("text-body", styles.fixes)}>
-                <li>Stop screens between tasks, so nobody runs ahead of the question.</li>
-                <li>Two questions after each task. There had been seven.</li>
-                <li>Open questions, so people can say something I didn’t think of.</li>
-                <li>“Only with help” as an answer, since yes and no didn’t cover it.</li>
-              </ul>
+            <Col at={6} span={7}>
+              <Figure src={`${IMG}/timeline.webp`} alt="The bake timeline: two days before, the day before and serving day, each with its own checklist." className={styles.screen} />
             </Col>
           </Row>
         </Band>
 
-        <Band title="What I’d do differently" tone="tan">
+        <Band title="The research" tone="sand">
           <Row>
             <Col at={1} span={5}>
-              <Statement>Bring in other people earlier.</Statement>
-            </Col>
-            <Col at={7} span={6}>
-              <Copy>
+              <h3 className="text-subhead">On myself</h3>
+              <p className={cx("text-display", styles.count)}>10 of 14</p>
+              <p className={cx("text-data", kit.quiet)}>of my assumptions were right</p>
+              <Copy className={styles.after}>
                 <p>
-                  Testing on myself helped me check my own assumptions, but it couldn’t show me where somebody else gets stuck. The first outside tester sorted every source correctly and still gave up on logging the bake.
+                  I called it a mirror study, because I was the designer and the user. For six rounds I wrote down what I expected, then compared it
+                  with what happened.
                 </p>
                 <p>
-                  I’d also fix the test before the app, and I’d stop patching recipe editing after it failed the second time. It needed a new design,
-                  and I kept adjusting the old one.
+                  I had started with the shape of the cake, but people ask for a flavor. I also thought the view from the outside was enough, and the
+                  one I needed was the cross-section.
                 </p>
               </Copy>
+            </Col>
+            <Col at={7} span={6}>
+              <h3 className="text-subhead">On others</h3>
+              <p className={cx("text-display", styles.count)}>2 of 7</p>
+              <p className={cx("text-data", kit.quiet)}>is how one tester rated it on being worth the effort</p>
+              <Copy className={styles.after}>
+                <p>
+                  Then I gave it to two people who only bake a few times a year. The first one could tell every real source from an assumption, and
+                  gave up on logging the bake.
+                </p>
+                <p>
+                  The second one got through it with my help. They trusted the recipes and liked that they were scaled, but couldn’t find
+                  how to change one. When I asked if they would use it, the answer was maybe.
+                </p>
+              </Copy>
+            </Col>
+          </Row>
+        </Band>
+
+        <Band title="What they changed">
+          <Table label="What the testing changed" head={["What happened", "What I did"]} columns="1fr 1fr" rows={CHANGES} />
+        </Band>
+
+        <Band tone="ink">
+          <Statement as="h2" className={styles.quote}>
+            As much as I love this concept, not everyone will use it.
+          </Statement>
+          <p className={cx("text-body", styles.after)}>The people I tested with proved that.</p>
+        </Band>
+
+        <Band title="It might become a game" tone="tan">
+          <Row>
+            <Col at={1} span={4} className={styles.beside}>
+              <Copy>
+                <p>
+                  Casual games about crafts and hobbies are popular right now. If I turn this into one, people who don’t bake could take more
+                  interest in it.
+                </p>
+                <p>I haven’t gotten that far yet. This is what I’ve done so far.</p>
+              </Copy>
+            </Col>
+            <Col at={6} span={7}>
+              <Figure src={`${IMG}/type.webp`} alt="The first step, What are you making? Each dessert has its own sticker: layer cake, cupcakes, entremet, cheesecake, tart, bundt and roll cake." className={styles.screen} />
             </Col>
           </Row>
         </Band>
       </article>
       <NextCase title="Designing with Claude" href="/personal/designing-with-ai" count="Personal 6 of 7" />
     </>
-  );
-}
-
-function Flow({ label, steps, changed }: { label: string; steps: string[]; changed?: boolean }) {
-  return (
-    <div className={cx(styles.flow, changed && styles.changed)}>
-      <h3 className={cx("text-data", kit.quiet)}>{label}</h3>
-      <ol className={kit.statement}>
-        {steps.map((step) => (
-          <li key={step}>{step}</li>
-        ))}
-      </ol>
-    </div>
   );
 }

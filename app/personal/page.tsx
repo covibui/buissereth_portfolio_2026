@@ -300,8 +300,8 @@ export default async function PersonalPage() {
         </At>
         <At x={48} y={312} w={540}>
           <p className={deck.body}>
-            I designed and built a cake planner, then tested it for eight rounds. I was the tester for the first six. Before each
-            round I wrote down what I expected. Afterward I compared. Ten of my fourteen wireframe assumptions held up. The other four changed the flow.
+            I love to bake, and I want other people to be able to make complicated desserts too. I designed and built a cake builder, then
+            tested it for eight rounds, first on myself and then on others.
           </p>
           <ArrowLink href="/personal/mirror-study" className={styles.read}>Read the case</ArrowLink>
         </At>

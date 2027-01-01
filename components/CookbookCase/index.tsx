@@ -132,7 +132,7 @@ export default function CookbookCase() {
         <Band tone="tan">
           <Row>
             <Col at={1} span={6}>
-              <Statement as="h2">It works, and we use it.</Statement>
+              <Statement as="h2">It works, and we use it. Simple.</Statement>
             </Col>
             <Col at={8} span={5}>
               <p className="text-body">

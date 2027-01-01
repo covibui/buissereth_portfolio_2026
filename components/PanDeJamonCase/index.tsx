@@ -4,8 +4,8 @@ import { Painting } from "@/components/Deck";
 import Figure from "@/components/Figure";
 import styles from "./PanDeJamonCase.module.css";
 
-/* The label, the menu and the plan pages are exports of Bri's 2025 originals.
-   The plan's financial page stays out. */
+/* The Pan de Lexi pieces, the order process and the plan pages are exports of Bri's
+   originals. The plan's financial page stays out. */
 
 const IMG = "/images/personal/pan-de-jamon";
 
@@ -44,44 +44,86 @@ export default function PanDeJamonCase() {
           </Row>
         </Band>
 
-        <Band tone="tan">
-          <Row>
-            <Col at={1} span={7}>
-              <Figure
-                src={`${IMG}/label.webp`}
-                alt="The 2025 label. A sepia portrait of a smiling older woman, then Abuelita’s Hambread, Baked with Love, Shared with Tradition."
-                caption="The label, 2025"
-              />
-            </Col>
-            <Col at={9} span={4} className={styles.beside}>
-              <h2 className={cx("text-display", kit.title, kit.titleSmall)}>The label</h2>
-              <p className="text-body">
-                Many of the loaves are given as gifts, so the label is simple. It has a portrait, the name, one line and the year.
-              </p>
-            </Col>
-          </Row>
-        </Band>
-
-        <Band>
+        <Band className={styles.blush}>
           <Row>
             <Col at={1} span={4} className={styles.beside}>
-              <h2 className={cx("text-display", kit.title, kit.titleSmall)}>The menu</h2>
+              <h2 className={cx("text-display", kit.title, kit.titleSmall)}>The brand</h2>
               <Copy>
-                <p>You can order a whole loaf, a half loaf or a dozen rolls, with or without cheese. The names stay in Spanish and the line under each one says what’s inside.</p>
-                <p>Orders are placed ahead and picked up locally.</p>
+                <p>The business is called Pan de Lexi. The logo is a slice of the bread, where you can see the dough rolled around the filling.</p>
+                <p>The colors are olive, tan and white. The headings are set in Bona Nova SC and the small text in Noto Sans.</p>
               </Copy>
+              <div className={styles.swatches} aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </div>
             </Col>
-            <Col at={6} span={7}>
+            <Col at={5} span={4}>
               <Figure
-                src={`${IMG}/menu.webp`}
-                alt="The 2025 menu card. Pan de Jamón 20 inch, $55. Medio Pan de Jamón 10 inch, $35. Pan de Jamón con queso, $65. Panecillos de Jamón, 12 for $35. Panecillos de Jamón con queso, 12 for $35."
-                caption="The menu card, 2025"
+                src={`${IMG}/schedule.webp`}
+                alt="The preorder schedule on a blush ground with line drawings of bread. Thanksgiving, November 1 to 20. Christmas, December 1 to 18. New Year’s, December 26 to 29."
+                caption="The preorder schedule"
+              />
+            </Col>
+            <Col at={9} span={4}>
+              <Figure
+                src={`${IMG}/lexi-menu.webp`}
+                alt="The Pan de Lexi menu over a photo of a braided loaf. Pan de Jamón 18 inch, $35. Medio Pan de Jamón 9 inch, $27. Extra cream cheese costs $2 or $1."
+                caption="The menu"
               />
             </Col>
           </Row>
         </Band>
 
-        <Band title="The plan" tone="stone">
+        <Band title="Three holidays">
+          <Row>
+            <Col at={1} span={6}>
+              <Figure src={`${IMG}/thanksgiving.webp`} alt="Thanksgiving preorder post with autumn leaves and the swirl logo" caption="Thanksgiving post" />
+            </Col>
+            <Col at={7} span={6}>
+              <Figure src={`${IMG}/christmas.webp`} alt="Christmas preorder post in red with holly, snowflakes and the swirl logo in gold" caption="Christmas post" />
+            </Col>
+          </Row>
+          <Row>
+            <Col at={1} span={6}>
+              <Statement>People preorder for Thanksgiving, Christmas and New Year’s.</Statement>
+            </Col>
+            <Col at={8} span={5}>
+              <Copy>
+                <p>
+                  Each holiday gets its own colors, and the swirl and the lettering stay the same. I made the posts in English and in Spanish.
+                </p>
+                <p>I also made a small thank-you card that says gracias and has a code for the Facebook page.</p>
+              </Copy>
+            </Col>
+          </Row>
+        </Band>
+
+        <Band title="How an order works" tone="stone">
+          <Row>
+            <Col at={1} span={6}>
+              <Statement>The bread is reserved once the deposit is paid.</Statement>
+            </Col>
+            <Col at={8} span={5}>
+              <Copy>
+                <p>
+                  Orders come from Facebook Marketplace or from word of mouth. If the order is doable, the customer gets an invoice and pays a
+                  deposit, and then the baking starts.
+                </p>
+                <p>They pay the rest at pickup. I mapped out every step, including what happens when we have to say no or the deposit never comes.</p>
+              </Copy>
+            </Col>
+          </Row>
+          <div className={styles.canvas} role="region" aria-label="The order process, scroll sideways on a phone" tabIndex={0}>
+            <Figure
+              src={`${IMG}/order-process.webp`}
+              alt="The order process. A request is checked, invoiced and confirmed, a deposit reserves the bread, the bread is baked and packaged, and the customer is told to pick up and pay. Requests that can’t be filled get a rejection notice."
+              caption="The order process"
+            />
+          </div>
+        </Band>
+
+        <Band title="The plan">
           <Row>
             <Col at={1} span={7}>
               <Figure src={`${IMG}/deck-cover.webp`} alt="Cover of the plan: Holiday Project, with three photos of sliced pan de jamón" caption="Cover of the plan, October 2025" />
@@ -106,6 +148,28 @@ export default function PanDeJamonCase() {
               caption="The business model canvas"
             />
           </div>
+          <Row className={styles.samples}>
+            <Col at={1} span={5}>
+              <Figure
+                src={`${IMG}/label.webp`}
+                alt="The sample label. A sepia portrait of a smiling older woman, then Abuelita’s Hambread, Baked with Love, Shared with Tradition."
+                caption="Sample label from the plan"
+              />
+            </Col>
+            <Col at={6} span={4}>
+              <Figure
+                src={`${IMG}/menu.webp`}
+                alt="The sample menu card: a whole loaf, a half loaf and a dozen rolls, with or without cheese"
+                caption="Sample menu from the plan"
+              />
+            </Col>
+            <Col at={10} span={3} className={styles.beside}>
+              <p className="text-body">
+                The plan had its own label and menu, under the name Abuelita’s Hambread. Many of the loaves are given as gifts, so the label is
+                simple. It has a portrait, the name, one line and the year.
+              </p>
+            </Col>
+          </Row>
         </Band>
 
         <Band tone="ink">

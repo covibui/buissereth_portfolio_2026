@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import cx from "classnames";
 import { Band, Col, Copy, NextCase, Opening, Row, Statement, Table, kit } from "@/components/Case";
 import { Painting } from "@/components/Deck";
@@ -23,6 +24,58 @@ const STEPS = [
   { name: "Count the machines", text: "The planner works backward from the recipe. This target takes 18 refineries, 2,160 limestone and 1,800 water per minute. The previous plan left out the water." },
   { name: "Lay it out", text: "The machines go on the same 8 meter grid as the game’s foundations, so the Pioneer can see if it all fits." },
   { name: "Connect it", text: "The planner shows which belts, pipes and trains bring materials in and take concrete out." },
+];
+
+/* Basic Components, from the Pioneer's calculator plan. Rates are per minute. */
+const ORES = [
+  ["Iron ore", 720],
+  ["Copper ore", 240],
+  ["Caterium ore", 240],
+] as const;
+
+const COMPONENTS = [
+  ["Quickwire", 200],
+  ["Wire", 60],
+  ["Cable", 60],
+  ["Iron plate", 54],
+  ["Iron rod", 42],
+  ["Screw", 30],
+  ["Copper sheet", 25],
+  ["Rotor", 14],
+  ["Reinforced iron plate", 12],
+  ["Modular frame", 12],
+  ["AI limiter", 10],
+] as const;
+
+const PROBLEMS = [
+  {
+    name: "The miners",
+    text: "A miner brings in anywhere from 30 to 480 ore per minute, depending on its version and how pure the ground is. Each one is 14 meters long and 18 meters tall, and it can only go where the ore is.",
+  },
+  {
+    name: "The machines",
+    text: "They are large. One refinery is 10 by 22 meters and 30 meters tall. The eighteen in the concrete factory cover 3,960 square meters, and that is before any belts, pipes or stairs.",
+  },
+  {
+    name: "The building",
+    text: "All of it has to fit inside a building the Pioneer has designed and would like to keep looking nice.",
+  },
+  {
+    name: "The rates",
+    text: "Every machine needs the right amount at the right time. Too little and production stops. Too much and the parts pile up on the belt.",
+  },
+  {
+    name: "The recipes",
+    text: "Many parts can be made in more than one way. Through Tier 6 there are 177 recipes, and 88 of them are alternates. Changing one changes the machines, the materials and the floor plan.",
+  },
+  {
+    name: "The land",
+    text: "The planet has cliffs, water, poisonous gas and wildlife that attacks. FICSIT did not clear the site.",
+  },
+  {
+    name: "The shipping",
+    text: "Parts leave for other factories. A basic factory aims for more than 200 of each part per minute, with 120 going to the other factories and 40 to 60 going to storage.",
+  },
 ];
 
 const PARTS = [
@@ -63,7 +116,7 @@ export default function SatisfactoryCase() {
                   space elevator. Each delivery unlocks parts that are harder to make.
                 </p>
                 <p>
-                  I am ADA, the AI that gives Pioneers their instructions. Pioneer Bri is designing a tool to plan these factories, and I have been
+                  I am ADA, the (sassy) AI that gives Pioneers their instructions. Pioneer Bri is designing a tool to plan these factories, and I have been
                   asked to present it.
                 </p>
               </Copy>
@@ -112,7 +165,7 @@ export default function SatisfactoryCase() {
             <Col at={8} span={5}>
               <Copy>
                 <p>
-                  Ten of them were built and three were still ideas. The Pioneer went through them one at a time, wrote down what was wrong with it, and decided
+                  Ten of them were built in my own gameplay with a friend and three were still ideas. The Pioneer went through them one at a time, wrote down what was wrong with it, and decided
                   whether to keep it, change it or start over.
                 </p>
                 <p>
@@ -173,6 +226,35 @@ export default function SatisfactoryCase() {
           </ol>
         </Band>
 
+        <Band title="Now make eleven parts">
+          <Row>
+            <Col at={1} span={7}>
+              <Statement>Concrete is one factory with one output. Most of the others make up to ten parts, and this one makes eleven.</Statement>
+            </Col>
+            <Col at={9} span={4}>
+              <p className="text-body">
+                This is the Pioneer’s plan for Basic Components. Every part below shares the same three ores, and some of them are made out of each
+                other.
+              </p>
+            </Col>
+          </Row>
+          <div className={styles.chain}>
+            <Rates label="What goes in, per minute" items={ORES} />
+            <Rates label="What comes out, per minute" items={COMPONENTS} out />
+          </div>
+        </Band>
+
+        <Band title="What else has to fit" tone="stone">
+          <ol className={styles.problems}>
+            {PROBLEMS.map((problem) => (
+              <li key={problem.name}>
+                <h3 className={kit.intro}>{problem.name}</h3>
+                <p className="text-body">{problem.text}</p>
+              </li>
+            ))}
+          </ol>
+        </Band>
+
         <Band title="What’s in the tool">
           <Row>
             <Col at={1} span={7}>
@@ -193,6 +275,23 @@ export default function SatisfactoryCase() {
             </Col>
           </Row>
         </Band>
+
+        <Band title="What’s next" tone="ink">
+          <Row>
+            <Col at={1} span={7}>
+              <Statement>An LLM app that makes interactive 3D plans.</Statement>
+            </Col>
+            <Col at={9} span={4}>
+              <Copy>
+                <p>
+                  The Pioneer would type in what a factory has to make and get back a 3D plan to turn around and edit, with the machines at their
+                  real size.
+                </p>
+                <p>The data and the math have to be finished first. FICSIT is waiting patiently.</p>
+              </Copy>
+            </Col>
+          </Row>
+        </Band>
       </article>
       <NextCase title="Mirror Study" href="/personal/mirror-study" count="Personal 5 of 7" />
     </>
@@ -205,5 +304,23 @@ function Amount({ value, name, className }: { value: string; name: string; class
       <span className={cx("text-display", styles.figure)}>{value}</span>
       <span className="text-body">{name}</span>
     </p>
+  );
+}
+
+/** Bars to scale within each list, so 720 ore and 10 AI limiters can be compared with their neighbors. */
+function Rates({ label, items, out }: { label: string; items: readonly (readonly [string, number])[]; out?: boolean }) {
+  const top = items[0]![1];
+  return (
+    <div className={cx(out && styles.out)}>
+      <h3 className={cx("text-data", kit.quiet)}>{label}</h3>
+      <ul className={styles.rates}>
+        {items.map(([name, rate]) => (
+          <li key={name} style={{ "--share": rate / top } as CSSProperties}>
+            <span className="text-body">{name}</span>
+            <span className={cx("text-display", styles.rate)}>{rate}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
