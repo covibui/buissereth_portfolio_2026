@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import cx from "classnames";
 import ArrowLink from "@/components/ArrowLink";
 import ContactSlide from "@/components/ContactSlide";
-import Deck, { At, Half, Painting, SelectionBox, Slide, Thread, after, deck, size } from "@/components/Deck";
+import Deck, { At, Half, Painting, SelectionBox, Slide, Thread, after, deck, paintingSource, size } from "@/components/Deck";
 import { getSiteConfig } from "@/lib/config";
 import { getHomePage, getPointOfView } from "@/lib/pages";
 import CaseIndex from "./_components/CaseIndex";
@@ -41,14 +41,14 @@ export default async function HomePage() {
       <Slide id="cover" label="Thoughtful by design" header="clear" className={styles.cover}>
         <div className={styles.stage}>
           <div className={styles.canvas} aria-hidden="true">
-            <img src="/images/deck/cover-back.webp" alt="" className={styles.back} fetchPriority="high" />
+            <img {...paintingSource("cover-back")} sizes="(max-aspect-ratio: 1 / 1) 110vw, 100vw" alt="" className={styles.back} fetchPriority="high" />
           </div>
           <h1 className={cx(headline, styles.coverTitle)} style={size(200, 66)}>
             <span className={deck.line}>Thoughtful</span>
             <span className={deck.line}>by design</span>
           </h1>
           <div className={styles.canvas} aria-hidden="true">
-            <img src="/images/deck/cover-front.webp" alt="" className={styles.front} />
+            <img {...paintingSource("cover-front")} sizes="(max-aspect-ratio: 1 / 1) 110vw, 100vw" alt="" className={styles.front} />
           </div>
         </div>
         <p className={cx("text-label", styles.coverMeta)}>
@@ -188,6 +188,7 @@ export default async function HomePage() {
       <Slide id="vitality" label="Vitality" className={styles.vitality}>
         <At x={0} y={0} w={1440} h={1024} className={cx(deck.bleed, styles.vitalityArt)}>
           <Painting src="vitality" />
+          <span className={styles.vitalityShade} />
         </At>
         <At x={-24} y={176} w={1464} enter="wipe" className={styles.vitalityTitle}>
           <h2 className={light} style={size(486, 118)}>
@@ -279,12 +280,12 @@ export default async function HomePage() {
           </p>
         </At>
         <h2 className={styles.hundred}>
-          <At x={130} y={470} w={700} className={styles.focus}>
+          <At as="span" x={130} y={470} w={700} className={styles.focus}>
             <span className={cx(deck.type, deck.display, deck.accent, deck.line)} style={size(350, 190)}>
               100
             </span>
           </At>
-          <At x={561} y={508} w={831} className={cx(deck.end, styles.focus)} delay={150}>
+          <At as="span" x={561} y={508} w={831} className={cx(deck.end, styles.focus)} delay={150}>
             <span className={cx(deck.type, deck.display, deck.accent, deck.line)} style={size(150, 74, 0.68)}>
               <span className={deck.line}>small</span>
               <span className={deck.line}>decisions</span>
@@ -409,8 +410,8 @@ export default async function HomePage() {
             <svg viewBox="0 0 720 452" className={styles.routes} aria-hidden="true">
               <path d="M56 388L656 112" className={styles.documented} />
               <path d="M56 388C180 416 290 396 380 366C520 326 570 286 490 258C420 236 570 166 656 112" className={styles.actual} pathLength={1} />
-              {[[56, 388], [380, 366], [490, 258], [656, 112]].map(([cx, cy]) => (
-                <circle key={cx} cx={cx} cy={cy} r={9} className={styles.stop} />
+              {[[56, 388], [380, 366], [490, 258], [656, 112]].map(([left, top]) => (
+                <circle key={left} cx={left} cy={top} r={9} className={styles.stop} />
               ))}
             </svg>
             <span className={cx("text-data", styles.tag)} style={{ left: "29%", top: "60%" }}>

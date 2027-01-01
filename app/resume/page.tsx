@@ -46,7 +46,7 @@ export default async function ResumePage() {
             {frontmatter.eyebrow}
           </p>
         </At>
-        <At x={42} y={177} w={1200}>
+        <At x={42} y={177} w={1200} className={styles.coverTitle}>
           <h1 className={cx(headline, styles.name)} style={size(196, 68, 0.9)}>
             {frontmatter.name}
           </h1>
@@ -160,7 +160,7 @@ export default async function ResumePage() {
           <span className={styles.contact}>
             {contact.linkedin && <ArrowLink href={contact.linkedin}>LinkedIn</ArrowLink>}
             {contact.phone && (
-              <a href={`tel:${contact.phone}`} className={deck.small}>
+              <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`} className={cx(deck.small, styles.phone)}>
                 {contact.phone}
               </a>
             )}

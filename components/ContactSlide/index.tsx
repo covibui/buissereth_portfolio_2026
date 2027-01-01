@@ -37,7 +37,7 @@ export default function ContactSlide({ config, more }: { config: SiteConfig; mor
         </ul>
       </At>
       <At x={48} y={972} w={1344} className={styles.legal}>
-        <p className={classNames(deck.small, deck.muted)}>Copyright 2027</p>
+        <p className={classNames(deck.small, deck.muted)}>Copyright {new Date().getFullYear()}</p>
       </At>
     </Slide>
   );

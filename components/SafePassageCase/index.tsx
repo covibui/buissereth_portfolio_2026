@@ -73,8 +73,8 @@ const facts = [
 
 /* Six swatches with their own on-color, so the role label stays legible on each. */
 const swatches = [
-  { role: "Canyon clay", hex: "#C2562F", on: "rgba(255,255,255,.86)" },
-  { role: "Desert turquoise", hex: "#1C7C84", on: "rgba(255,255,255,.86)" },
+  { role: "Canyon clay", hex: "#C2562F", on: "#fff" },
+  { role: "Desert turquoise", hex: "#1C7C84", on: "#fff" },
   { role: "Sun gold", hex: "#D9A03C", on: "rgba(28,26,23,.78)" },
   { role: "Sandstone", hex: "#E8DFCF", on: "rgba(28,26,23,.68)" },
   { role: "Basalt", hex: "#2B2A28", on: "rgba(255,255,255,.82)" },
@@ -283,7 +283,7 @@ export default function SafePassageCase() {
           </div>
 
           <div className={styles.sectionFlush}>
-            <h3 className={styles.subhead}>Then the model changed</h3>
+            <h2 className={styles.subhead}>Then the model changed</h2>
             <div className={styles.prose}>
               <p>
                 At a founder meeting on June 20 the plan shifted. Instead of running the long
@@ -310,7 +310,7 @@ export default function SafePassageCase() {
 
           {/* Where the brand fits — subordinate, late, half weight */}
           <div className={styles.sectionFlush}>
-            <h3 className={styles.subhead}>Where the brand fits</h3>
+            <h2 className={styles.subhead}>Where the brand fits</h2>
             <p className={styles.proseSingle}>
               The brand guidelines exist to serve the pitch. That is stated on the cover of the file
               itself. The palette, the type scale, and the two lockups make a company that doesn&rsquo;t
@@ -384,7 +384,7 @@ export default function SafePassageCase() {
           {/* Deck module — after the strategy work, at reduced weight */}
           <div className={styles.sectionFlush}>
             <div className={styles.deckHead}>
-              <h3 className={styles.subheadInline}>The pitch deck</h3>
+              <h2 className={styles.subheadInline}>The pitch deck</h2>
               <span className={styles.badgeMuted}>Deck · 7 slides</span>
             </div>
             <p className={styles.proseSingle}>
@@ -392,7 +392,7 @@ export default function SafePassageCase() {
               carries the retired wordmark on its cover, which is the naming decision made visible: the
               most finished thing in the project is the thing that has to change.
             </p>
-            <div className={styles.deckGrid}>
+            <div className={styles.deckGrid} role="region" aria-label="Pitch deck slides, scrolls sideways" tabIndex={0}>
               {slides.map((s) => (
                 <figure key={s.file} className={styles.slideFigure}>
                   <img
@@ -416,7 +416,7 @@ export default function SafePassageCase() {
                 <div key={m.num} className={styles.moment}>
                   <p className={styles.momentNum}>{m.num}</p>
                   <div>
-                    <h4 className={styles.momentTitle}>{m.title}</h4>
+                    <h3 className={styles.momentTitle}>{m.title}</h3>
                     <p className={styles.momentBody}>{m.body}</p>
                   </div>
                 </div>

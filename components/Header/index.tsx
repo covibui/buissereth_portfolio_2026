@@ -15,11 +15,11 @@ export default function Header({ config }: { config: SiteConfig }) {
   return (
     <header className={classNames(styles.header, onSlides && styles.overlay, pathname === "/" && styles.overlayClear)}>
       <Link href="/" className={styles.wordmark}>
-        <img src="/mark.png" alt={`${config.name} mark`} width={26} height={26} />
+        <img src="/mark.png" alt="" width={26} height={26} />
         <span className={styles.name}>{config.name}</span>
         <span className={styles.discipline}>{config.discipline}</span>
       </Link>
-      <nav>
+      <nav aria-label="Main">
         <ul className={styles.nav}>
           {config.nav.map((link) => {
             // Highlight the section for its index and every child route

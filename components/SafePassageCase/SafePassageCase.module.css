@@ -32,6 +32,7 @@
 }
 
 .back {
+  position: relative;
   display: inline-block;
   text-decoration: none;
   font-family: var(--font-sans);
@@ -43,6 +44,13 @@
   color: var(--paper-62);
   margin-bottom: var(--space-64);
   transition: color 0.15s ease;
+}
+
+/* 44px clickable area around a 16px label. */
+.back::after {
+  content: "";
+  position: absolute;
+  inset: -14px 0;
 }
 
 .back:hover,

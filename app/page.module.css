@@ -183,6 +183,13 @@
   line-height: 0.9;
 }
 
+/* Darkens the corner under the white text, which fell to 2.5:1 on the bare painting. */
+.vitalityShade {
+  position: absolute;
+  inset: 50% 0 0 45%;
+  background: radial-gradient(farthest-side at 75% 68%, rgba(28, 26, 23, 0.82) 45%, transparent);
+}
+
 .vitalityLine {
   color: var(--paper);
 }
@@ -617,6 +624,10 @@
     position: absolute;
     top: min(26svh + 24px, max(52svh, 320px) - 200px);
     left: var(--gutter);
+  }
+
+  .vitalityShade {
+    display: none;
   }
 
   .vitalityLine {

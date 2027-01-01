@@ -82,22 +82,21 @@
   bottom: 12%;
   display: grid;
   grid-template: repeat(4, 1fr) / repeat(7, 1fr);
-  list-style: none;
   border: 1px solid var(--ink);
 }
 
-.days li {
+.days > span {
   position: relative;
   padding: 0 var(--space-8);
   outline: 0.5px solid var(--ink);
   background: rgba(244, 241, 234, 0.35);
 }
 
-.days li:last-child {
+.days > span:last-child {
   background: var(--accent);
 }
 
-.days li span {
+.days b {
   display: block;
   letter-spacing: 0.06em;
 }
@@ -211,7 +210,7 @@
     margin: 0;
   }
 
-  .cover > div:nth-child(3) {
+  .coverTitle {
     margin-bottom: auto;
   }
 
@@ -294,7 +293,7 @@
     bottom: 6%;
   }
 
-  .days li {
+  .days > span {
     padding: 0 4px;
   }
 

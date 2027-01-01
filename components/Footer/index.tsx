@@ -5,7 +5,8 @@ import { isDeckPath } from "@/lib/deck";
 import type { SiteConfig } from "@/lib/types";
 import styles from "./Footer.module.css";
 
-export default function Footer({ config }: { config: SiteConfig }) {
+/** `year` comes from the server, so the browser never disagrees with the built page. */
+export default function Footer({ config, year }: { config: SiteConfig; year: number }) {
   const { cta, links } = config.footer;
   const pathname = usePathname();
 
@@ -26,7 +27,7 @@ export default function Footer({ config }: { config: SiteConfig }) {
         </div>
         <div className={styles.bottom}>
           <span>
-            &copy; {new Date().getFullYear()} {config.name}
+            &copy; {year} {config.name}
           </span>
           <ul className={styles.links}>
             {links.map((link) => (

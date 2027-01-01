@@ -13,9 +13,9 @@ import styles from "./SecurityCase.module.css";
    Screenshots live in /public/images/work/security-assessment-tool/. */
 
 const IMG_DIR = "/images/work/security-assessment-tool";
-const insights = `${IMG_DIR}/insights-filters.png`;
-const heatmapTraining = `${IMG_DIR}/heatmap-training.png`;
-const heatmapIssues = `${IMG_DIR}/heatmap-issues.png`;
+const insights = `${IMG_DIR}/insights-filters.webp`;
+const heatmapTraining = `${IMG_DIR}/heatmap-training.webp`;
+const heatmapIssues = `${IMG_DIR}/heatmap-issues.webp`;
 
 /** Frame an exact pixel region of a source screenshot into a box of the given
    aspect ratio (height / width). */
@@ -40,7 +40,7 @@ interface CropProps {
 function Crop({ src, alt, ratio, region }: CropProps) {
   return (
     <div className={styles.cropBox} style={{ aspectRatio: `1 / ${ratio}` }}>
-      <img src={src} alt={alt} className={styles.cropImg} style={region} />
+      <img src={src} alt={alt} loading="lazy" decoding="async" className={styles.cropImg} style={region} />
     </div>
   );
 }

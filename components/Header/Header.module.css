@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-24);
-  padding: var(--space-16) var(--gutter);
+  padding: 11px var(--gutter);
   background: var(--paper);
   border-bottom: 1px solid var(--hairline);
 }
@@ -17,6 +17,8 @@
   align-items: center;
   gap: var(--space-16);
   color: var(--ink);
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .wordmark img {
@@ -58,20 +60,26 @@
 }
 
 .navLink {
-  text-decoration: none;
   color: var(--ink);
-  padding-bottom: var(--space-4);
-  border-bottom: 2px solid transparent;
-  transition: border-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 8px;
+  transition: text-decoration-color 0.15s ease;
 }
 
 .navLinkActive {
-  border-bottom-color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .navLink:not(.navLinkActive):hover,
 .navLink:not(.navLinkActive):focus-visible {
-  border-bottom-color: var(--hairline);
+  text-decoration-color: currentColor;
+}
+
+.contact {
+  min-height: 44px;
 }
 
 .copyIcon {
@@ -121,28 +129,57 @@
 }
 
 @media (max-width: 720px) {
-  /* The mark stands in for the name; the link keeps its label from the alt text. */
-  .discipline,
-  .name {
+  /* The mark stands in for the name; the name stays for screen readers. */
+  .discipline {
     display: none;
   }
 
+  .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .header {
+    gap: var(--space-8);
+    padding-block: var(--space-8);
+  }
+
   .nav {
-    gap: var(--space-16);
+    gap: clamp(8px, 4vw, 16px);
     letter-spacing: 0.04em;
   }
 
   .nav .contact {
     letter-spacing: 0.06em;
   }
+}
 
-  .navLink {
-    padding-block: var(--space-8);
+@media (max-width: 359px) {
+  .header {
+    padding-inline: 12px;
+  }
+
+  .copyIcon {
+    display: none;
+  }
+
+  .nav {
+    letter-spacing: 0;
+  }
+
+  .nav .contact {
+    padding-inline: 12px;
+    letter-spacing: 0;
   }
 }
 
-/* Stacked slides scroll text under the header, so it needs its own ground. */
-@media (max-width: 900px) {
+/* Stacked slides scroll text under the header, so it needs its own ground.
+   Keep this query the same as the one that stacks the slides in Deck.module.css. */
+@media (max-width: 1100px), (max-aspect-ratio: 1 / 1) {
   :global(html[data-header-tone="ink"]) .overlay {
     background: var(--paper);
   }

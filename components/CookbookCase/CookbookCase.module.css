@@ -484,6 +484,9 @@
 }
 
 .backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
   font-family: var(--font-sans);
   font-size: var(--type-label);

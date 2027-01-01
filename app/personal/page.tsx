@@ -59,7 +59,7 @@ export default async function PersonalPage() {
             Seven projects
           </p>
         </At>
-        <At x={44} y={172} w={1100}>
+        <At x={44} y={172} w={1100} className={styles.coverTitle}>
           <h1 className={headline} style={size(112, 42, 1.045)}>
             <span className={deck.line}>The ideas I frame</span>
             <span className={styles.boxed}>
@@ -195,14 +195,14 @@ export default async function PersonalPage() {
       <Slide id="stardew" label="Stardew profit planner" header="solid" className={styles.split}>
         <At x={648} y={0} w={792} h={905} className={cx(deck.bleed, styles.splitArt)}>
           <Painting src="stardew" />
-          <ol className={styles.days} aria-label="28 days from planting. Pick on day 28.">
+          <div className={styles.days} role="img" aria-label="28 days from planting. Pick on day 28.">
             {Array.from({ length: 28 }, (_, index) => (
-              <li key={index} className={cx("text-data", deck.fade)} style={after(200 + index * 45)} aria-hidden="true">
+              <span key={index} className={cx("text-data", deck.fade)} style={after(200 + index * 45)}>
                 {index + 1}
-                {index === 27 && <span className="text-label">Pick</span>}
-              </li>
+                {index === 27 && <b className="text-label">Pick</b>}
+              </span>
             ))}
-          </ol>
+          </div>
         </At>
         <At x={48} y={112} w={400}>
           <p className={meta}>04 / App / Since 2019</p>

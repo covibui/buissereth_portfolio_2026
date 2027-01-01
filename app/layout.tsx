@@ -19,6 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <link rel="preload" href="/fonts/Pagio.woff" as="font" type="font/woff" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -27,9 +28,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body id="top">
+        <a href="#content" className="skip-link">
+          Skip to content
+        </a>
         <Header config={config} />
-        <main>{children}</main>
-        <Footer config={config} />
+        <main id="content" tabIndex={-1}>{children}</main>
+        <Footer config={config} year={new Date().getFullYear()} />
       </body>
     </html>
   );

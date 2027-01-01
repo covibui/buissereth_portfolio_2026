@@ -2,6 +2,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-8);
+  min-height: 44px;
   padding: var(--space-8) var(--space-16);
   border: 1px solid var(--button-ink, var(--ink));
   border-radius: 999px;

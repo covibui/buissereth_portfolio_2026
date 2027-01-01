@@ -76,9 +76,20 @@
     letter-spacing: 0.06em;
   }
 
+  /* Pinned to the corners: beside the handle they ran off a 320px screen. */
   .tagBefore,
   .tagAfter {
     bottom: 12px;
+  }
+
+  .tagBefore {
+    right: auto;
+    left: 12px;
+  }
+
+  .tagAfter {
+    right: 12px;
+    left: auto;
   }
 
   .handle svg {

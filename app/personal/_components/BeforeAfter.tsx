@@ -24,6 +24,7 @@ export default function BeforeAfter() {
         step={0.5}
         value={split}
         onChange={(event) => setSplit(Number(event.target.value))}
+        aria-valuetext={`${Math.round(split)}% sketch, ${100 - Math.round(split)}% finished yard`}
         aria-label="Compare what they saw with what I saw"
         className={styles.range}
       />

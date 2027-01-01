@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import classNames from "classnames";
+import imageSizes from "@/lib/deckImages.json";
 import DeckMotion from "./DeckMotion";
 import styles from "./Deck.module.css";
 
@@ -66,13 +67,15 @@ export interface AtProps {
   delay?: number;
   /** Scroll drift: the part of a screen this travels against the page. Halved on phones. */
   drift?: number;
+  /** Use "span" inside a heading or paragraph, where a div is invalid HTML. */
+  as?: "div" | "span";
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
   "aria-hidden"?: boolean;
 }
 
-export function At({ x, y, w, h, fit = "frame", enter, delay, drift, className, style, children, ...rest }: AtProps) {
+export function At({ x, y, w, h, fit = "frame", enter, delay, drift, as: Tag = "div", className, style, children, ...rest }: AtProps) {
   const vars = {
     "--x": x,
     "--y": y,
@@ -83,7 +86,7 @@ export function At({ x, y, w, h, fit = "frame", enter, delay, drift, className, 
     ...style,
   } as CSSProperties;
   return (
-    <div
+    <Tag
       className={classNames(
         styles.at,
         fit === "art" && styles.art,
@@ -97,7 +100,7 @@ export function At({ x, y, w, h, fit = "frame", enter, delay, drift, className, 
       {...rest}
     >
       {children}
-    </div>
+    </Tag>
   );
 }
 
@@ -123,11 +126,28 @@ export function Thread({ d, viewBox, className }: { d: string; viewBox: string; 
   );
 }
 
+/** Pixel size of every deck picture. Ones 1000px and wider also have an 800px copy. */
+const IMAGE_SIZES: Record<string, number[]> = imageSizes;
+
+export function paintingSource(src: string) {
+  const [width, height] = IMAGE_SIZES[src] ?? [];
+  if (!width) throw new Error(`"${src}" is missing from lib/deckImages.json`);
+  const file = `/images/deck/${src}`;
+  return {
+    src: `${file}.webp`,
+    srcSet: width >= 1000 ? `${file}-800.webp 800w, ${file}.webp ${width}w` : undefined,
+    /* Two thirds on phones: a 3x screen gets the 800px copy, which looks the same there. */
+    sizes: width >= 1000 ? "(max-width: 1100px) 66vw, 100vw" : undefined,
+    width,
+    height,
+  };
+}
+
 /** Decorative by default; pass alt when the picture carries meaning. */
 export function Painting({ src, alt = "", eager, className, focus }: { src: string; alt?: string; eager?: boolean; className?: string; focus?: string }) {
   return (
     <img
-      src={`/images/deck/${src}.webp`}
+      {...paintingSource(src)}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       decoding="async"

@@ -132,6 +132,12 @@
   margin-left: auto;
 }
 
+.phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 @media (max-width: 1100px), (max-aspect-ratio: 1 / 1) {
   .cover {
     justify-content: flex-end;
@@ -143,7 +149,7 @@
     margin: 0;
   }
 
-  .cover > div:nth-child(3) {
+  .coverTitle {
     margin-bottom: auto;
   }
 
@@ -207,5 +213,13 @@
   .contact {
     align-items: flex-start;
     padding-top: var(--space-16);
+  }
+}
+
+/* Browsers drop backgrounds on paper, which would leave these words invisible. */
+@media print {
+  .word {
+    background: none !important;
+    color: var(--ink);
   }
 }

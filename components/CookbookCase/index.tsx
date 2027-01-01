@@ -291,7 +291,7 @@ export default function CookbookCase() {
 
         {/* Three wireframes, staggered on wide viewports. */}
         <section className={styles.staggerSection}>
-          <div className={styles.stagger}>
+          <div className={styles.stagger} role="region" aria-label="Three wireframes, scroll sideways on a phone" tabIndex={0}>
             {wireframes.map((w, i) => (
               <figure key={w.file} className={styles[`stag${i + 1}` as keyof typeof styles] as string}>
                 <figcaption className={styles.stagCaption}>{w.cap}</figcaption>

@@ -17,36 +17,51 @@ export default function DeckMotion() {
   useEffect(() => {
     const root = document.documentElement;
     const slides = Array.from(document.querySelectorAll<HTMLElement>("[data-slide]"));
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
     function update() {
       frame = 0;
+      // Every read comes before the first write. Mixing them makes the browser
+      // lay the page out again for each slide.
       const height = window.innerHeight;
-      for (const slide of slides) {
-        const box = slide.getBoundingClientRect();
-        if (box.top <= 40 && box.bottom > 40) root.dataset.headerTone = slide.dataset.header;
-        if (box.top < height * 0.67 && box.bottom > 0) slide.dataset.in = "";
-        if (!still && box.top < height && box.bottom > 0) {
-          const p = box.top > 0 ? -box.top / height : Math.max(0, height - box.bottom) / height;
-          slide.style.setProperty("--p", p.toFixed(4));
-        }
-      }
       const range = root.scrollHeight - height;
+      const boxes = slides.map((slide) => slide.getBoundingClientRect());
+
+      boxes.forEach((box, index) => {
+        const slide = slides[index];
+        if (!slide || box.bottom <= 0 || box.top >= height) return;
+        if (box.top <= 40 && box.bottom > 40) root.dataset.headerTone = slide.dataset.header;
+        if (box.top < height * 0.67) slide.dataset.in = "";
+        if (reduce.matches) return;
+        const p = box.top > 0 ? -box.top / height : Math.max(0, height - box.bottom) / height;
+        slide.style.setProperty("--p", p.toFixed(4));
+      });
       bar.current?.style.setProperty("--progress", String(range > 0 ? window.scrollY / range : 0));
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
     }
+    function applyPreference() {
+      if (reduce.matches) {
+        delete root.dataset.motion;
+        for (const slide of slides) slide.style.removeProperty("--p");
+      } else {
+        root.dataset.motion = "";
+      }
+      schedule();
+    }
 
-    if (!still) root.dataset.motion = "";
+    applyPreference();
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    reduce.addEventListener("change", applyPreference);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      reduce.removeEventListener("change", applyPreference);
       delete root.dataset.motion;
       delete root.dataset.headerTone;
     };

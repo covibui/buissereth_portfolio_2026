@@ -187,7 +187,8 @@
     position: fixed;
     z-index: 40;
     bottom: 24px;
-    left: calc(48px + var(--progress, 0) * (100vw - 96px - 103px));
+    left: 48px;
+    transform: translateX(calc(var(--progress, 0) * (100vw - 96px - 103px)));
     width: 103px;
     height: 3px;
     background: var(--paper);
@@ -333,7 +334,8 @@
     }
 
     .progress {
-      left: calc(24px + var(--progress, 0) * (100vw - 48px - 64px));
+      left: 24px;
+      transform: translateX(calc(var(--progress, 0) * (100vw - 48px - 64px)));
       bottom: 0;
       width: 64px;
     }

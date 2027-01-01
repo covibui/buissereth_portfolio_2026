@@ -73,7 +73,7 @@
 }
 
 .compare button {
-  min-height: 32px;
+  min-height: 44px;
   padding: 0 var(--space-16);
   border: 1px solid var(--paper);
   border-radius: 999px;
@@ -109,17 +109,13 @@
   }
 
   .shades {
-    grid-template-columns: repeat(6, 44px);
+    grid-template-columns: repeat(auto-fit, 44px);
     justify-content: space-between;
-    gap: 0;
+    row-gap: var(--space-16);
   }
 
   .shades label {
     width: 44px;
     height: 44px;
-  }
-
-  .compare button {
-    min-height: 44px;
   }
 }
