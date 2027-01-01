@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import classNames from "classnames";
+import cx from "classnames";
 import ArrowLink from "@/components/ArrowLink";
 import Button from "@/components/Button";
 import CopyEmailButton from "@/components/CopyEmailButton";
@@ -14,7 +14,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: frontmatter.title, description: frontmatter.description };
 }
 
-const cx = classNames;
 const headline = cx(deck.type, deck.display);
 
 /** Two roles to a slide, newest first. */
@@ -27,7 +26,6 @@ const CHAPTERS = [
 export default async function ResumePage() {
   const { frontmatter, html } = await getResumePage();
   const { contact, roles, education, skills } = frontmatter;
-  const [first, last] = frontmatter.name.split(" ");
 
   const download = (
     <Button href={frontmatter.downloadHref} variant="solid" className={styles.pill}>
@@ -49,9 +47,8 @@ export default async function ResumePage() {
           </p>
         </At>
         <At x={42} y={177} w={1200}>
-          <h1 className={headline} style={size(196, 68, 0.9)}>
-            <span className={deck.line}>{first}</span>
-            <span className={deck.line}>{last}</span>
+          <h1 className={cx(headline, styles.name)} style={size(196, 68, 0.9)}>
+            {frontmatter.name}
           </h1>
         </At>
         <At x={792} y={724} w={600} className={cx(deck.end, styles.download)}>

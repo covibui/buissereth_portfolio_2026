@@ -228,7 +228,7 @@ Each page is a run of viewport slides, built from `@/components/Deck`. The sourc
 **Frame**
 
 - A slide is drawn at 1440 x 1024 and fills the window. `--u` is one design pixel. `<At x y w h>` places things in that frame. `fit="art"` keeps proportions, for circles and letters.
-- At 900px and below the slides stack. There is no scroll lock anywhere. Desktop has proximity snapping only.
+- At 1100px and below, or whenever the window is taller than it is wide, the slides stack in normal flow and the `At` coordinates are ignored. There is no scroll lock anywhere. Desktop has proximity snapping only.
 - A slide that carries two cases uses `<Half>`, and becomes two screens on a phone.
 - The header lies over the slides. Each slide names its header treatment: `ink`, `paper`, `solid` or `clear`.
 

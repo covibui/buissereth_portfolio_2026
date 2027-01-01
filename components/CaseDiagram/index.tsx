@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import classNames from "classnames";
+import cx from "classnames";
 import styles from "./CaseDiagram.module.css";
 
 /* One diagram per case that has no publishable screens. Each one draws a
@@ -15,7 +15,6 @@ interface Diagram {
   body: ReactNode;
 }
 
-const cx = classNames;
 
 /** Rows of number, term and note, with one row allowed to carry the accent. */
 function Steps({ rows, accent }: { rows: { key: string; term: string; note: string }[]; accent: number }) {

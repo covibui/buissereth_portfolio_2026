@@ -504,7 +504,7 @@
   border-color: var(--accent);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px), (max-aspect-ratio: 1 / 1) {
   .curl {
     display: none;
   }
@@ -609,13 +609,14 @@
   }
 
   .vitalityArt {
-    height: 52svh;
+    height: max(52svh, 320px);
     flex: none;
   }
 
   .vitalityTitle {
-    margin-top: -26svh;
-    margin-bottom: 10svh;
+    position: absolute;
+    top: min(26svh + 24px, max(52svh, 320px) - 200px);
+    left: var(--gutter);
   }
 
   .vitalityLine {

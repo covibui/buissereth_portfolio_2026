@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import classNames from "classnames";
+import cx from "classnames";
 import ArrowLink from "@/components/ArrowLink";
 import ContactSlide from "@/components/ContactSlide";
 import Deck, { At, Half, Painting, SelectionBox, Slide, Thread, after, deck, size } from "@/components/Deck";
@@ -16,7 +16,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: frontmatter.title, description: frontmatter.description };
 }
 
-const cx = classNames;
 const headline = cx(deck.type, deck.display);
 const light = cx(deck.type, deck.light);
 const meta = cx(deck.small, deck.muted);
