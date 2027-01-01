@@ -107,8 +107,8 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 - **8px rhythm:** 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160. Use the `--space-*` tokens. **[now]**
 - `--space-4` is for optical nudges only, such as the gap between a link and its underline.
 - `--space-12` and `--space-20` are retired. **[now]**
-- Page bands use `--hero-gap` and `--section-gap`. Do not write new `clamp()` values in components.
-- Widths: `--container` 1160px, `--container-reading` 920px, text column 62ch.
+- Page bands use the `--space-*` scale. Do not write new `clamp()` values in components.
+- Widths: `--container` 1160px, text column 62ch.
 - **Space does the grouping.** Space between groups is at least 3x the space inside a group.
 - Breakpoints: 720px and 900px only. **[now]**
 
