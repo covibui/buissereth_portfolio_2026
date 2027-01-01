@@ -10,7 +10,6 @@
  */
 
 import type {
-  CaseOutcome,
   FooterLink,
   NavLink,
   PageFrontmatter,
@@ -102,14 +101,6 @@ export function isPointOfViewFrontmatter(value: unknown): value is PointOfViewFr
   );
 }
 
-function isCaseOutcome(value: unknown): value is CaseOutcome {
-  return isRecord(value) && isString(value.label) && isString(value.description);
-}
-
-function isOptionalCaseOutcomeArray(value: unknown): value is CaseOutcome[] | undefined {
-  return value === undefined || (Array.isArray(value) && value.every(isCaseOutcome));
-}
-
 export function isPostFrontmatter(value: unknown): value is PostFrontmatter {
   if (!isRecord(value)) return false;
   return (
@@ -120,12 +111,7 @@ export function isPostFrontmatter(value: unknown): value is PostFrontmatter {
     isStringArray(value.disciplines) &&
     isString(value.summary) &&
     isNumber(value.order) &&
-    isBoolean(value.featured) &&
-    isOptionalString(value.cover) &&
-    isOptionalString(value.coverAlt) &&
-    isOptionalString(value.liveUrl) &&
-    isOptionalString(value.pullQuote) &&
-    isOptionalCaseOutcomeArray(value.outcomes)
+    isBoolean(value.featured)
   );
 }
 
@@ -137,9 +123,7 @@ export function isProjectFrontmatter(value: unknown): value is ProjectFrontmatte
     isNumber(value.order) &&
     isString(value.category) &&
     isStringArray(value.tags) &&
-    isOptionalString(value.image) &&
-    isOptionalString(value.liveUrl) &&
-    isOptionalString(value.caseHref)
+    isString(value.summary)
   );
 }
 

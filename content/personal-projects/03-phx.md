@@ -1,9 +1,8 @@
 ---
-title: "A Phoenix Home, inside and out"
+title: "A house in Phoenix"
 slug: "phoenix-home"
 order: 3
 category: "Spaces"
-tags: ["Interior", "Landscape"]
+tags: ["Interiors", "Landscape"]
+summary: "Rooms and a yard planned for a family member who couldn’t picture living in the house they bought."
 ---
-
-Interior and landscape design for a home in Phoenix. The brief was restraint: let the architecture and the desert do the talking, and design only what earns its place.

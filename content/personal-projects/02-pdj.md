@@ -1,9 +1,8 @@
 ---
-title: "Pan de Jamón, taken seriously"
+title: "Pan de Jamón"
 slug: "pan-de-jamon"
 order: 2
 category: "Branding"
 tags: ["Branding", "Packaging"]
+summary: "Brand, packaging, menu card and gift labels for my stepfather’s Venezuelan ham bread."
 ---
-
-A full brand and packaging system for a Venezuelan holiday bread, treated with the same rigor as a client engagement — because the baking earns it.

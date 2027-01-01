@@ -71,6 +71,14 @@
   --lead-headline: 56px;
   --lead-body: 28px;
   --lead-label: 16px;
+
+  /* Case pages (DESIGN.md section 14): the slide scale, fluid. */
+  --type-case-opening: clamp(56px, 10vw, 144px);
+  --type-case: clamp(40px, 6.667vw, 96px);
+  --type-case-small: clamp(40px, 5vw, 72px);
+  --type-statement: clamp(32px, 3.75vw, 54px);
+  --type-intro: clamp(22px, 1.95vw, 28px);
+  --case-gap: clamp(64px, 6.667vw, 96px);
 }
 
 @media (max-width: 720px) {

@@ -87,20 +87,17 @@ One file per work case study. The route `/work/<filename-without-extension>` is 
 | `client` | `string` | ✅ | — | Anonymized client/industry descriptor — **never a real company name for NDA'd work.** |
 | `year` | `string` | ✅ | — | Free text — `"2025"`, `"Ongoing"`, `"EPAM · 2021–2023"`, etc. |
 | `disciplines` | `string[]` | ✅ | — | e.g. `["Branding", "Design Systems"]`. `disciplines[0]` is used as the short label next to the index number in list views. |
-| `summary` | `string` | ✅ | — | One-line summary shown in list/card views and as the case detail page's sub-headline. |
+| `summary` | `string` | ✅ | — | One line, used as the page description. |
 | `order` | `number` | ✅ | — | Sort order and the "01 —" style index number. Must be unique. |
 | `featured` | `boolean` | ✅ | — | `true` for live and ongoing work, `false` for the EPAM archive. Not rendered at the moment. |
-| `liveUrl` | `string` | optional | — | Link to a live version of the project, if public. |
-| `pullQuote` | `string` | optional | — | Rendered as a large pull-quote near the top of the case detail page. Omit rather than inventing one — see the note on honesty below. |
-| `outcomes` | `{ label, description }[]` | optional | — | The "What changed" rows at the bottom of a case detail page. Keep `label` short (2–3 words) and `description` qualitative — no invented numbers (see below). |
 
-Body sections are conventionally `## Problem`, `## Approach`, `## Outcome` (see any file in `content/posts/` for the pattern), but any Markdown works — headings, paragraphs, blockquotes, lists, and links are all rendered.
+The page itself is a component: `components/CorporateCase/cases.tsx` for 04 to 09, and one component each for the featured three. This file only supplies the title, the order and the description.
 
 **A note on honesty in case studies:** several posts in this project describe NDA'd enterprise work. The convention followed throughout is: anonymize the client, never invent a metric or number that wasn't confirmed, and for `Ongoing` engagements, frame the "Outcome" section as *what's underway* rather than a completed result. Keep following that convention when you add a new case — it's a house style, not a technical constraint, but it's the whole reason `client` says "a global cosmetics company" instead of a real name.
 
 ### `content/personal-projects/*.md` → `ProjectFrontmatter`
 
-One file per personal project on `/personal`. Unlike posts, these don't get individual detail pages — they're listed inline on the Personal page in `order`.
+One file per personal project, for the page title and description of `/personal/<slug>`. The page itself is a component, such as `components/StardewCase`.
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -108,22 +105,21 @@ One file per personal project on `/personal`. Unlike posts, these don't get indi
 | `order` | `number` | ✅ | — | Sort order and the "01 —" index number. Must be unique. |
 | `category` | `string` | ✅ | — | Short category shown next to the index number (e.g. "Cooking"). |
 | `tags` | `string[]` | ✅ | — | Pill tags under the description. The literal tag `"Live"` renders in the accent color; every other tag renders in the default muted style. |
-| `liveUrl` | `string` | optional | — | Link to the live project, if public. |
 
-The Markdown body is the one-paragraph project description.
+`summary` (`string`, required) is the page description. The Markdown body is not used.
 
 ## How to add a new page (Home/Work/Personal pattern)
 
 1. Copy an existing file in `content/pages/` closest to what you need.
 2. Fill in every `PageFrontmatter` field (see table above).
-3. If it needs a new route, add `app/<route>/page.tsx` following the pattern in `app/personal/page.tsx` — call the matching loader from `lib/pages.ts`, pass frontmatter through `renderInlineMarkdown` for the hero fields, and render `<Hero>` + whatever body content the page needs.
+3. If it needs a new route, add `app/<route>/page.tsx` following the pattern in `app/personal/page.tsx`.
 4. Add the route to `content/config/site.yaml`'s `nav` array if it should appear in the header.
 
 ## How to add a new case study or personal project
 
-**Case study:** create `content/posts/<slug>.md`, fill in every required `PostFrontmatter` field, pick a unique `order`, and write the body in `## Problem` / `## Approach` / `## Outcome` sections. The `/work/<slug>` route happens automatically. To list it on the home page, add a row in `app/_components/cases.ts` and a slide in `app/page.tsx`.
+**Case study:** create `content/posts/<slug>.md` with every required `PostFrontmatter` field and a unique `order`, then add its copy to `components/CorporateCase/cases.tsx`. To list it on the home page, add a row in `app/_components/cases.ts` and a slide in `app/page.tsx`.
 
-**Personal project:** create `content/personal-projects/<slug>.md` the same way, using `ProjectFrontmatter`. It appears automatically on `/personal` in `order`.
+**Personal project:** create `content/personal-projects/<slug>.md` the same way, using `ProjectFrontmatter`. Then build its page component, add it to the map in `app/personal/[slug]/page.tsx`, and add a slide in `app/personal/page.tsx`.
 
 ## How to add a brand-new content type, end to end
 

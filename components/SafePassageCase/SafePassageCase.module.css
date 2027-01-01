@@ -1,658 +1,223 @@
-/* Bespoke layout for Highlight-DSP (Claude Design).
+/* Opening: the title sits low on the storm, where the painting is darkest. */
 
-   The design computes its columns from a JS resize listener; those breakpoints
-   are media queries here (900px "narrow", 720px "mobile"), which keeps the case a server component.
-
-   Type, color and spacing follow DESIGN.md: four type steps, one accent, and
-   the 8px rhythm. */
-
-.page {
-  overflow-x: hidden;
-}
-
-/* ── 1 · Cover ─────────────────────────────────────────────────────────────
-   Ink ground with the paper texture multiplied over it — the same treatment
-   the moments band uses, so both dark bands read as one
-   material. background-color stays set so the ink holds if the texture 404s. */
-
-.cover {
-  background-color: var(--ink);
-  background-image: url("/images/work/dine-safe-passage/unsplash_XFWiZTa2Ub0.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-blend-mode: multiply;
-  color: var(--paper);
-  padding: var(--space-112) var(--gutter) var(--space-96);
-}
-
-.coverInner {
-  max-width: calc(var(--container) - 2 * var(--gutter));
-  margin: 0 auto;
-}
-
-.back {
+.opening {
   position: relative;
-  display: inline-block;
-  text-decoration: none;
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  line-height: var(--lead-label);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 800;
-  color: var(--paper-62);
-  margin-bottom: var(--space-64);
-  transition: color 0.15s ease;
+  background: var(--ink);
 }
 
-/* 44px clickable area around a 16px label. */
-.back::after {
+.opening > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.opening::after {
   content: "";
   position: absolute;
-  inset: -14px 0;
+  inset: 0;
+  background: linear-gradient(rgba(28, 26, 23, 0.5), transparent 24% 52%, rgba(28, 26, 23, 0.62));
 }
 
-.back:hover,
-.back:focus-visible {
-  color: var(--paper);
-}
-
-.coverKicker {
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  line-height: var(--lead-label);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--paper-62);
-  font-weight: 800;
-  margin-bottom: var(--space-32);
-}
-
-/* The hero image slides up behind the headline, so the type stays on top. */
-.coverLockup {
-  position: relative;
-}
-
-.coverTitle {
-  position: relative;
-  z-index: 2;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--type-hero);
-  line-height: 0.89;
-  letter-spacing: -0.05em;
-  max-width: 11ch;
-  text-wrap: balance;
-}
-
-.coverTitleAccent {
-  color: var(--accent);
-}
-
-.coverImage {
+.opening > .header {
   position: relative;
   z-index: 1;
-  width: clamp(240px, 50%, 600px);
-  margin-left: auto;
-  margin-top: calc(-1 * var(--space-40));
-  border: 1px solid var(--paper-18);
-  opacity: 0.5;
+  background: none;
 }
 
-/* The source photo is wider than 16/10, so the frame crops it rather than
-   letting it sit short inside the box. */
-.coverImage img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border: none;
+.header > div {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(460px, 74vw, 1060px);
 }
 
-.coverLede {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: var(--type-body);
-  line-height: var(--lead-body);
-  color: var(--paper-72);
-  max-width: 60ch;
-  margin-top: var(--space-48);
-  text-wrap: pretty;
+.header > div > div {
+  --quiet: var(--paper);
 }
 
-/* ── 2 · Meta strip ────────────────────────────────────────────────────── */
-
-.metaSection {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: var(--space-112) var(--gutter) 0;
+.header h1 {
+  margin-top: auto;
 }
 
-.metaGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
-  gap: var(--space-24) var(--space-32);
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--hairline);
-  padding: var(--space-32) 0;
+.under {
+  max-width: 62ch;
+  margin-top: var(--space-24);
 }
 
-.metaLabel {
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  line-height: var(--lead-label);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: var(--space-8);
-  font-weight: 800;
-}
-
-.metaValue {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: var(--type-body);
-  line-height: var(--lead-body);
-}
-
-/* ── Shared section shells ─────────────────────────────────────────────── */
-
-.section {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: var(--space-112) var(--gutter);
-}
-
-/* Same width, but top padding only — used where modules stack inside one section. */
-.sectionFlush {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: var(--space-96) var(--gutter) 0;
-}
-
-.sectionFlushTight {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: var(--space-64) var(--gutter) 0;
-}
-
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  line-height: var(--lead-label);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 800;
-  margin-bottom: var(--space-40);
-}
-
-.subhead {
-  font-family: var(--font-serif);
-  font-weight: 800;
-  font-size: var(--type-body);
-  line-height: var(--lead-body);
-  margin-bottom: var(--space-16);
-}
-
-.subheadInline {
-  composes: subhead;
+.tight {
   margin-bottom: 0;
 }
 
-/* ── Prose ─────────────────────────────────────────────────────────────── */
+.full {
+  width: 100%;
+  height: auto;
+}
 
-.prose {
-  max-width: 64ch;
-  display: flex;
-  flex-direction: column;
+/* Four pillars */
+
+.pillars {
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: var(--space-64) 8.333%;
+  align-items: center;
+  margin-top: var(--space-48);
+}
+
+.pillars ol {
+  display: grid;
+  gap: var(--space-48);
+  list-style: none;
+}
+
+.pillars li {
+  display: grid;
+  grid-template-columns: clamp(96px, 16vw, 232px) minmax(0, 40ch);
   gap: var(--space-24);
 }
 
-.prose p {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: var(--type-body);
-  line-height: var(--lead-body);
-  text-wrap: pretty;
+.pillars li:nth-child(even) {
+  margin-left: clamp(0px, 12vw, 176px);
 }
 
-/* The opening paragraph of "The situation" runs one step larger. Scoped under
-   .prose so it outranks the `.prose p` rule above without !important. */
-.prose .proseLead {
-  font-size: var(--type-body);
-  line-height: var(--lead-body);
+.numeral {
+  font-size: clamp(144px, 25vw, 360px);
+  line-height: 0.8;
 }
 
-.proseSingle {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: var(--type-body);
-  line-height: var(--lead-body);
-  max-width: 64ch;
-  text-wrap: pretty;
-}
-
-.proseAfterFigure {
-  padding-top: var(--space-64);
-}
-
-.proseAccent {
-  font-weight: 400;
-  font-style: italic;
-  color: var(--ink);
-}
-
-/* Sections 6 and 7 indent their copy on wide viewports. */
-.proseOffset {
-  margin-left: var(--space-112);
-}
-
-@media (max-width: 900px) {
-  .proseOffset {
-    margin-left: 0;
-  }
-}
-
-/* ── 3 · The situation ─────────────────────────────────────────────────── */
-
-.situation {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: var(--space-112) var(--gutter);
-}
-
-.situationGrid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: var(--space-64);
-}
-
-@media (max-width: 900px) {
-  .situationGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.situation .prose {
-  max-width: 62ch;
-}
-
-.factRail {
-  display: flex;
-  flex-direction: column;
-}
-
-.fact {
-  border-top: 1px solid var(--hairline);
-  padding: var(--space-16) 0;
-}
-
-.factKey {
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  line-height: var(--lead-label);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 800;
+.pillar {
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1;
   margin-bottom: var(--space-8);
 }
 
-.factValue {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: var(--type-body);
-  line-height: var(--lead-body);
+.memo {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 12px;
 }
 
-/* ── 4 · Full-bleed reframe band ───────────────────────────────────────── */
+/* What we don't know */
 
-.band {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: var(--space-64) var(--gutter) 0;
+.unknowns {
+  margin-top: var(--space-24);
+  list-style: none;
 }
 
-.bandQuote {
-  font-family: var(--font-serif);
-  font-weight: 200;
-  font-size: var(--type-headline);
-  line-height: var(--lead-headline);
-  letter-spacing: -0.02em;
-  max-width: 30ch;
-  text-wrap: pretty;
-}
-
-/* ── 5 · Exhibits ──────────────────────────────────────────────────────── */
-
-.figureNarrow {
-  margin: var(--space-64) 0 0;
-  max-width: 100%;
-}
-
-.figureMid {
-  margin: 0;
-  max-width: 100%;
-}
-
-.figureWide {
-  margin: 0;
-}
-
-.exhibitImg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.figCaption {
-  padding-top: var(--space-16);
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: var(--type-label);
-  line-height: var(--lead-body);
-  color: var(--muted);
-}
-
-/* ── Brand peer grid (logo + color) ────────────────────────────────────── */
-
-.peerGrid {
+.unknowns li {
   display: grid;
-  grid-template-columns: repeat(2, minmax(260px, 1fr));
-  gap: var(--space-24);
-  margin-top: var(--space-64);
-}
-
-@media (max-width: 720px) {
-  .peerGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.peerFigure {
-  margin: 0;
-  min-width: 260px;
-}
-
-.peerFrame {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  border: 1px solid var(--hairline);
-  background: var(--paper);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 var(--space-24);
-}
-
-.logoImg {
-  display: block;
-  width: 286px;
-  height: 160px;
-  object-fit: contain;
-}
-
-.swatchFrame {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  align-items: stretch;
-  padding: 0;
-}
-
-.swatch {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: var(--space-4);
-  padding: var(--space-8);
-}
-
-.swatchRole {
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  line-height: var(--lead-label);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 800;
-}
-
-.swatchHex {
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  line-height: var(--lead-label);
-}
-
-.badgeAccent {
-  position: absolute;
-  top: var(--space-16);
-  right: var(--space-16);
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  line-height: var(--lead-label);
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink);
-  border: 1px solid var(--accent);
-  padding: var(--space-8) var(--space-8);
-}
-
-.badgeMuted {
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  line-height: var(--lead-label);
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  border: 1px solid var(--hairline);
-  padding: var(--space-8) var(--space-8);
-}
-
-.peerCaption {
-  padding-top: var(--space-16);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-}
-
-.peerKicker {
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  line-height: var(--lead-label);
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.peerBody {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: var(--type-body);
-  line-height: var(--lead-body);
-}
-
-.peerBodyMuted {
-  color: var(--muted);
-}
-
-/* ── Application module ────────────────────────────────────────────────── */
-
-.applicationFigure {
-  margin: var(--space-56) 0 0;
-}
-
-.applicationPanel {
-  position: relative;
-  background: var(--paper);
-  border: 1px solid var(--hairline);
-  padding: var(--space-56) var(--space-40);
-}
-
-.applicationPanel .badgeMuted {
-  position: absolute;
-  top: var(--space-16);
-  right: var(--space-16);
-}
-
-.applicationPanel img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: none;
-}
-
-.applicationBody {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: var(--type-body);
-  line-height: var(--lead-body);
-}
-
-/* ── Deck ──────────────────────────────────────────────────────────────── */
-
-.deckHead {
-  display: flex;
-  align-items: center;
+  grid-template-columns: 48px minmax(0, 1fr) 128px;
   gap: var(--space-16);
-  flex-wrap: wrap;
-  margin-bottom: var(--space-16);
+  padding-block: var(--space-16);
+  border-bottom: 1px solid var(--hairline);
 }
 
-.deckGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(200px, 1fr));
-  gap: var(--space-24);
-  margin-top: var(--space-48);
-  padding-bottom: var(--space-8);
-}
-
-@media (max-width: 900px) {
-  .deckGrid {
-    grid-template-columns: repeat(2, minmax(200px, 1fr));
-    overflow-x: auto;
-  }
-}
-
-.slideFigure {
-  margin: 0;
-  min-width: 200px;
-}
-
-.slideImg {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border: 1px solid var(--hairline);
-}
-
-/* ── Key design moments band ───────────────────────────────────────────── */
-
-.momentsBand {
-  margin-top: var(--space-112);
-  background-color: var(--ink);
-  background-image: url("/images/work/dine-safe-passage/unsplash_XFWiZTa2Ub0.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-blend-mode: multiply;
-  color: var(--paper);
-  padding: var(--space-80) var(--gutter);
-}
-
-.momentsInner {
-  max-width: calc(var(--container) - 2 * var(--gutter));
-  margin: 0 auto;
-}
-
-.momentsBand .eyebrow {
-  color: var(--paper-62);
-}
-
-.moment {
-  display: grid;
-  grid-template-columns: 0.9fr 2fr;
-  gap: var(--space-40);
-  border-top: 1px solid var(--paper-18);
-  padding: var(--space-56) 0;
-}
-
-@media (max-width: 720px) {
-  .moment {
-    grid-template-columns: 1fr;
-  }
-}
-
-.momentNum {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--type-headline);
-  line-height: var(--lead-headline);
-  letter-spacing: -0.03em;
+.hot {
   color: var(--accent);
 }
 
-.momentTitle {
-  font-family: var(--font-serif);
-  font-weight: 800;
-  font-size: var(--type-body);
-  line-height: var(--lead-body);
-  margin-bottom: var(--space-16);
-  text-wrap: pretty;
+.state::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: var(--space-8);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
 }
 
-.momentBody {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: var(--type-body);
-  line-height: var(--lead-body);
-  max-width: 58ch;
-  color: var(--paper-72);
-  text-wrap: pretty;
+.verify::before {
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
-/* ── 6 · What became possible / 7 · Reflection ─────────────────────────── */
-
-.possible {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: var(--space-80) var(--gutter);
+.fact::before {
+  background: var(--ink);
 }
 
-.possible .prose {
-  max-width: 60ch;
+/* The pitch and the identity */
+
+.slides {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+  margin-top: var(--space-48);
 }
 
-.reflection {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: var(--space-80) var(--gutter) var(--space-160);
+.slides img {
+  width: 100%;
+  height: auto;
 }
 
-.reflectionInner {
-  border-top: 1px solid var(--hairline);
-  padding-top: var(--space-48);
+.note {
+  margin-top: var(--space-8);
 }
 
-.reflection .prose {
-  max-width: 66ch;
+.van {
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-32);
+  mix-blend-mode: multiply;
 }
 
-/* ── Mobile ────────────────────────────────────────────────────────────── */
+.swatches {
+  display: flex;
+  margin-top: -1px;
+  padding-top: var(--space-64);
+  background: #e8dfcf;
+  list-style: none;
+}
 
-@media (max-width: 720px) {
-  .metaGrid {
-    grid-template-columns: repeat(2, 1fr);
+.swatches li {
+  flex: var(--share) 1 0;
+  display: grid;
+  align-content: end;
+  min-height: clamp(240px, 32vw, 420px);
+  padding: var(--space-24);
+}
+
+.light {
+  color: var(--paper);
+}
+
+@media (max-width: 900px) {
+  .pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pillars li:nth-child(even) {
+    margin-left: 0;
+  }
+
+  .swatches {
+    flex-wrap: wrap;
+    padding-top: var(--space-48);
+  }
+
+  .swatches li {
+    flex: 1 0 33.33%;
+    min-height: 168px;
+    padding: var(--space-16);
   }
 }
 
-.prose strong {
-  font-weight: 800;
+@media (max-width: 720px) {
+  .unknowns li {
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+
+  .state {
+    grid-column: 2;
+  }
+
+  .slides {
+    display: flex;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  .slides img {
+    flex: none;
+    width: 80vw;
+  }
 }

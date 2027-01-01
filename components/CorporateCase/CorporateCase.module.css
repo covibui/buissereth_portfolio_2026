@@ -1,0 +1,165 @@
+.opening {
+  padding-bottom: var(--space-64);
+}
+
+.intro {
+  margin-top: var(--space-48);
+}
+
+.approach,
+.threads ol {
+  list-style: none;
+}
+
+.approach li {
+  display: grid;
+  grid-template-columns: 16px 4fr 5fr;
+  gap: var(--space-24);
+  padding-block: var(--space-16);
+  border-top: 1px solid var(--hairline);
+}
+
+.decisions > div {
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  gap: var(--space-24);
+  padding-block: var(--space-16);
+  border-top: 1px solid var(--hairline);
+}
+
+.withheld {
+  margin-top: var(--space-32);
+}
+
+/* Security: regions of the real screens */
+
+.crop {
+  position: relative;
+  overflow: hidden;
+}
+
+.crop img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+.lenses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+
+.strip {
+  overflow-x: auto;
+}
+
+.strip img {
+  width: 100%;
+  height: auto;
+}
+
+/* Branch communication */
+
+.threads {
+  position: relative;
+}
+
+.threads > img {
+  width: 100%;
+  height: clamp(520px, 52vw, 760px);
+  object-fit: cover;
+}
+
+.threads ol {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: space-around;
+  padding: var(--space-32) 8%;
+}
+
+.threads li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+  width: min(460px, 100%);
+}
+
+.threads li:nth-child(even) {
+  justify-self: end;
+}
+
+.threads li > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.threads li > div {
+  padding: var(--space-8) var(--space-16) var(--space-16);
+  background: var(--paper);
+}
+
+/* Content hub. --u is the slide unit the hub screen was drawn with. */
+
+.hub {
+  --u: 1px;
+  max-width: 760px;
+  min-height: 560px;
+  display: grid;
+  padding: var(--space-32);
+  background: #e8e2d6;
+}
+
+@media (max-width: 900px) {
+  .lenses {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-48);
+  }
+
+  .approach li {
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 0 var(--space-16);
+  }
+
+  .approach li > p {
+    grid-column: 2;
+  }
+
+  .decisions > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 720px) {
+  .threads ol {
+    padding: var(--space-16);
+  }
+
+  .threads li {
+    width: 92%;
+  }
+
+  .strip {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  .strip img {
+    width: 1100px;
+    max-width: none;
+  }
+
+  .hub {
+    min-height: 480px;
+    padding: var(--space-16);
+  }
+}

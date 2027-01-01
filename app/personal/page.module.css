@@ -488,3 +488,8 @@
     align-items: start;
   }
 }
+
+/* The link under a slide's copy. */
+.read {
+  margin-top: var(--space-16);
+}

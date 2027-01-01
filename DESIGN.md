@@ -54,11 +54,11 @@ The other four directions are rejected. Do not borrow from them: no raw brutalis
 
 ## 4. Type scale
 
-Each step is 3x the one before it. Nothing sits in between.
+Each step is 3x the one before it. Nothing sits in between, except on slides (section 13) and case pages (section 14).
 
 | Step | Desktop | Mobile (720px and below) | Line height (desktop) | Use |
 |---|---|---|---|---|
-| Hero | 162px | 64px | 144px | One h1 per page, 45 characters or fewer: home, résumé, and the three hand-built cases |
+| Hero | 162px | 64px | 144px | One h1 per page, 45 characters or fewer |
 | Headline | 54px | 48px | 56px | Page titles, section headlines, pull quotes, key figures |
 | Body | 18px | 16px | 28px | All reading text, leads, card titles |
 | Label | 12px | 12px | 16px | Labels, captions, navigation, buttons |
@@ -141,14 +141,10 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 | CopyEmailButton | `@/components/CopyEmailButton` | `email`, `children`, `ariaLabel?`, `className?`, `toastClassName?` |
 | Deck | `@/components/Deck` | Default export wraps the slides. Also exports `Slide`, `Half`, `At`, `Painting`, `SelectionBox`, `Thread`, `size()`, `after()` and the `deck` class names. See section 13 |
 | ContactSlide | `@/components/ContactSlide` | `config: SiteConfig`, `more: { label, href }` |
+| Case kit | `@/components/Case` | `Opening`, `Band`, `Row`, `Col`, `Statement`, `Intro`, `Copy`, `Facts`, `Trio`, `Table`, `Pinned`, `Notes`, `NextCase`, and the `kit` class names. See section 14 |
 | Header | `@/components/Header` | `config: SiteConfig` |
 | Footer | `@/components/Footer` | `config: SiteConfig` |
-| Hero | `@/components/Hero` | `eyebrow`, `headline`, `lede?`, `ledeVariant?: "plain" \| "divider"`, `size?: "large" \| "compact"`, `showReveal?`, `revealLabel?`, `revealAlign?`, `backHref?`, `backLabel?`, `ledeAside?`, `serifAccent?` |
-| CaseMetaBar | `@/components/CaseMetaBar` | `frontmatter: PostFrontmatter` |
-| CaseNav | `@/components/CaseNav` | `prevHref`, `prevTitle`, `nextHref`, `nextTitle`, `prevKicker?`, `nextKicker?` |
-| OutcomesGrid | `@/components/OutcomesGrid` | `outcomes: CaseOutcome[]` |
 | Prose | `@/components/Prose` | `html`, `layout?: "plain" \| "case"`, `className?` |
-| PullQuote | `@/components/PullQuote` | `quote` |
 
 ### Components private to one parent
 
@@ -157,9 +153,9 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 | CaseIndex, TryOn, HubScreen | `app/_components` | none; home slides |
 | RecipeCard, BeforeAfter | `app/personal/_components` | none; Personal slides |
 
-### Hand-built case pages
+### Case pages
 
-`SecurityCase`, `SafePassageCase` and `CookbookCase` take no props. Their copy is written into the component. They are pages, not primitives. Do not import parts of them.
+Each case is a component named `...Case` that takes no props, with its copy written in. `CorporateCase` is the one exception: it takes a `slug` and reads `components/CorporateCase/cases.tsx`. They are pages, not primitives. Do not import parts of them.
 
 ### Type utilities in `app/globals.css`
 
@@ -170,7 +166,7 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 | Need | Today | Rule |
 |---|---|---|
 | Card | Removed | Use rows and rules. |
-| Input, modal, table | None exist | Do not create them without a real need |
+| Input, modal | None exist | Do not create them without a real need |
 
 ### Reuse rules
 
@@ -201,7 +197,7 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 - Build diagrams as inline SVG or components, so text stays sharp and readable by screen readers. Do not bake text into a PNG.
 - **Real data only.** Never invent a metric, a user quote or a chart value. A diagram of a process or structure needs no numbers. Mark illustrative values "Illustrative."
 - **NDA:** EPAM clients are never named, and no client logo or identifiable screen appears. Phoenix home: no homeowner name, occupation or address.
-- Unsplash art stays in the hero reveal. It does not stand in for work.
+- Paintings never pass for the work. If one stands in for something, the page says so.
 - Every image has alt text that states what it shows. Export at 2x and keep photos under 300 KB.
 
 ## 11. Content
@@ -256,3 +252,35 @@ Each page is a run of viewport slides, built from `@/components/Deck`. The sourc
 **Pictures:** `public/images/deck/`, WebP, under 300 KB each.
 
 **Never:** empty frames waiting for an asset. Leave the slot out until the real file exists.
+
+## 14. Case pages: /work/[slug] and /personal/[slug]
+
+The source is the Figma page "Case studies". All sixteen pages are built from `@/components/Case`.
+
+**Three kinds**
+
+- **01 to 03, featured:** editorial. Large jumps in scale, pictures that bleed, uneven columns. Each has its own module.
+- **04 to 09, EPAM:** one quiet grid, in the same order every time. Only the content changes. Client names and screens stay out.
+- **Personal:** each page takes its shape from its subject, such as a calendar, a menu or a belt line.
+
+**Grid and spacing:** 12 columns with a 24 gap, and the page gutter on both sides. `Col at` and `span` place a block. At 900px and below every block takes the full width. Bands have 96 above and below on desktop and 64 on a phone (`--case-gap`).
+
+**Type**
+
+| Step | Desktop | Phone | Token |
+|---|---|---|---|
+| Opening, Pagio | 144 | 56 | `--type-case-opening` |
+| Section, Pagio | 96 | 40 | `--type-case` |
+| Opening of 04 to 09 and the next case, Pagio | 72 | 40 | `--type-case-small` |
+| Statement, Newsreader 200 | 54 | 32 | `--type-statement` |
+| Intro, Newsreader 400 | 28 | 22 | `--type-intro` |
+
+Single numerals, formulas and titles cut from a painting are artwork and sit outside this scale.
+
+**Grounds:** paper, sand, tan, stone, linen, ink, slate and olive, set with `tone` on a `Band`. Slate belongs to VMC and olive to Vitality and planting. Do not add a ground for one page.
+
+**Decisions** are told with `Trio`: what I did, why, what it gave up.
+
+**Wide screens on a phone** scroll sideways inside their own box, which takes keyboard focus. Tables stack, and each cell names its column.
+
+**Privacy:** no staff, client, founder or family names beyond what is published. Prototype data is made up and the page says so. Phoenix never shows an address, a lot, a name or a photo of the real house. The VMC email templates are not ours to show.

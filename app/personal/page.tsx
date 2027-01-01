@@ -164,6 +164,7 @@ export default async function PersonalPage() {
             My stepfather makes pan de jamón, Venezuelan ham bread, for the holidays. It&rsquo;s now a small seasonal side hustle. I
             did the brand, the packaging, the menu card and the gift labels.
           </p>
+          <ArrowLink href="/personal/pan-de-jamon" className={styles.read}>Read the case</ArrowLink>
         </At>
       </Slide>
 
@@ -186,6 +187,7 @@ export default async function PersonalPage() {
               Someone in my family bought a house and couldn&rsquo;t picture living in it. The yard was bare dirt and a pool. I
               planned the rooms around the furniture they already owned, then drew the yard so they could see it too.
             </p>
+          <ArrowLink href="/personal/phoenix-home" className={styles.read}>Read the case</ArrowLink>
           </At>
         </div>
         <At x={792} y={921} w={600} className={deck.end}>
@@ -217,8 +219,9 @@ export default async function PersonalPage() {
         <At x={48} y={312} w={540}>
           <p className={deck.body}>
             Every crop in Stardew Valley sells for something and takes some number of days to grow. I kept a spreadsheet of which
-            ones paid for their time. For a class at Drexel I turned it into an app that works offline.
+            ones paid for their time. For a class at Drexel I turned it into an app that worked offline.
           </p>
+          <ArrowLink href="/personal/stardew-calculator" className={styles.read}>Read the case</ArrowLink>
         </At>
         <At x={48} y={568} w={540} enter="rise" delay={3100}>
           <p className="text-label">Ancient Fruit</p>
@@ -271,6 +274,7 @@ export default async function PersonalPage() {
           <p className={deck.body}>
             <Typed delay={2900}>The Pioneer’s train network has been rebuilt twice. FICSIT has reclassified this as research.</Typed>
           </p>
+          <ArrowLink href="/personal/satisfactory-factory-planning" className={styles.read}>Read the case</ArrowLink>
         </At>
         <At x={48} y={704} w={508} enter="fade" delay={4300}>
           <dl className={cx(styles.facts, styles.counts)}>
@@ -296,15 +300,16 @@ export default async function PersonalPage() {
         </At>
         <At x={48} y={312} w={540}>
           <p className={deck.body}>
-            I designed and built a cake planner, then tested it on myself for eight rounds. Before each round I wrote down what I
-            expected. Afterward I compared. Ten of my fourteen wireframe assumptions held up. The other four changed the flow.
+            I designed and built a cake planner, then tested it for eight rounds. I was the tester for the first six. Before each
+            round I wrote down what I expected. Afterward I compared. Ten of my fourteen wireframe assumptions held up. The other four changed the flow.
           </p>
+          <ArrowLink href="/personal/mirror-study" className={styles.read}>Read the case</ArrowLink>
         </At>
         <At x={48} y={496} w={640} enter="fade" delay={3600} className={styles.quote}>
           <blockquote className={light} style={size(54, 34)}>
-            &ldquo;A 6 out in 7 in usability that needed hand-holding is not a 6.&rdquo;
+            &ldquo;A 6 out of 7 in usability that needed hand-holding is not a 6.&rdquo;
           </blockquote>
-          <p className={meta}>My note on round 8. I needed help, so the score didn&rsquo;t count.</p>
+          <p className={meta}>My note on round 8. The tester needed help, so the score didn&rsquo;t count.</p>
         </At>
         <At x={1104} y={852} w={240}>
           <div className={styles.rounds} aria-hidden="true">
@@ -335,8 +340,9 @@ export default async function PersonalPage() {
         </At>
         <At x={48} y={312} w={540}>
           <p className={deck.body}>
-            It works fast but it needs supervision. The first wireframes are slop and wow I evolved the workflow
+            It works fast but it needs supervision. The first wireframes were slop, so the workflow had to change.
           </p>
+          <ArrowLink href="/personal/designing-with-ai" className={styles.read}>Read the case</ArrowLink>
         </At>
         <At x={48} y={432} w={600}>
           <ol className={cx(deck.body, styles.steps)}>
