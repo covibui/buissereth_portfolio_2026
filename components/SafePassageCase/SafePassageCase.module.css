@@ -79,7 +79,6 @@
 }
 
 .coverTitleAccent {
-  font-style: italic;
   color: var(--accent);
 }
 
@@ -312,7 +311,6 @@
 .bandQuote {
   font-family: var(--font-serif);
   font-weight: 200;
-  font-style: italic;
   font-size: var(--type-headline);
   line-height: var(--lead-headline);
   letter-spacing: -0.02em;

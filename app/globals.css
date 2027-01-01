@@ -1,3 +1,7 @@
+/* Shared slide styles sit in a layer, so a page's own module always wins over
+   them, whatever order the stylesheets load in. */
+@layer reset, deck;
+
 @font-face {
   font-family: "Pagio";
   font-style: normal;
@@ -90,12 +94,14 @@
   }
 }
 
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 }
 
 ::selection {
@@ -193,6 +199,11 @@ img {
   font-weight: 400;
   font-size: var(--type-label);
   line-height: var(--lead-body);
+}
+
+/* Titles are always upright. Emphasis in a title is color, never a slant. */
+:is(h1, h2, h3) em {
+  font-style: normal;
 }
 
 :focus-visible {

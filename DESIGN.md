@@ -3,6 +3,7 @@
 Binding design rules for this site. Read this file before every UI task and obey it. If a request conflicts with a rule, name the conflict and get a decision before building.
 
 - **Audited:** `main` at `a094afd`, 2026-12-31. Status tags updated after the redesign the same day.
+- **Slide pages:** Home, Personal and Résumé follow section 13, approved by Bri on 2026-12-31. Where section 13 differs from sections 4 to 10, section 13 wins on those pages only.
 - **Precedence:** this file governs visual design. `BEST_PRACTICES.md` governs code structure. `CONTENT_GUIDE.md` governs content files.
 - **Tags:** **[now]** is already true in the code. **[change]** is a rule the code does not fully meet yet.
 
@@ -36,7 +37,7 @@ The other four directions are rejected. Do not borrow from them: no raw brutalis
 | Role | Font | Weights | Token | Status |
 |---|---|---|---|---|
 | Display | **Pagio** (self-hosted, `/public/fonts`) | 400 only | `--font-display` | [now] |
-| Body | **Newsreader** | 200, 400, 800, plus 200 and 400 italics | `--font-serif` | [now] |
+| Body | **Newsreader** | 200, 400, 800, plus a 400 italic for running text | `--font-serif` | [now] |
 | Labels and data | **Archivo** | 200, 400, 800 | `--font-sans` | [now] |
 
 **Who does what**
@@ -44,6 +45,8 @@ The other four directions are rejected. Do not borrow from them: no raw brutalis
 - **Pagio:** page and section headlines. Never below 48px.
 - **Newsreader:** everything that is read, including leads and pull quotes.
 - **Archivo:** navigation, buttons and short uppercase labels at 800. Anything measured or indexed at 400: figures, years, case numbers, chart axes, hex values, figure captions. Also the résumé h3s, on that page only. Never running text.
+
+**Titles are never italic.** Not on any page, not for emphasis. An emphasized word in a title takes the accent color and stays upright. Italics are allowed for a stressed word or a book title inside running text, nowhere else. **[now]**
 
 **Never use:** Martian Mono or any other monospace face, Inter, Roboto, Open Sans, Arial, Helvetica, or system-ui. Fallbacks are the generic `serif` and `sans-serif` keywords only.
 
@@ -135,16 +138,15 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 | CaseDiagram | `@/components/CaseDiagram` | `slug`, `decorative?`; also exports `hasDiagram(slug)` and `diagramCaption(slug)` |
 | Button | `@/components/Button` | `children`, `href` or `onClick`, `variant?: "solid" \| "outline"`, `ariaLabel?`, `className?` |
 | Toast | `@/components/Toast` | `message: { text, duration? } \| null`, `onDismiss`, `className?` (the parent positions it) |
+| CopyEmailButton | `@/components/CopyEmailButton` | `email`, `children`, `ariaLabel?`, `className?`, `toastClassName?` |
+| Deck | `@/components/Deck` | Default export wraps the slides. Also exports `Slide`, `Half`, `At`, `Painting`, `SelectionBox`, `Thread`, `size()`, `after()` and the `deck` class names. See section 13 |
+| ContactSlide | `@/components/ContactSlide` | `config: SiteConfig`, `more: { label, href }` |
 | Header | `@/components/Header` | `config: SiteConfig` |
 | Footer | `@/components/Footer` | `config: SiteConfig` |
 | Hero | `@/components/Hero` | `eyebrow`, `headline`, `lede?`, `ledeVariant?: "plain" \| "divider"`, `size?: "large" \| "compact"`, `showReveal?`, `revealLabel?`, `revealAlign?`, `backHref?`, `backLabel?`, `ledeAside?`, `serifAccent?` |
-| CaseFeaturedRow | `@/components/CaseFeaturedRow` | `post`, `reversed` |
-| CaseArchiveRow | `@/components/CaseArchiveRow` | `post` |
-| ProjectRow | `@/components/ProjectRow` | `project` (with `html`), `reversed` |
 | CaseMetaBar | `@/components/CaseMetaBar` | `frontmatter: PostFrontmatter` |
 | CaseNav | `@/components/CaseNav` | `prevHref`, `prevTitle`, `nextHref`, `nextTitle`, `prevKicker?`, `nextKicker?` |
 | OutcomesGrid | `@/components/OutcomesGrid` | `outcomes: CaseOutcome[]` |
-| PointOfView | `@/components/PointOfView` | `content: PointOfViewFrontmatter` |
 | Prose | `@/components/Prose` | `html`, `layout?: "plain" \| "case"`, `className?` |
 | PullQuote | `@/components/PullQuote` | `quote` |
 
@@ -152,10 +154,8 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 
 | Component | Location | Key props |
 |---|---|---|
-| Tag | `components/ProjectRow/Tag.tsx` | `label` ("Live" renders in accent) |
-| RoleCard | `app/resume/_components/RoleCard` | `role: ResumeRole` |
-| EducationRow | `app/resume/_components/EducationRow` | `item: ResumeEducationItem` |
-| SidebarSection | `app/resume/_components/SidebarSection` | `label`, `items: ReactNode[]` |
+| CaseIndex, TryOn, HubScreen | `app/_components` | none; home slides |
+| RecipeCard, BeforeAfter | `app/personal/_components` | none; Personal slides |
 
 ### Hand-built case pages
 
@@ -220,3 +220,27 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 - [ ] Checked at 375px and 1440px, with keyboard focus visible
 - [ ] Every image loads and every caption states a finding
 - [ ] `npm run lint` and `npm run build` pass
+
+## 13. Slide pages: Home, Personal, Résumé
+
+Each page is a run of viewport slides, built from `@/components/Deck`. The source is the Figma page "Final".
+
+**Frame**
+
+- A slide is drawn at 1440 x 1024 and fills the window. `--u` is one design pixel. `<At x y w h>` places things in that frame. `fit="art"` keeps proportions, for circles and letters.
+- At 900px and below the slides stack. There is no scroll lock anywhere. Desktop has proximity snapping only.
+- A slide that carries two cases uses `<Half>`, and becomes two screens on a phone.
+- The header lies over the slides. Each slide names its header treatment: `ink`, `paper`, `solid` or `clear`.
+
+**What these pages may do that the others may not**
+
+- Use Pagio at any size from 54px up, and the painted letters. Body stays 18px (17px on phones), with a 16px floor. Labels keep the 12px floor.
+- Use the public-domain paintings as the ground for interface pieces. The painting is never passed off as the work. If it stands in for something, the slide says so.
+- Use motion, once per slide, to show an idea: a box being drawn, cells filling by risk, a route being traced. Nothing loops.
+- `prefers-reduced-motion`, or no JavaScript, shows every slide finished.
+
+**What orange means here:** the interface layer. Selection boxes, pins, routes, threads and the one active value. Plus one line of a title.
+
+**Pictures:** `public/images/deck/`, WebP, under 300 KB each.
+
+**Never:** empty frames waiting for an asset. Leave the slot out until the real file exists.

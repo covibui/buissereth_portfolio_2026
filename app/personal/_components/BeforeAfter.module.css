@@ -1,0 +1,87 @@
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.before {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.handle svg {
+  position: absolute;
+  top: 64%;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  padding: 12px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--accent);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.range:focus-visible + .handle svg {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.tag {
+  position: absolute;
+  bottom: 24px;
+  padding: var(--space-8) var(--space-16);
+  background: var(--ink);
+  color: var(--paper);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tagBefore {
+  right: calc(100% - var(--split) + 16px);
+}
+
+.tagAfter {
+  left: calc(var(--split) + 16px);
+}
+
+@media (max-width: 900px) {
+  .tag {
+    padding: 4px var(--space-8);
+    letter-spacing: 0.06em;
+  }
+
+  .tagBefore,
+  .tagAfter {
+    bottom: 12px;
+  }
+
+  .handle svg {
+    top: 45%;
+  }
+}

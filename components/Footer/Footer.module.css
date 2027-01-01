@@ -32,7 +32,6 @@
   text-decoration: none;
   flex: none;
   font-family: var(--font-serif);
-  font-style: italic;
   font-size: var(--type-body);
   line-height: var(--lead-body);
   color: var(--paper);

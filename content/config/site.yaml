@@ -9,8 +9,6 @@ siteTitle: "Brianna Buissereth — Product Designer"
 siteDescription: "Product designer turning early, ambiguous ideas into products people can use — portfolio."
 
 nav:
-  - label: "Work"
-    href: "/work"
   - label: "Personal"
     href: "/personal"
   - label: "Résumé"

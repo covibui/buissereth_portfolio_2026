@@ -166,64 +166,17 @@ const assetMovement: Diagram = {
   ),
 };
 
-const branch: Diagram = {
-  caption: "The same six messages. On the left they compete for one inbox. On the right the customer can tell them apart.",
-  body: (
-    <div className={styles.pair}>
-      <div>
-        <p className="text-label">What the system sends</p>
-        <div className={styles.inbox} aria-hidden="true">
-          {Array.from({ length: 6 }, (_, i) => (
-            <span key={i} />
-          ))}
-        </div>
-      </div>
-      <div>
-        <p className="text-label">What the customer needs</p>
-        <ul className={styles.sorted}>
-          <li className={cx("text-subhead", styles.isAccent)}>Act on this now</li>
-          <li className="text-subhead">Useful this week</li>
-          <li className="text-subhead">Notice, for the record</li>
-        </ul>
-      </div>
-    </div>
-  ),
-};
-
-const hub: Diagram = {
-  caption: "One set of content, two ways through it. The skimmer stops at the headline. The deep reader keeps going.",
-  body: (
-    <div className={styles.pair}>
-      {["Skimming", "Reading in depth"].map((label, column) => (
-        <div key={label}>
-          <p className="text-label">{label}</p>
-          <div className={cx(styles.page, column === 0 && styles.skim)} aria-hidden="true">
-            {[0, 1, 2].map((block) => (
-              <div key={block}>
-                <b />
-                <span />
-                <span />
-                <span />
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  ),
-};
-
 const research: Diagram = {
-  caption: "The research arc. The redesign sits between evidence gathered before it and two rounds of testing after it.",
+  caption: "The research in order. Two rounds of testing led to two prototypes, one for each persona.",
   body: (
     <Steps
-      accent={2}
+      accent={4}
       rows={[
-        { key: "01", term: "Heuristic evaluation", note: "of the existing sign-up" },
-        { key: "02", term: "Personas", note: "validated with real users" },
-        { key: "03", term: "Redesigned sign-up", note: "built on that evidence" },
-        { key: "04", term: "Usability test, round one", note: "checks the redesign" },
-        { key: "05", term: "Usability test, round two", note: "checks it again" },
+        { key: "01", term: "Heuristics", note: "a check of the landing page and sign-up" },
+        { key: "02", term: "Personas", note: "two, from the interviews" },
+        { key: "03", term: "Usability test 1", note: "with people who don't write code" },
+        { key: "04", term: "Usability test 2", note: "a second round" },
+        { key: "05", term: "Two prototypes", note: "one for each persona" },
       ]}
     />
   ),
@@ -235,8 +188,6 @@ const DIAGRAMS: Record<string, Diagram> = {
   "dine-safe-passage": safePassage,
   "virtual-tryon-component-library": tryOn,
   "asset-movement-delivery": assetMovement,
-  "branch-communication-vision": branch,
-  "internal-content-hub": hub,
   "ux-showcase": research,
 };
 

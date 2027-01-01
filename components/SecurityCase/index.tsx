@@ -121,7 +121,7 @@ export default function SecurityCase() {
     <div className={styles.page}>
       {/* 1 · Cover */}
       <header className={styles.cover}>
-        <ArrowLink href="/work" direction="back" className={styles.back}>
+        <ArrowLink href="/#work" direction="back" className={styles.back}>
           The archive
         </ArrowLink>
         <p className={`text-data ${styles.quiet}`}>Case 04 / Security Assessment Tool / EPAM 2021&ndash;2023</p>

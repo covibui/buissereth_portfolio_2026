@@ -1,22 +1,22 @@
 ---
-title: "A vision for how a bank's branches and its customers actually talk"
+title: "How a branch gets an answer from the home office"
 slug: "branch-communication-vision"
 client: "A financial services institution"
 year: "EPAM · 2021–2023"
 disciplines: ["Financial Services", "Product Vision"]
-summary: "A forward-looking vision for branch-to-customer communication — closing the gap between what the bank's systems were built to send and what customers needed to hear, and when."
+summary: "Three scenarios for how branch associates and the home office reach each other, so getting help no longer depends on who picks up."
 order: 7
 featured: false
 ---
 
 ## Problem
 
-Communication between the bank's branches and its customers had been shaped by what the existing systems could send, not by what a customer needed to know at that moment — so timely information and generic notices competed for the same inbox with no way to tell them apart.
+Getting help from the home office depended on who picked up.
 
 ## Approach
 
-I built a forward-looking product vision for branch-to-customer communication, designed around the moments that mattered to a customer's decisions, and used it to argue for where the bank's systems needed to catch up to that reality.
+I designed three scenarios. In the first, an associate finds the answer alone in the hub. In the second, a harder question goes to the home office from the same place. In the third, one notice from the home office reaches every branch with its tasks attached.
 
 ## Outcome
 
-A concrete vision the bank could evaluate its roadmap against — a reference point for closing the gap between what the systems send and what customers need to hear.
+A product vision for one hub that carries questions up to the home office and notices down to the branches.

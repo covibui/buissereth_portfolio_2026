@@ -1,0 +1,150 @@
+import type { CSSProperties, ReactNode } from "react";
+import classNames from "classnames";
+import DeckMotion from "./DeckMotion";
+import styles from "./Deck.module.css";
+
+/** A page made of viewport slides. Children are <Slide>s. */
+export default function Deck({ children }: { children: ReactNode }) {
+  return (
+    <div data-deck className={styles.deck}>
+      {children}
+      <DeckMotion />
+    </div>
+  );
+}
+
+export interface SlideProps {
+  id: string;
+  /** Names the slide for screen readers. */
+  label: string;
+  ground?: "paper" | "ink";
+  /**
+   * How the site header sits on this slide: "ink" or "paper" is the color of its
+   * type with no bar behind it; "solid" gives it a paper bar, for slides where a
+   * painting runs under half of it. "clear" is "ink" that stays bare on a phone,
+   * where the header otherwise takes the color of its slide.
+   */
+  header?: "ink" | "paper" | "solid" | "clear";
+  className?: string;
+  children: ReactNode;
+}
+
+/** One screen. On desktop its children are placed with <At>; on a phone they stack. */
+export function Slide({ id, label, ground = "paper", header, className, children }: SlideProps) {
+  return (
+    <section
+      id={id}
+      aria-label={label}
+      data-slide
+      data-header={header ?? (ground === "ink" ? "paper" : "ink")}
+      className={classNames(styles.slide, ground === "ink" && styles.ink, className)}
+    >
+      {children}
+    </section>
+  );
+}
+
+/** Two cases share a desktop slide and become two screens on a phone. */
+export function Half({ className, children }: { className?: string; children: ReactNode }) {
+  return <div className={classNames(styles.half, className)}>{children}</div>;
+}
+
+export interface AtProps {
+  /** Position and size in the 1440 x 1024 design frame. */
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  /**
+   * "frame" (default) stretches x and w with the window. "art" keeps the design's
+   * proportions, for anything that must not distort, such as circles and letters.
+   */
+  fit?: "frame" | "art";
+  /** Entrance when the slide arrives. */
+  enter?: "rise" | "fade" | "pop" | "wipe";
+  /** Entrance delay in milliseconds. */
+  delay?: number;
+  /** Scroll drift: the part of a screen this travels against the page. Halved on phones. */
+  drift?: number;
+  className?: string;
+  style?: CSSProperties;
+  children?: ReactNode;
+  "aria-hidden"?: boolean;
+}
+
+export function At({ x, y, w, h, fit = "frame", enter, delay, drift, className, style, children, ...rest }: AtProps) {
+  const vars = {
+    "--x": x,
+    "--y": y,
+    "--w": w,
+    "--h": h,
+    "--delay": delay === undefined ? undefined : `${delay}ms`,
+    "--drift": drift,
+    ...style,
+  } as CSSProperties;
+  return (
+    <div
+      className={classNames(
+        styles.at,
+        fit === "art" && styles.art,
+        w !== undefined && styles.hasW,
+        h !== undefined && styles.hasH,
+        enter && styles[enter],
+        drift !== undefined && styles.drift,
+        className,
+      )}
+      style={vars}
+      {...rest}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** The orange editor frame: "this is the part being worked on". */
+export function SelectionBox({ tag, tone = "accent", className }: { tag?: string; tone?: "accent" | "ink"; className?: string }) {
+  return (
+    <span className={classNames(styles.selection, tone === "ink" && styles.selectionInk, className)} aria-hidden="true">
+      <i />
+      <i />
+      <i />
+      <i />
+      {tag && <b className="text-label">{tag}</b>}
+    </span>
+  );
+}
+
+/** An orange line that draws itself as its slide scrolls into view. */
+export function Thread({ d, viewBox, className }: { d: string; viewBox: string; className?: string }) {
+  return (
+    <svg className={classNames(styles.thread, className)} viewBox={viewBox} preserveAspectRatio="none" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
+/** Decorative by default; pass alt when the picture carries meaning. */
+export function Painting({ src, alt = "", eager, className, focus }: { src: string; alt?: string; eager?: boolean; className?: string; focus?: string }) {
+  return (
+    <img
+      src={`/images/deck/${src}.webp`}
+      alt={alt}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      className={classNames(styles.painting, className)}
+      style={focus ? { objectPosition: focus } : undefined}
+    />
+  );
+}
+
+/** Type sizes in design px. `phone` is the size at 390px wide; `lead` is the line height. */
+export function size(desktop: number, phone: number, lead?: number): CSSProperties {
+  return { "--fs": desktop, "--fm": phone, "--lead": lead } as CSSProperties;
+}
+
+/** Delays an entrance, in milliseconds, for elements that are not an <At>. */
+export function after(ms: number): CSSProperties {
+  return { "--delay": `${ms}ms` } as CSSProperties;
+}
+
+export { styles as deck };

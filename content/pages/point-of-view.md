@@ -1,6 +1,4 @@
 ---
-eyebrow: "Point of View"
-lead: "Most teams bring design in after the decisions are made. I'd rather be there when a strategy first *meets reality* — that's the point where it either holds up or quietly falls apart."
 principles:
   - title: "Frame the problem"
     body: "The brief is rarely the real problem. I find the tension underneath it before anyone designs a screen."

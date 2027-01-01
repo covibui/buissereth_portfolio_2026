@@ -121,7 +121,7 @@ export default function SafePassageCase() {
             lockup is under a naming hold. */}
         <header className={styles.cover}>
           <div className={styles.coverInner}>
-            <Link href="/work" className={styles.back}>
+            <Link href="/#work" className={styles.back}>
               &larr; The archive
             </Link>
             <p className={styles.coverKicker}>Safe Passage NEMT &nbsp;·&nbsp; Independent &nbsp;·&nbsp; 2026</p>
@@ -482,7 +482,7 @@ export default function SafePassageCase() {
 
       {/* Curated prev/next from the design, rather than the order-based default. */}
       <CaseNav
-        prevHref="/work"
+        prevHref="/#work"
         prevKicker="Back to index"
         prevTitle="The full archive — nine problems"
         nextHref="/work/vmc-aesthetics"

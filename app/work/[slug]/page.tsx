@@ -60,7 +60,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
     <>
       <article>
         <header className={styles.header}>
-          <ArrowLink href="/work" direction="back" className={styles.back}>
+          <ArrowLink href="/#work" direction="back" className={styles.back}>
             The archive
           </ArrowLink>
           <p className={`text-data ${styles.index}`}>

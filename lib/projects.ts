@@ -30,10 +30,3 @@ export async function getProject(
   const html = await markdownToHtml(entry.content);
   return { ...entry, html };
 }
-
-/** All projects with their bodies pre-rendered — used by the Personal page, which lists every project inline. */
-export async function getAllProjectsWithHtml(): Promise<Array<ContentEntry<ProjectFrontmatter> & { html: string }>> {
-  return Promise.all(
-    getAllProjects().map(async (entry) => ({ ...entry, html: await markdownToHtml(entry.content) })),
-  );
-}

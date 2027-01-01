@@ -1,8 +1,16 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { isDeckPath } from "@/lib/deck";
 import type { SiteConfig } from "@/lib/types";
 import styles from "./Footer.module.css";
 
 export default function Footer({ config }: { config: SiteConfig }) {
   const { cta, links } = config.footer;
+  const pathname = usePathname();
+
+  // The slide pages close with a contact slide instead.
+  if (isDeckPath(pathname)) return null;
 
   return (
     <footer className={styles.footer}>

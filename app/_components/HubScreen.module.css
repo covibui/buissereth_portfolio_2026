@@ -1,0 +1,81 @@
+.hub {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.switch {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.switch button {
+  min-height: 32px;
+  padding: 0 var(--space-16);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border: 1px solid var(--ink);
+}
+
+.field {
+  padding: 0 var(--space-16);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+}
+
+.groups {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  list-style: none;
+}
+
+.groups li {
+  line-height: 1.4;
+}
+
+.groups i {
+  display: block;
+  height: 5px;
+  margin-top: 7px;
+  background: rgba(28, 26, 23, 0.22);
+  transition: height 0.3s ease;
+}
+
+.groups .hit {
+  background: var(--accent);
+}
+
+/* The overview trades lines for blocks: volume at a glance. */
+.overview i {
+  height: 14px;
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .switch button {
+    min-height: 44px;
+  }
+
+  .groups {
+    gap: var(--space-16);
+  }
+}

@@ -406,7 +406,7 @@ export default function CookbookCase() {
         prevHref="/personal"
         prevKicker="Off the clock"
         prevTitle="Every personal project, in one place"
-        nextHref="/work"
+        nextHref="/#work"
         nextKicker="The work"
         nextTitle="Client and product case studies"
       />

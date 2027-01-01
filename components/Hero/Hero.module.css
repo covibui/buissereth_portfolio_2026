@@ -156,7 +156,7 @@
 }
 
 .headline :global(em) {
-  font-style: italic;
+  font-style: normal;
   color: var(--reveal-accent, var(--accent));
   transition: color 0.4s ease;
 }

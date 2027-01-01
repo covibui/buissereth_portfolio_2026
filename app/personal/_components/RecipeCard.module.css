@@ -1,0 +1,45 @@
+.card {
+  padding: var(--space-24);
+  background: var(--paper);
+}
+
+.scale {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-8) 0;
+}
+
+.scale > span {
+  margin-right: auto;
+}
+
+.scale button {
+  min-width: 48px;
+  min-height: 32px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.scale button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.card ul {
+  list-style: none;
+}
+
+.card li {
+  padding: 5px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+@media (max-width: 900px) {
+  .scale button {
+    min-height: 44px;
+  }
+}

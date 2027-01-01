@@ -16,16 +16,6 @@ export function getAllPosts(): ContentEntry<PostFrontmatter>[] {
   return getAllPostEntries();
 }
 
-/** The "Live & Ongoing" cases (featured: true) shown on Home and atop the Work index. */
-export function getFeaturedPosts(): ContentEntry<PostFrontmatter>[] {
-  return getAllPostEntries().filter((post) => post.frontmatter.featured);
-}
-
-/** The compact archive rows on the Work index. */
-export function getArchivePosts(): ContentEntry<PostFrontmatter>[] {
-  return getAllPostEntries().filter((post) => !post.frontmatter.featured);
-}
-
 /** Public route slugs — what /work/[slug] statically generates. Not filenames. */
 export function getAllPostSlugs(): string[] {
   return getAllPostEntries().map((post) => post.slug);

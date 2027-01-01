@@ -165,7 +165,6 @@
   max-width: 30ch;
   font-family: var(--font-serif);
   font-weight: 200;
-  font-style: italic;
   font-size: var(--type-headline);
   line-height: var(--lead-headline);
   text-wrap: pretty;

@@ -1,0 +1,104 @@
+.list {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.list > li:not(.floatItem) {
+  flex: 1;
+  border-top: 1px solid var(--ink);
+}
+
+.list > li:nth-last-child(2) {
+  border-bottom: 1px solid var(--ink);
+}
+
+.row {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 8.5% 1fr 27% 12%;
+  align-items: start;
+  padding-top: 2.2%;
+  text-decoration: none;
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+}
+
+.name > span:first-child {
+  line-height: 1.35;
+}
+
+.number,
+.kind,
+.when {
+  padding-top: 0.4em;
+}
+
+.when {
+  text-align: right;
+}
+
+.row:hover .name > span:first-child,
+.row:focus-visible .name > span:first-child {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.tile {
+  display: none;
+}
+
+.float {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 140px;
+  object-fit: cover;
+  pointer-events: none;
+  animation: arrive 0.2s ease;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .list > li:not(.floatItem) {
+    flex: none;
+  }
+
+  .row {
+    grid-template-columns: 32px 1fr 44px;
+    gap: 0 var(--space-8);
+    align-items: center;
+    padding: var(--space-8) 0;
+  }
+
+  .number {
+    padding-top: 0;
+  }
+
+  .kind,
+  .when,
+  .floatItem {
+    display: none;
+  }
+
+  .tile {
+    display: block;
+    width: 44px;
+    height: 48px;
+    object-fit: cover;
+  }
+}

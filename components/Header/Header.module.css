@@ -90,24 +90,64 @@
   right: var(--gutter);
 }
 
-@media (max-width: 720px) {
-  .header {
-    flex-wrap: wrap;
-    gap: var(--space-16);
-  }
+/* On the slide pages the header lies over the slides. DeckMotion sets
+   data-header-tone on <html> to suit the slide underneath. */
+.overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  border-bottom-color: transparent;
+}
 
-  .discipline {
+.overlay .discipline {
+  display: none;
+}
+
+:global(html:not([data-header-tone])) .overlayClear,
+:global(html[data-header-tone="clear"]) .overlay,
+:global(html[data-header-tone="ink"]) .overlay,
+:global(html[data-header-tone="paper"]) .overlay {
+  background: transparent;
+}
+
+:global(html[data-header-tone="paper"]) .overlay .wordmark,
+:global(html[data-header-tone="paper"]) .overlay .navLink {
+  color: var(--paper);
+}
+
+:global(html[data-header-tone="paper"]) .overlay .contact:not(:hover, :focus-visible) {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  /* The mark stands in for the name; the link keeps its label from the alt text. */
+  .discipline,
+  .name {
     display: none;
   }
 
   .nav {
     gap: var(--space-16);
-    letter-spacing: 0;
+    letter-spacing: 0.04em;
   }
 
-  /* Tightened so the copy icon still fits inside the gutter at 375px. */
   .nav .contact {
-    gap: var(--space-4);
-    letter-spacing: 0.02em;
+    letter-spacing: 0.06em;
+  }
+
+  .navLink {
+    padding-block: var(--space-8);
+  }
+}
+
+/* Stacked slides scroll text under the header, so it needs its own ground. */
+@media (max-width: 900px) {
+  :global(html[data-header-tone="ink"]) .overlay {
+    background: var(--paper);
+  }
+
+  :global(html[data-header-tone="paper"]) .overlay {
+    background: var(--ink);
   }
 }

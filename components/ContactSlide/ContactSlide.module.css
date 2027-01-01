@@ -1,0 +1,62 @@
+.mark {
+  width: 100%;
+  filter: brightness(0) invert(1);
+  opacity: 0.18;
+}
+
+.pill {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+  min-height: 44px;
+  justify-content: center;
+}
+
+.toast {
+  position: absolute;
+  bottom: calc(100% + var(--space-16));
+  left: 0;
+}
+
+.toast p {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-16) var(--space-56);
+  list-style: none;
+}
+
+.legal {
+  border-top: 1px solid var(--paper-18);
+  padding-top: var(--space-8);
+}
+
+@media (max-width: 900px) {
+  .slide {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+
+  .art {
+    height: 44svh;
+    flex: none;
+  }
+
+  .copy {
+    margin-top: auto;
+  }
+
+  .pill {
+    width: 100%;
+  }
+
+  .links {
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+}
