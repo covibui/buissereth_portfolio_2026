@@ -6,41 +6,44 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-24);
-  padding: var(--space-20) var(--gutter);
+  padding: 11px var(--gutter);
   background: var(--paper);
   border-bottom: 1px solid var(--hairline);
-  backdrop-filter: saturate(1.1);
 }
 
 .wordmark {
   text-decoration: none;
   display: flex;
   align-items: center;
-  gap: var(--space-12);
+  gap: var(--space-16);
   color: var(--ink);
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .wordmark img {
   flex: none;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
 }
 
 .name {
   font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: 0.09em;
+  font-weight: 800;
+  font-size: var(--type-label);
+  line-height: var(--lead-label);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .discipline {
   font-family: var(--font-sans);
-  font-size: 10.5px;
-  letter-spacing: 0.2em;
+  font-size: var(--type-label);
+  line-height: var(--lead-label);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .nav {
@@ -48,57 +51,165 @@
   align-items: center;
   gap: var(--space-32);
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: var(--type-label);
+  line-height: var(--lead-label);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 800;
   list-style: none;
 }
 
 .navLink {
-  text-decoration: none;
   color: var(--ink);
-  padding-bottom: var(--space-4);
-  border-bottom: 2px solid transparent;
-  transition: border-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 8px;
+  transition: text-decoration-color 0.15s ease;
 }
 
 .navLinkActive {
-  border-bottom-color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .navLink:not(.navLinkActive):hover,
 .navLink:not(.navLinkActive):focus-visible {
-  border-bottom-color: var(--hairline);
+  text-decoration-color: currentColor;
 }
 
-.cta {
-  text-decoration: none;
+.contact {
+  min-height: 44px;
+}
+
+.copyIcon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+/* Hangs below the bar, under the button that triggered it. */
+.toast {
+  position: absolute;
+  top: calc(100% + var(--space-16));
+  right: var(--gutter);
+}
+
+/* On the slide pages the header lies over the slides. DeckMotion sets
+   data-header-tone on <html> to suit the slide underneath. */
+.overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  border-bottom-color: transparent;
+}
+
+.overlay .discipline {
+  display: none;
+}
+
+:global(html:not([data-header-tone])) .overlayClear,
+:global(html[data-header-tone="clear"]) .overlay,
+:global(html[data-header-tone="ink"]) .overlay,
+:global(html[data-header-tone="paper"]) .overlay {
+  background: transparent;
+}
+
+/* The header query (components/Deck/headerQuery.ts) answers for each side. */
+.overlay :is(.wordmark, .navLink, .contact) {
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+:global(html[data-mark-tone~="paper"]) .overlay .wordmark,
+:global(html[data-nav-tone~="paper"]) .overlay .navLink {
   color: var(--paper);
-  background: var(--ink);
-  padding: var(--space-8) var(--space-16);
-  border-radius: 999px;
-  letter-spacing: 0.12em;
-  transition: background 0.15s ease;
 }
 
-.cta:hover,
-.cta:focus-visible {
-  background: var(--accent);
+:global(html[data-nav-tone~="paper"]) .overlay .contact:not(:hover, :focus-visible) {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Where neither color reads on its own, the picture is softened behind the type. */
+.overlay::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -24px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(var(--veil, var(--paper)) 30%, transparent);
+  transition: opacity 0.25s ease;
+}
+
+:global(html:is([data-mark-tone~="veil"], [data-nav-tone~="veil"])) .overlay::before {
+  opacity: 0.72;
+}
+
+:global(html:is([data-mark-tone~="paper"], [data-nav-tone~="paper"])) .overlay::before {
+  --veil: var(--ink);
 }
 
 @media (max-width: 720px) {
-  .header {
-    flex-wrap: wrap;
-    gap: var(--space-16);
-  }
-
+  /* The mark stands in for the name; the name stays for screen readers. */
   .discipline {
     display: none;
   }
 
+  .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .header {
+    gap: var(--space-8);
+    padding-block: var(--space-8);
+  }
+
   .nav {
-    gap: var(--space-20);
-    font-size: 11px;
+    gap: clamp(8px, 4vw, 16px);
+    letter-spacing: 0.04em;
+  }
+
+  .nav .contact {
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (max-width: 359px) {
+  .header {
+    padding-inline: 12px;
+  }
+
+  .copyIcon {
+    display: none;
+  }
+
+  .nav {
+    letter-spacing: 0;
+  }
+
+  .nav .contact {
+    padding-inline: 12px;
+    letter-spacing: 0;
+  }
+}
+
+/* Stacked slides scroll text under the header, so it needs its own ground.
+   Keep this query the same as the one that stacks the slides in Deck.module.css. */
+@media (max-width: 1100px), (max-aspect-ratio: 1 / 1) {
+  :global(html[data-header-tone="ink"]) .overlay {
+    background: var(--paper);
+  }
+
+  :global(html[data-header-tone="paper"]) .overlay {
+    background: var(--ink);
   }
 }

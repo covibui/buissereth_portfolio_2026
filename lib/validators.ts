@@ -10,10 +10,7 @@
  */
 
 import type {
-  CaseOutcome,
   FooterLink,
-  HeroCta,
-  HomeFrontmatter,
   NavLink,
   PageFrontmatter,
   PointOfViewFrontmatter,
@@ -23,6 +20,7 @@ import type {
   ResumeEducationItem,
   ResumeFrontmatter,
   ResumeRole,
+  ResumeSkillGroup,
   SiteConfig,
 } from "./types";
 
@@ -46,16 +44,8 @@ function isBoolean(value: unknown): value is boolean {
   return typeof value === "boolean";
 }
 
-function isOptionalBoolean(value: unknown): value is boolean | undefined {
-  return value === undefined || isBoolean(value);
-}
-
 function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every(isString);
-}
-
-function isOptionalStringArray(value: unknown): value is string[] | undefined {
-  return value === undefined || isStringArray(value);
 }
 
 export function isNavLink(value: unknown): value is NavLink {
@@ -68,14 +58,6 @@ function isNavLinkArray(value: unknown): value is NavLink[] {
 
 export function isFooterLink(value: unknown): value is FooterLink {
   return isNavLink(value);
-}
-
-export function isHeroCta(value: unknown): value is HeroCta {
-  return isRecord(value) && isString(value.label) && isString(value.href);
-}
-
-function isOptionalLiteral<T extends string>(value: unknown, options: readonly T[]): value is T | undefined {
-  return value === undefined || (isString(value) && (options as readonly string[]).includes(value));
 }
 
 function isFooterConfig(value: unknown): value is SiteConfig["footer"] {
@@ -103,34 +85,8 @@ export function isSiteConfig(value: unknown): value is SiteConfig {
   );
 }
 
-/** Shared by isPageFrontmatter and isHomeFrontmatter — returns a plain boolean, not a type predicate. */
-function hasBasePageFields(value: Record<string, unknown>): boolean {
-  return (
-    isString(value.title) &&
-    isString(value.description) &&
-    isString(value.eyebrow) &&
-    isString(value.heroHeadline) &&
-    isOptionalString(value.heroLede) &&
-    isOptionalLiteral(value.heroLedeVariant, ["plain", "divider"] as const) &&
-    isOptionalBoolean(value.showHeroReveal) &&
-    isOptionalString(value.heroRevealLabel) &&
-    isOptionalLiteral(value.heroRevealAlign, ["left", "right"] as const)
-  );
-}
-
 export function isPageFrontmatter(value: unknown): value is PageFrontmatter {
-  return isRecord(value) && hasBasePageFields(value);
-}
-
-export function isHomeFrontmatter(value: unknown): value is HomeFrontmatter {
-  return (
-    isRecord(value) &&
-    hasBasePageFields(value) &&
-    isString(value.featuredLabel) &&
-    isHeroCta(value.featuredCta) &&
-    isString(value.archiveTeaserHeadline) &&
-    isHeroCta(value.archiveTeaserCta)
-  );
+  return isRecord(value) && isString(value.title) && isString(value.description);
 }
 
 function isPointOfViewPrinciple(value: unknown): value is PointOfViewFrontmatter["principles"][number] {
@@ -140,19 +96,9 @@ function isPointOfViewPrinciple(value: unknown): value is PointOfViewFrontmatter
 export function isPointOfViewFrontmatter(value: unknown): value is PointOfViewFrontmatter {
   return (
     isRecord(value) &&
-    isString(value.eyebrow) &&
-    isString(value.lead) &&
     Array.isArray(value.principles) &&
     value.principles.every(isPointOfViewPrinciple)
   );
-}
-
-function isCaseOutcome(value: unknown): value is CaseOutcome {
-  return isRecord(value) && isString(value.label) && isString(value.description);
-}
-
-function isOptionalCaseOutcomeArray(value: unknown): value is CaseOutcome[] | undefined {
-  return value === undefined || (Array.isArray(value) && value.every(isCaseOutcome));
 }
 
 export function isPostFrontmatter(value: unknown): value is PostFrontmatter {
@@ -165,14 +111,7 @@ export function isPostFrontmatter(value: unknown): value is PostFrontmatter {
     isStringArray(value.disciplines) &&
     isString(value.summary) &&
     isNumber(value.order) &&
-    isBoolean(value.featured) &&
-    isOptionalString(value.coverLabel) &&
-    isOptionalString(value.cover) &&
-    isOptionalString(value.coverAlt) &&
-    isOptionalStringArray(value.gallery) &&
-    isOptionalString(value.liveUrl) &&
-    isOptionalString(value.pullQuote) &&
-    isOptionalCaseOutcomeArray(value.outcomes)
+    isBoolean(value.featured)
   );
 }
 
@@ -184,10 +123,7 @@ export function isProjectFrontmatter(value: unknown): value is ProjectFrontmatte
     isNumber(value.order) &&
     isString(value.category) &&
     isStringArray(value.tags) &&
-    isOptionalString(value.image) &&
-    isString(value.imageLabel) &&
-    isOptionalString(value.liveUrl) &&
-    isOptionalString(value.caseHref)
+    isString(value.summary)
   );
 }
 
@@ -197,6 +133,7 @@ function isResumeContact(value: unknown): value is ResumeContact {
     isString(value.email) &&
     isOptionalString(value.phone) &&
     isOptionalString(value.location) &&
+    isOptionalString(value.linkedin) &&
     isOptionalString(value.note)
   );
 }
@@ -207,8 +144,12 @@ function isResumeRole(value: unknown): value is ResumeRole {
     isString(value.title) &&
     isString(value.company) &&
     isString(value.dates) &&
-    isString(value.blurb)
+    isStringArray(value.bullets)
   );
+}
+
+function isResumeSkillGroup(value: unknown): value is ResumeSkillGroup {
+  return isRecord(value) && isString(value.label) && isStringArray(value.items);
 }
 
 function isResumeRoleArray(value: unknown): value is ResumeRole[] {
@@ -233,8 +174,8 @@ export function isResumeFrontmatter(value: unknown): value is ResumeFrontmatter 
     isString(value.downloadCtaLabel) &&
     isString(value.downloadHref) &&
     isResumeContact(value.contact) &&
-    isStringArray(value.focus) &&
-    isStringArray(value.tools) &&
+    Array.isArray(value.skills) &&
+    value.skills.every(isResumeSkillGroup) &&
     isResumeRoleArray(value.roles) &&
     isResumeEducationArray(value.education)
   );

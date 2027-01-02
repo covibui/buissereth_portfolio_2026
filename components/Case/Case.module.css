@@ -1,0 +1,339 @@
+/* The case page kit. In the deck layer, so a page's own module always wins. */
+@layer reset, deck;
+
+@layer deck {
+  .band {
+    --quiet: var(--muted);
+    --rule: var(--hairline);
+    padding-block: var(--case-gap);
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  .inner {
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .flushTop {
+    padding-top: 0;
+  }
+
+  .flushBottom {
+    padding-bottom: 0;
+  }
+
+  /* Grounds ---------------------------------------------------------------- */
+
+  .sand { background: #e8e2d6; }
+  .tan { background: #dfc8ab; --quiet: #57493a; }
+  .stone { background: #e8dfcf; }
+  .linen { background: #f5f1ed; }
+
+  .ink,
+  .slate,
+  .olive {
+    --quiet: var(--paper-72);
+    --rule: var(--paper-22);
+    color: var(--paper);
+  }
+
+  .ink { background: var(--ink); }
+  .slate { background: #3b4a51; }
+  .olive { background: #424225; }
+  .sand, .stone { --quiet: #5f5b53; }
+
+  .quiet {
+    color: var(--quiet);
+  }
+
+  /* Type ------------------------------------------------------------------- */
+
+  .title {
+    font-size: var(--type-case);
+    line-height: 1;
+    margin-bottom: var(--space-64);
+  }
+
+  .titleSmall {
+    font-size: 48px;
+    margin-bottom: var(--space-32);
+  }
+
+  .hero {
+    font-size: var(--type-case-opening);
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  .heroSmall {
+    text-wrap: balance;
+    font-size: var(--type-case-small);
+    line-height: 1;
+  }
+
+  .line {
+    display: block;
+  }
+
+  .statement {
+    font-family: var(--font-serif);
+    font-weight: 200;
+    font-size: var(--type-statement);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+
+  .intro {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: var(--type-intro);
+    line-height: 1.36;
+    text-wrap: pretty;
+  }
+
+  .copy {
+    display: grid;
+    gap: var(--space-16);
+    max-width: 62ch;
+  }
+
+  /* Opening ---------------------------------------------------------------- */
+
+  .opening {
+    padding-top: var(--space-24);
+  }
+
+  .openingTop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-32);
+    min-height: 44px;
+    margin-bottom: var(--space-40);
+  }
+
+  /* Grid ------------------------------------------------------------------- */
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-24);
+    row-gap: var(--space-48);
+  }
+
+  .row + .row {
+    margin-top: var(--space-64);
+  }
+
+  .col {
+    grid-column: var(--at) / span var(--span);
+    min-width: 0;
+  }
+
+  .col > img,
+  .col > figure > img {
+    width: 100%;
+    height: auto;
+  }
+
+  .trio {
+    margin-top: var(--space-64);
+  }
+
+  .trio .col > h3 {
+    margin-bottom: var(--space-4);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-24);
+    margin-top: var(--space-64);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--rule);
+  }
+
+  .facts dd {
+    max-width: 26ch;
+  }
+
+  /* Table ------------------------------------------------------------------ */
+
+  .table {
+    display: block;
+    width: 100%;
+  }
+
+  .table thead,
+  .table tbody {
+    display: block;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: var(--columns);
+    gap: var(--space-24);
+    padding-block: var(--space-16);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .table thead tr {
+    padding-block: 0 var(--space-8);
+  }
+
+  .table th {
+    text-align: left;
+  }
+
+  /* Pins ------------------------------------------------------------------- */
+
+  .pinned {
+    position: relative;
+  }
+
+  .pinned img {
+    width: 100%;
+    height: auto;
+  }
+
+  .pin {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--ink);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .pinned .pin {
+    position: absolute;
+    translate: -50% -50%;
+  }
+
+  .notes {
+    display: grid;
+    gap: var(--space-32);
+    list-style: none;
+  }
+
+  .notes li {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: var(--space-16);
+  }
+
+  .notes li > p {
+    grid-column: 2;
+  }
+
+  /* Next case -------------------------------------------------------------- */
+
+  .next {
+    padding-block: var(--space-48);
+    border-top: 1px solid var(--hairline);
+  }
+
+  .next a {
+    display: grid;
+    gap: var(--space-16);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .nextTitle {
+    font-size: var(--type-case-small);
+    line-height: 1.05;
+    transition: color 0.2s ease;
+  }
+
+  .next a:is(:hover, :focus-visible) .nextTitle {
+    color: var(--accent);
+  }
+
+  .nextFoot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--space-16);
+  }
+
+  @media (max-width: 900px) {
+    /* The designed line breaks are for wide screens. Here the title finds its own. */
+    .line {
+      display: inline;
+    }
+
+    .col > .title:last-child {
+      margin-bottom: 0;
+    }
+
+    .title {
+      margin-bottom: var(--space-32);
+    }
+
+    .titleSmall {
+      font-size: 40px;
+    }
+
+    .row {
+      row-gap: var(--space-32);
+    }
+
+    .row + .row {
+      margin-top: var(--space-48);
+    }
+
+    .col {
+      grid-column: 1 / -1;
+    }
+
+    .trio {
+      margin-top: var(--space-48);
+    }
+
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: var(--space-48);
+    }
+
+    .pin {
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .table tr {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .table td:not(:first-child) {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      gap: var(--space-16);
+    }
+
+    .table td:not(:first-child)::before {
+      content: attr(data-name);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--quiet);
+    }
+  }
+}

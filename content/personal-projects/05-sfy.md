@@ -1,11 +1,8 @@
 ---
-title: "Satisfactory Factory Planning"
+title: "Satisfactory planner"
 slug: "satisfactory-factory-planning"
 order: 5
 category: "Systems"
-tags: ["Systems", "For Science"]
-image: "/images/personal/satisfactory-factory-planning/the-metropolitan-museum-of-art--FuddVrNMgw-unsplash.jpg"
-imageLabel: "Factory Plans"
+tags: ["Systems", "Planning"]
+summary: "One tool to replace the three that planning a factory in Satisfactory takes today."
 ---
-
-*FICSIT Personnel Evaluation:* Pioneer demonstrates efficient ratios, disciplined logistics, and an acceptable quantity of conveyor spaghetti. Recommendation for promotion to Design Strategist: pending review.

@@ -1,107 +1,225 @@
-.intro {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: var(--space-96) var(--gutter) var(--space-40);
-}
-
-.introTop {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-32);
-  align-items: flex-end;
-  justify-content: space-between;
-  margin-bottom: var(--space-40);
-}
-
-.eyebrow {
-  color: var(--accent);
-  letter-spacing: 0.26em;
-}
-
-.download {
-  text-decoration: none;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--ink);
-  border: 1px solid var(--ink);
-  padding: var(--space-8) var(--space-16);
-  border-radius: 999px;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.download:hover,
-.download:focus-visible {
-  background: var(--ink);
-  color: var(--paper);
-}
-
+/* One word to a line, whatever the name. */
 .name {
-  margin-bottom: var(--space-32);
+  width: min-content;
 }
 
-.summary :global(p) {
-  font-family: var(--font-serif);
-  font-size: 22px;
-  line-height: 1.5;
-  color: var(--muted);
-  max-width: 62ch;
-  text-wrap: pretty;
+.h3 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(18px, calc(20 * var(--u)), 26px);
+  line-height: 1.4;
 }
 
-.content {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 var(--gutter) var(--space-96);
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: var(--space-64);
-  align-items: start;
+.pill {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+  min-height: 44px;
+  justify-content: center;
 }
 
-.sidebar {
-  position: sticky;
-  top: 96px;
+.summary p {
+  font: inherit;
+}
+
+/* One line down the page; every stop is a job. */
+.timeline {
+  height: 100%;
   display: flex;
   flex-direction: column;
-  gap: var(--space-40);
+  justify-content: space-between;
+  list-style: none;
 }
 
-.contactLink {
-  text-decoration: none;
-  transition: color 0.15s ease;
+.timeline li {
+  position: relative;
+  padding-left: 7%;
 }
 
-.contactLink:hover,
-.contactLink:focus-visible {
-  color: var(--accent);
+.timeline p {
+  line-height: 1.4;
 }
 
-.note {
-  color: var(--muted);
-  font-style: italic;
+.dot {
+  position: absolute;
+  top: 0.4em;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--accent);
 }
 
-.sectionTitle {
-  color: var(--accent);
-  letter-spacing: 0.2em;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: var(--space-16);
+.dotNow {
+  background: var(--accent);
+}
+
+.when {
+  position: absolute;
+  top: 0.5em;
+  right: 0;
+}
+
+/* Now / Then / First: the paintings show through the letters. */
+.word {
+  width: fit-content;
+  padding: 0.05em 0.08em 0.12em 0;
+  background-size: cover;
+  background-position: center;
+  background-clip: text;
+  color: transparent;
+}
+
+.place {
+  margin: var(--space-4) 0 var(--space-16);
+}
+
+.bullets {
+  padding-left: 1.1em;
+}
+
+.bullets li + li {
+  margin-top: 0.15em;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-24);
+}
+
+.groups h3 {
   margin-bottom: var(--space-8);
 }
 
-.sectionTitleSpaced {
-  margin-top: var(--space-64);
+.groups ul {
+  list-style: none;
 }
 
-@media (max-width: 860px) {
-  .content {
-    grid-template-columns: 1fr;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.copy {
+  position: relative;
+}
+
+.copy .pill:not(:hover, :focus-visible) {
+  background: transparent;
+  border-color: var(--paper-40);
+  color: var(--paper);
+}
+
+.toast {
+  position: absolute;
+  bottom: calc(100% + var(--space-16));
+  left: 0;
+}
+
+.toast p {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-48);
+  margin-left: auto;
+}
+
+.phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 1100px), (max-aspect-ratio: 1 / 1) {
+  .cover {
+    justify-content: flex-end;
   }
 
-  .sidebar {
+  .coverArt {
+    position: absolute;
+    inset: 56px 0 30svh;
+    margin: 0;
+  }
+
+  .coverTitle {
+    margin-bottom: auto;
+  }
+
+  .download {
+    margin-bottom: var(--space-96);
+  }
+
+  .timelineBox {
+    margin-top: var(--space-24);
+  }
+
+  .timeline {
+    gap: var(--space-24);
+    margin-left: 8px;
+    border-left: 1.5px solid var(--accent);
+  }
+
+  .timeline li {
+    padding-left: var(--space-24);
+  }
+
+  .dot {
+    left: -9px;
+  }
+
+  .when {
     position: static;
+  }
+
+  .chapter {
+    justify-content: flex-start;
+  }
+
+  .parrot {
+    aspect-ratio: 1400 / 1018;
+    margin-right: calc(-1 * var(--gutter));
+  }
+
+  .groups {
+    grid-template-columns: 1fr;
+    gap: var(--space-32);
+  }
+
+  .actions,
+  .contact {
+    flex-direction: column;
+    align-items: stretch;
+    margin-left: 0;
+    gap: var(--space-24);
+  }
+
+  .actions {
+    margin-top: var(--space-16);
+    gap: var(--space-16);
+  }
+
+  .pill {
+    width: 100%;
+  }
+
+  .contact {
+    align-items: flex-start;
+    padding-top: var(--space-16);
+  }
+}
+
+/* Browsers drop backgrounds on paper, which would leave these words invisible. */
+@media print {
+  .word {
+    background: none !important;
+    color: var(--ink);
   }
 }

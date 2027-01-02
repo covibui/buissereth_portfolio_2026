@@ -4,19 +4,22 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import classNames from "classnames";
 import type { SiteConfig } from "@/lib/types";
+import CopyEmailButton from "@/components/CopyEmailButton";
+import { isDeckPath } from "@/lib/deck";
 import styles from "./Header.module.css";
 
 export default function Header({ config }: { config: SiteConfig }) {
   const pathname = usePathname();
+  const onSlides = isDeckPath(pathname);
 
   return (
-    <header className={styles.header}>
-      <Link href="/" className={styles.wordmark}>
-        <img src="/mark.png" alt={`${config.name} mark`} width={26} height={26} />
+    <header className={classNames(styles.header, onSlides && styles.overlay, pathname === "/" && styles.overlayClear)}>
+      <Link href="/" className={styles.wordmark} data-header-mark>
+        <img src="/mark.png" alt="" width={26} height={26} />
         <span className={styles.name}>{config.name}</span>
         <span className={styles.discipline}>{config.discipline}</span>
       </Link>
-      <nav>
+      <nav aria-label="Main" data-header-nav>
         <ul className={styles.nav}>
           {config.nav.map((link) => {
             // Highlight the section for its index and every child route
@@ -35,9 +38,17 @@ export default function Header({ config }: { config: SiteConfig }) {
             );
           })}
           <li>
-            <a href={`mailto:${config.email}`} className={styles.cta}>
+            <CopyEmailButton
+              email={config.email}
+              className={styles.contact}
+              toastClassName={styles.toast}
+              ariaLabel="Contact: copy email address"
+            >
               Contact
-            </a>
+              <svg className={styles.copyIcon} viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M4 4h7v7H4zM8 4V1H1v7h3" />
+              </svg>
+            </CopyEmailButton>
           </li>
         </ul>
       </nav>

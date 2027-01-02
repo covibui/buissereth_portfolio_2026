@@ -1,7 +1,7 @@
 import { contentPath, readContentFile } from "./content";
 import { markdownToHtml } from "./markdown";
-import { isHomeFrontmatter, isPageFrontmatter, isPointOfViewFrontmatter, isResumeFrontmatter } from "./validators";
-import type { HomeFrontmatter, PageFrontmatter, PointOfViewFrontmatter, ResumeFrontmatter } from "./types";
+import { isPageFrontmatter, isPointOfViewFrontmatter, isResumeFrontmatter } from "./validators";
+import type { PageFrontmatter, PointOfViewFrontmatter, ResumeFrontmatter } from "./types";
 
 const PAGES_DIR = contentPath("pages");
 
@@ -16,12 +16,8 @@ async function loadPage<T>(slug: string, isValid: (data: unknown) => data is T) 
   return { frontmatter: data, html };
 }
 
-export function getHomePage(): Promise<{ frontmatter: HomeFrontmatter; html: string }> {
-  return loadPage("home", isHomeFrontmatter);
-}
-
-export function getWorkPage(): Promise<{ frontmatter: PageFrontmatter; html: string }> {
-  return loadPage("work", isPageFrontmatter);
+export function getHomePage(): Promise<{ frontmatter: PageFrontmatter; html: string }> {
+  return loadPage("home", isPageFrontmatter);
 }
 
 export function getPersonalPage(): Promise<{ frontmatter: PageFrontmatter; html: string }> {
@@ -32,13 +28,7 @@ export function getResumePage(): Promise<{ frontmatter: ResumeFrontmatter; html:
   return loadPage("resume", isResumeFrontmatter);
 }
 
-/** The Home manifesto. The Work index runs the same section with its own copy — see getWorkPointOfView. */
+/** The three principles on the home slide "Point of view". */
 export function getPointOfView(): Promise<{ frontmatter: PointOfViewFrontmatter; html: string }> {
   return loadPage("point-of-view", isPointOfViewFrontmatter);
-}
-
-/** The Work index's manifesto — same section shape as Home's, different copy, so
-   the two pages don't repeat themselves for anyone who reads both. */
-export function getWorkPointOfView(): Promise<{ frontmatter: PointOfViewFrontmatter; html: string }> {
-  return loadPage("point-of-view-work", isPointOfViewFrontmatter);
 }

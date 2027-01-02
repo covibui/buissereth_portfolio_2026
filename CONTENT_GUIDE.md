@@ -10,7 +10,6 @@ content/
 │   └── site.yaml            — site identity, nav, footer (YAML — no prose body)
 ├── pages/
 │   ├── home.md               — the "/" route
-│   ├── work.md                — the "/work" index route's intro
 │   ├── personal.md            — the "/personal" route
 │   └── resume.md               — the "/resume" route
 ├── posts/
@@ -36,7 +35,7 @@ content/
 |---|---|---|---|---|
 | `name` | `string` | ✅ | — | Full name shown in the header wordmark and footer copyright. |
 | `discipline` | `string` | ✅ | — | Short discipline label next to the name in the header (hidden on mobile). |
-| `email` | `string` | ✅ | — | Contact email — used for the header "Contact" button and footer mailto link. |
+| `email` | `string` | ✅ | — | Contact email — copied by the header "Contact" button and used in the footer mailto link. |
 | `phone` | `string` | optional | — | Not currently rendered by `SiteConfig` consumers; kept for parity with the résumé's own contact block. |
 | `location` | `string` | optional | — | Same as `phone`. |
 | `nav` | `NavLink[]` (`{ label, href }`) | ✅ | — | Header navigation links, in order. |
@@ -46,40 +45,15 @@ content/
 | `copyrightName` | `string` | ✅ | — | Name shown in the footer's "© year Name" line. |
 | `copyrightYear` | `number` | ✅ | — | Year shown in the same line. |
 
-### `content/pages/{home,work,personal}.md` → `PageFrontmatter`
+### `content/pages/{home,personal}.md` → `PageFrontmatter`
 
-| Field | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `title` | `string` | ✅ | — | `<title>` tag and default OG title. |
-| `description` | `string` | ✅ | — | Meta description. |
-| `eyebrow` | `string` | ✅ | — | Small kicker line above the hero `<h1>`. Rendered through the inline-Markdown pass, so `*word*` works. |
-| `heroHeadline` | `string` | ✅ | — | The hero `<h1>`. Use `*word*` for the accent-colored italic word (renders as `<em>`). |
-| `heroLede` | `string` | optional | — | Paragraph under the headline. Omit to render no lede. |
-| `heroLedeVariant` | `"plain" \| "divider"` | optional | `"plain"` | `"divider"` renders the lede in a bordered row below a rule (Home). `"plain"` floats it under the headline (Personal, Work). |
-| `showHeroReveal` | `boolean` | optional | `true` | Toggles the image-reveal hero: a placeholder image sits behind a paper-colored overlay; moving the cursor punches a soft hole in it, and a "Reveal image" / "Cover image" button permanently toggles the whole overlay. Set `false` for a plain hero with no image concept. |
-| `heroRevealLabel` | `string` | optional | — | Caption shown on the placeholder image, under the overlay. |
-| `heroRevealAlign` | `"left" \| "right"` | optional | `"left"` | Which corner the placeholder caption anchors to. The toggle button is always bottom-right. |
+Only `title` and `description`, both required. These pages are slides, and their copy sits beside the layout in `app/page.tsx` and `app/personal/page.tsx`. The résumé slides read everything from `content/pages/resume.md`.
 
-`work.md` and `personal.md` have empty Markdown bodies since their content is fully driven by the posts/projects collections. The Point-of-View manifesto that used to live in `home.md`'s body is now its own content type — see `PointOfViewFrontmatter` below — because Work displays the identical section.
-
-### `content/pages/home.md` → `HomeFrontmatter` (extends `PageFrontmatter`)
-
-| Field | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `featuredLabel` | `string` | ✅ | — | Heading above the featured-cases strip (e.g. "Featured Cases"). |
-| `featuredCta` | `{ label, href }` | ✅ | — | Link next to that heading (e.g. "See selected work →" → `/work`). |
-| `archiveTeaserHeadline` | `string` | ✅ | — | Headline in the closing "browse the archive" strip. |
-| `archiveTeaserCta` | `{ label, href }` | ✅ | — | CTA link in that strip (typically `/work`). |
+The work index is a slide on the home page. Its nine rows live in `app/_components/cases.ts`.
 
 ### `content/pages/point-of-view.md` → `PointOfViewFrontmatter`
 
-Rendered identically on both Home (between the featured cases and the archive teaser) and the Work index (between the featured strip and the enterprise archive), via the shared `components/PointOfView.tsx` and `lib/pages.ts`'s `getPointOfView()`. Edit this one file to update the manifesto everywhere it appears.
-
-| Field | Type | Required | Default | Description |
-|---|---|---|---|---|
-| `eyebrow` | `string` | ✅ | — | Small kicker above the manifesto (e.g. "Point of View"). |
-
-The Markdown **body** is the manifesto itself — an intro paragraph plus `## ` headed principles — rendered via `Prose` in its dark/`ink` variant.
+The three principles on the home slide "Point of view". One required field: `principles`, a list of `{ title, body }`.
 
 ### `content/pages/resume.md` → `ResumeFrontmatter`
 
@@ -88,18 +62,18 @@ This page is *not* a `PageFrontmatter` — it's almost entirely structured data,
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `title` / `description` | `string` | ✅ | — | `<title>` / meta description. |
-| `eyebrow` | `string` | ✅ | — | e.g. "Curriculum Vitae". |
+| `eyebrow` | `string` | ✅ | — | e.g. "Product Designer". |
 | `name` | `string` | ✅ | — | Large `<h1>` name. |
 | `downloadCtaLabel` | `string` | ✅ | — | Label for the "Download PDF" pill button. |
-| `downloadHref` | `string` | ✅ | — | Link/path to an actual PDF once one exists (`#` until then). |
+| `downloadHref` | `string` | ✅ | — | Link/path to the PDF in `public/` (e.g. `/Brianna_Buissereth_Resume.pdf`). |
 | `contact.email` | `string` | ✅ | — | — |
 | `contact.phone` | `string` | optional | — | — |
 | `contact.location` | `string` | optional | — | — |
+| `contact.linkedin` | `string` | optional | — | Full LinkedIn profile URL, shown as "LinkedIn". |
 | `contact.note` | `string` | optional | — | e.g. "Open to relocating". |
-| `focus` | `string[]` | ✅ | — | Sidebar "Focus" list. |
-| `tools` | `string[]` | ✅ | — | Sidebar "Tools" list. |
-| `roles` | `{ title, company, dates, blurb }[]` | ✅ | — | Experience section, in display order. |
-| `education` | `{ title, place, year }[]` | ✅ | — | Education & Recognition section, in display order. |
+| `skills` | `{ label, items }[]` | ✅ | — | Sidebar skill groups (UX, Tools, …), one list per group, in display order. |
+| `roles` | `{ title, company, dates, bullets }[]` | ✅ | — | Experience section, in display order; `bullets` is a list of accomplishment lines. |
+| `education` | `{ title, place, year }[]` | ✅ | — | Education section, in display order. |
 
 The Markdown **body** is the one-paragraph professional summary shown under the name.
 
@@ -113,22 +87,17 @@ One file per work case study. The route `/work/<filename-without-extension>` is 
 | `client` | `string` | ✅ | — | Anonymized client/industry descriptor — **never a real company name for NDA'd work.** |
 | `year` | `string` | ✅ | — | Free text — `"2025"`, `"Ongoing"`, `"EPAM · 2021–2023"`, etc. |
 | `disciplines` | `string[]` | ✅ | — | e.g. `["Branding", "Design Systems"]`. `disciplines[0]` is used as the short label next to the index number in list views. |
-| `summary` | `string` | ✅ | — | One-line summary shown in list/card views and as the case detail page's sub-headline. |
+| `summary` | `string` | ✅ | — | One line, used as the page description. |
 | `order` | `number` | ✅ | — | Sort order and the "01 —" style index number. Must be unique. |
-| `featured` | `boolean` | ✅ | — | `true` → shown in the "Live & Ongoing" featured strip (Home + top of Work index). `false` → compact archive row. |
-| `coverLabel` | `string` | optional | case title | Caption on the placeholder image box until a real cover photo exists. |
-| `gallery` | `string[]` | optional | — | Filenames to drop into `public/images/work/<slug>/` once real photos exist. Until then, each entry renders one placeholder "Artifact" box on the case detail page — the array length is what matters today, the filenames are for later. |
-| `liveUrl` | `string` | optional | — | Link to a live version of the project, if public. |
-| `pullQuote` | `string` | optional | — | Rendered as a large pull-quote near the top of the case detail page. Omit rather than inventing one — see the note on honesty below. |
-| `outcomes` | `{ label, description }[]` | optional | — | The dark "What changed" stat-style grid at the bottom of a case detail page. Keep `label` short (2–3 words) and `description` qualitative — no invented numbers (see below). |
+| `featured` | `boolean` | ✅ | — | `true` for live and ongoing work, `false` for the EPAM archive. Not rendered at the moment. |
 
-Body sections are conventionally `## Problem`, `## Approach`, `## Outcome` (see any file in `content/posts/` for the pattern), but any Markdown works — headings, paragraphs, blockquotes, lists, and links are all rendered.
+The page itself is a component: `components/CorporateCase/cases.tsx` for 04 to 09, and one component each for the featured three. This file only supplies the title, the order and the description.
 
 **A note on honesty in case studies:** several posts in this project describe NDA'd enterprise work. The convention followed throughout is: anonymize the client, never invent a metric or number that wasn't confirmed, and for `Ongoing` engagements, frame the "Outcome" section as *what's underway* rather than a completed result. Keep following that convention when you add a new case — it's a house style, not a technical constraint, but it's the whole reason `client` says "a global cosmetics company" instead of a real name.
 
 ### `content/personal-projects/*.md` → `ProjectFrontmatter`
 
-One file per personal project on `/personal`. Unlike posts, these don't get individual detail pages — they're listed inline on the Personal page in `order`.
+One file per personal project, for the page title and description of `/personal/<slug>`. The page itself is a component, such as `components/StardewCase`.
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -136,23 +105,21 @@ One file per personal project on `/personal`. Unlike posts, these don't get indi
 | `order` | `number` | ✅ | — | Sort order and the "01 —" index number. Must be unique. |
 | `category` | `string` | ✅ | — | Short category shown next to the index number (e.g. "Cooking"). |
 | `tags` | `string[]` | ✅ | — | Pill tags under the description. The literal tag `"Live"` renders in the accent color; every other tag renders in the default muted style. |
-| `imageLabel` | `string` | ✅ | — | Caption on the placeholder image box. |
-| `liveUrl` | `string` | optional | — | Link to the live project, if public. |
 
-The Markdown body is the one-paragraph project description.
+`summary` (`string`, required) is the page description. The Markdown body is not used.
 
 ## How to add a new page (Home/Work/Personal pattern)
 
 1. Copy an existing file in `content/pages/` closest to what you need.
 2. Fill in every `PageFrontmatter` field (see table above).
-3. If it needs a new route, add `app/<route>/page.tsx` following the pattern in `app/personal/page.tsx` — call the matching loader from `lib/pages.ts`, pass frontmatter through `renderInlineMarkdown` for the hero fields, and render `<Hero>` + whatever body content the page needs.
+3. If it needs a new route, add `app/<route>/page.tsx` following the pattern in `app/personal/page.tsx`.
 4. Add the route to `content/config/site.yaml`'s `nav` array if it should appear in the header.
 
 ## How to add a new case study or personal project
 
-**Case study:** create `content/posts/<slug>.md`, fill in every required `PostFrontmatter` field, pick a unique `order`, and write the body in `## Problem` / `## Approach` / `## Outcome` sections. The `/work/<slug>` route, its static params, and its listing on `/work` and (if `featured: true`) on `/` all happen automatically — no code changes needed.
+**Case study:** create `content/posts/<slug>.md` with every required `PostFrontmatter` field and a unique `order`, then add its copy to `components/CorporateCase/cases.tsx`. To list it on the home page, add a row in `app/_components/cases.ts` and a slide in `app/page.tsx`.
 
-**Personal project:** create `content/personal-projects/<slug>.md` the same way, using `ProjectFrontmatter`. It appears automatically on `/personal` in `order`.
+**Personal project:** create `content/personal-projects/<slug>.md` the same way, using `ProjectFrontmatter`. Then build its page component, add it to the map in `app/personal/[slug]/page.tsx`, and add a slide in `app/personal/page.tsx`.
 
 ## How to add a brand-new content type, end to end
 

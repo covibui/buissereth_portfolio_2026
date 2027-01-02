@@ -1,0 +1,12 @@
+.toast {
+  padding: var(--space-8) var(--space-16);
+  background: var(--ink);
+  color: var(--paper);
+  animation: toastIn 0.15s ease;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+  }
+}

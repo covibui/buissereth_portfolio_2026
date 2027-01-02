@@ -1,0 +1,70 @@
+.card {
+  padding: var(--space-24);
+  background: var(--paper);
+}
+
+.scale {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-8) 0;
+}
+
+.scale > span {
+  margin-right: auto;
+}
+
+.scale button {
+  position: relative;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  min-width: 48px;
+  min-height: 44px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.scale button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cursor {
+  left: 60%;
+  top: 55%;
+}
+
+/* Only the demonstration needs a cursor. */
+:global(html:not([data-motion])) .cursor {
+  display: none;
+}
+
+:global(html[data-motion] [data-stage][data-in]) .cursor {
+  transition: translate 1s cubic-bezier(0.4, 0, 0.2, 1) 1.5s, opacity 0.3s ease 1.5s;
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) .cursor {
+  translate: 90px 110px;
+  opacity: 0;
+}
+
+.card ul {
+  list-style: none;
+}
+
+:global(html[data-motion]) .card ul {
+  animation: swap 0.4s ease;
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+  }
+}
+
+.card li {
+  padding: 5px 0;
+  border-top: 1px solid var(--hairline);
+}

@@ -1,0 +1,122 @@
+.lede {
+  max-width: 56ch;
+  margin-block: var(--space-32) var(--space-48);
+}
+
+.field {
+  position: relative;
+  height: clamp(440px, 68vw, 980px);
+}
+
+.days {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: min(1040px, 100% - 2 * var(--gutter));
+  height: min(600px, 80%);
+  margin: auto;
+}
+
+.days span {
+  position: relative;
+  padding: var(--space-8);
+  margin: 0 -1px -1px 0;
+  border: 1px solid var(--paper);
+  color: var(--ink);
+  background: rgba(244, 241, 234, 0.55);
+}
+
+.days span:last-child {
+  background: var(--accent);
+}
+
+.days b {
+  position: absolute;
+  right: var(--space-8);
+  bottom: var(--space-8);
+}
+
+.head {
+  margin-bottom: var(--space-48);
+}
+
+.daily {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  white-space: nowrap;
+}
+
+.daily i {
+  width: calc(var(--bar) * 0.66);
+  height: 16px;
+  background: var(--ink);
+}
+
+.daily .hot {
+  background: var(--accent);
+}
+
+.note {
+  margin-top: var(--space-16);
+}
+
+.after {
+  margin-top: var(--space-32);
+}
+
+/* What each step adds: the dark bar is the price, the orange one is Artisan. */
+
+.growth {
+  display: grid;
+  gap: var(--space-32);
+  list-style: none;
+}
+
+.growth li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-8) var(--space-16);
+}
+
+.percent {
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1;
+}
+
+.track {
+  display: flex;
+  grid-column: 1 / -1;
+  height: 40px;
+}
+
+.track i {
+  background: #5b2238;
+}
+
+.track .extra {
+  background: var(--accent);
+}
+
+.growth li > p:last-child {
+  grid-column: 1 / -1;
+}
+
+.ranch {
+  margin-top: var(--space-64);
+}
+
+@media (max-width: 720px) {
+  .days {
+    height: 88%;
+  }
+
+  .days b {
+    right: 2px;
+    bottom: 2px;
+    letter-spacing: 0;
+  }
+}

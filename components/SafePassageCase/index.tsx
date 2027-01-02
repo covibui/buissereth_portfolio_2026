@@ -1,503 +1,258 @@
-import Link from "next/link";
-import CaseNav from "@/components/CaseNav";
+import type { CSSProperties } from "react";
+import cx from "classnames";
+import { Band, Col, Copy, Facts, Intro, NextCase, Opening, Row, Statement, kit } from "@/components/Case";
+import Figure from "@/components/Figure";
 import styles from "./SafePassageCase.module.css";
 
-/* Bespoke implementation of Highlight-DSP (Claude Design).
+/* Case 03. The company is called Wellgo now; the pieces here were delivered under
+   the retired name, and the page says so. Partner names and financials stay out. */
 
-   The generic /work/[slug] template renders most cases; Safe Passage NEMT gets
-   this hand-built editorial layout instead, because the case leads with strategy
-   documents rather than a gallery. All copy is baked in from the design — this
-   case is a fixed narrative, not content-driven, matching SecurityCase.
+const IMG = "/images/work/dine-safe-passage";
+const quiet = cx("text-data", kit.quiet);
 
-   The design drives its layout from a JS resize listener (DCLogic.state.w); every
-   one of those breakpoints is a plain media query here, so this stays a server
-   component. The design's momentsGround="ink" and showDeck=true defaults are baked in.
-
-   Images live in /public/images/work/dine-safe-passage/. An Exhibit with src: null
-   falls back to the project's standard labeled placeholder frame, so a missing
-   export degrades to a caption rather than a broken image. */
-
-const IMG_DIR = "/images/work/dine-safe-passage";
-
-interface Exhibit {
-  src: string | null;
-  alt: string;
-  /** Caption shown under the frame, and inside it while the art is still a placeholder. */
-  label: string;
-}
-
-const fourFindings: Exhibit = {
-  src: `${IMG_DIR}/four-findings-infographic.png`,
-  alt: "Diligence memo: four findings on the transport claim — regulatory, market, funding, and unit economics, each with its headline finding and supporting figures.",
-  label: "Validation memo — the four corrections",
-};
-
-const sourcesAndUses: Exhibit = {
-  src: `${IMG_DIR}/sources-and-uses-v2.png`,
-  alt: "Sources and uses, before and after the SAMHSA correction: owner equity and term loan unchanged; the ineligible SAMHSA grant line becomes a tribal subcontract booked as contracted revenue.",
-  label: "Sources and uses — before and after the correction",
-};
-
-const verificationQueue: Exhibit = {
-  src: `${IMG_DIR}/verification-queue-infographic.png`,
-  alt: "Verification queue on a clipboard, five items ranked by how much the answer moves the model: the billing path flagged VERIFY at number one, two assumptions, two confirmed facts.",
-  label: "Verification queue — ranked by what moves the model",
-};
-
-const logo: Exhibit = {
-  src: `${IMG_DIR}/logo.png`,
-  alt: "The DINÉ SAFE PASSAGE wordmark in canyon clay: DINÉ set heavy above letterspaced SAFE PASSAGE.",
-  label: "Primary lockup",
-};
-
-const applicationVan: Exhibit = {
-  src: `${IMG_DIR}/application.png`,
-  alt: "Side view of a cream passenger van with the side door open and a ramp deployed, the DINÉ wordmark in canyon clay on the rear panel.",
-  label: "Vehicle livery",
-};
-
-const meta = [
-  { label: "Role", value: "Brand & Design Strategist" },
-  { label: "Engagement", value: "Pre-launch venture · brand foundation" },
-  { label: "Team", value: "1 designer, 1 founder" },
-  { label: "Client", value: "Safe Passage NEMT" },
-  { label: "Year", value: "2026" },
-  { label: "Disciplines", value: "Branding, Business Strategy, Design Strategy" },
+const PILLARS = [
+  { name: "Market", text: "The plan said nobody served this route. Four providers already did, one of them run by the Nation itself. It now claims an underserved market, with a table naming every competitor." },
+  { name: "Funding", text: "A third of the raise counted on grant money a private company can’t receive." },
+  { name: "Mileage", text: "Medicaid only pays for miles with a rider in the van. The drive back earned nothing, so the model now carries a loaded-leg ratio and prints its own worst case." },
+  { name: "Compliance", text: "The route matched a past fraud case, so audits had to be part of the plan. That became the reason to pick this provider." },
 ];
 
-const facts = [
-  { k: "Sector", v: "Non-emergency medical transport" },
-  { k: "Region", v: "Arizona, New Mexico" },
-  { k: "Stage", v: "Pre-launch" },
-  { k: "Scope", v: "Brand foundation" },
-  { k: "Out of scope", v: "Operations, logistics, product" },
+const SLIDES = [
+  { file: "dsp-12-deck-03-solution.jpg", alt: "Slide 3: a branded van in a canyon landscape over three commitments" },
+  { file: "dsp-13-deck-04-competition.jpg", alt: "Slide 4: how people get moved today, next to what this service wins on" },
 ];
 
-/* Six swatches with their own on-color, so the role label stays legible on each. */
-const swatches = [
-  { role: "Canyon clay", hex: "#C2562F", on: "rgba(255,255,255,.86)" },
-  { role: "Desert turquoise", hex: "#1C7C84", on: "rgba(255,255,255,.86)" },
-  { role: "Sun gold", hex: "#D9A03C", on: "rgba(28,26,23,.78)" },
-  { role: "Sandstone", hex: "#E8DFCF", on: "rgba(28,26,23,.68)" },
-  { role: "Basalt", hex: "#2B2A28", on: "rgba(255,255,255,.82)" },
-  { role: "Paper", hex: "#F7F4EE", on: "rgba(28,26,23,.62)" },
+/** Where the trip breaks down. `at` is the place on the road, as a share of its width. */
+const BREAKS = [
+  { at: 29.2, name: "No public transit", text: "There isn’t a public route along the 320 miles." },
+  { at: 50.9, name: "No ride home", text: "Many households on the Navajo Nation don’t have a vehicle." },
+  { at: 70.7, name: "A missed intake bed", text: "The facility isn’t paid for the slot, and the person is at risk of relapse." },
 ];
 
-const slides = [
-  { file: "dsp-10-deck-01-cover.jpg", alt: "Deck cover: the wordmark over a black-and-white photograph.", cap: "Slide 01 — Leads with the tagline, not the company" },
-  { file: "dsp-11-deck-02-problem.jpg", alt: "Deck slide naming the distance between a treatment bed and the person who needs it.", cap: "Slide 02 — Names the distance as the barrier" },
-  { file: "dsp-12-deck-03-solution.jpg", alt: "Deck slide: a branded van in a canyon landscape above three commitments.", cap: "Slide 03 — Three promises the vehicle has to keep" },
-  { file: "dsp-13-deck-04-competition.jpg", alt: "Deck slide comparing how people get moved today against what this service wins on.", cap: "Slide 04 — Concedes the need is already met badly" },
-  { file: "dsp-14-deck-05-business-model.jpg", alt: "Deck slide on a dark canyon wall: how we earn, how we profit, how we repay.", cap: "Slide 05 — The money argument gets its own ground" },
-  { file: "dsp-15-deck-06-roadmap.jpg", alt: "Deck slide: roadmap in three steps.", cap: "Slide 06 — Plan reads as sequence, not ambition" },
-  { file: "dsp-16-deck-07-ask.jpg", alt: "Deck slide stating the ask and how it is repaid.", cap: "Slide 07 — One number, then the questions it provokes" },
-];
+const ROAD = ["M60 120C190 60 250 200 372 200", "M412 196C520 170 540 66 664 84", "M704 94C800 132 800 262 930 262", "M970 256C1100 226 1110 120 1284 120"];
 
-const moments = [
-  {
-    num: "01",
-    title: "I killed the client’s best-sounding line.",
-    body: "The original framing said no reliable transport solution existed on this corridor. It’s the sentence a founder wants in the deck. It’s also false, and I found four providers already working it, one of them run by the Nation itself. The plan now claims an underserved market rather than an empty one, with a table naming every competitor and the specific gap left open. A lender who catches an inflated market claim stops believing the financial model too, and the financial model was the part worth defending.",
-  },
-  {
-    num: "02",
-    title: "Same money, different door.",
-    body: "The funding mix counted SAMHSA grant dollars as startup capital. Those grants go to tribes and tribal organizations, not to private LLCs, so a third of the raise was resting on an ineligible source. The fix wasn’t cutting the money. It was moving it: the Nation holds the grant, and transportation is an allowable wraparound service under it, so the same dollars come in as contracted revenue through a subcontract instead of as capital on the sources-and-uses. The raise survived. The structure changed.",
-  },
-  {
-    num: "03",
-    title: "Compliance is the product, not the overhead.",
-    body: "The instinct with a regulatory burden this heavy is to treat it as cost and minimize the paragraph. I put it in the middle of the plan instead. Because the fraud used this exact route and this exact population, every licensed facility and tribal program on the corridor now needs a transport partner they can defend in an audit. Referral verification against the provider registry, documented medical necessity on every trip, GPS logs reconciled to claims, a written anti-kickback policy. Built deliberately, the scrutiny stops being a tax and starts being the reason someone picks you.",
-  },
-];
-
-/** An exhibit frame: the real image once exported, otherwise a labeled placeholder. */
-function ExhibitFrame({ exhibit, className }: { exhibit: Exhibit; className?: string }) {
-  if (exhibit.src) {
-    return <img src={exhibit.src} alt={exhibit.alt} loading="lazy" decoding="async" className={className ?? styles.exhibitImg} />;
-  }
+/** The 320 miles. On a phone the road runs down the page instead. */
+function Road() {
   return (
-    <div className={styles.exhibitPlaceholder} role="img" aria-label={exhibit.alt}>
-      <span className={styles.exhibitPlaceholderLabel}>{exhibit.label}</span>
+    <div className={styles.road}>
+      <h3 className={cx("text-display", styles.miles)}>320 miles</h3>
+      <p className={cx("text-data", styles.start)}>Navajo Nation</p>
+      <svg viewBox="0 40 1344 300" aria-hidden="true">
+        {ROAD.map((d) => (
+          <g key={d}>
+            <path d={d} stroke="#1c1a17" strokeWidth="34" />
+            <path d={d} stroke="#e8e2d6" strokeWidth="2.5" strokeDasharray="18 14" />
+          </g>
+        ))}
+        <path d="M60 120h0M1284 120h0" stroke="#1c1a17" strokeWidth="52" strokeLinecap="round" />
+        <path d="M60 120h0M1284 120h0" stroke="#e8e2d6" strokeWidth="18" strokeLinecap="round" />
+        {([[392, 200], [684, 88], [950, 261]] as const).map(([x, y]) => (
+          <g key={x}>
+            <path d={`M${x - 11} ${y - 11}l22 22M${x + 11} ${y - 11}l-22 22`} stroke="#ea580c" strokeWidth="5" />
+            <path d={`M${x} ${y + 34}V340`} stroke="#1c1a17" />
+          </g>
+        ))}
+      </svg>
+      <ol>
+        {BREAKS.map((item) => (
+          <li key={item.name} style={{ "--at": `${item.at}%` } as CSSProperties}>
+            <h4 className="text-subhead">{item.name}</h4>
+            <p className="text-body">{item.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p className={cx("text-data", styles.end)}>Treatment in Phoenix</p>
     </div>
   );
 }
 
+const SWATCHES = [
+  { name: "Canyon clay", hex: "#C2562F", share: 340, light: true },
+  { name: "Desert turquoise", hex: "#1C7C84", share: 260, light: true },
+  { name: "Sun gold", hex: "#D9A03C", share: 200 },
+  { name: "Sandstone", hex: "#E8DFCF", share: 240 },
+  { name: "Basalt", hex: "#2B2A28", share: 220, light: true },
+  { name: "Paper", hex: "#F7F4EE", share: 180 },
+];
+
 export default function SafePassageCase() {
   return (
-    <div className={styles.page}>
+    <>
       <article>
-        {/* 1 · Cover — type on paper. No artifact above the fold: the only finished
-            lockup is under a naming hold. */}
-        <header className={styles.cover}>
-          <div className={styles.coverInner}>
-            <Link href="/work" className={styles.back}>
-              &larr; The archive
-            </Link>
-            <p className={styles.coverKicker}>Safe Passage NEMT &nbsp;·&nbsp; Independent &nbsp;·&nbsp; 2026</p>
-            <div className={styles.coverLockup}>
-              <h1 className={styles.coverTitle}>
-                A brand built <em className={styles.coverTitleAccent}>before</em> the business.
-              </h1>
-              <div className={styles.coverImage}>
-                <ExhibitFrame
-                  exhibit={{
-                    src: `${IMG_DIR}/dsp-00-hero.png`,
-                    alt: "Black-and-white photograph: a group crouched over someone on the ground at a trailside, one person supporting their head.",
-                    label: "Lead image",
-                  }}
-                />
-              </div>
-            </div>
-            <p className={styles.coverLede}>
-              Non-emergency medical transport for rural people getting to treatment. The first thing it
-              needed wasn&rsquo;t logistics. It was a reason to be trusted on sight.
-            </p>
-          </div>
-        </header>
+        <div className={styles.opening}>
+          <img src="/images/reveal/europeana-LPYx__bZvn8-unsplash.jpg" alt="" />
+          <Opening
+            tone="ink"
+            meta="03 / Branding, business strategy, design strategy / 2026"
+            title={["Safe", "Passage"]}
+            back={{ label: "The archive", href: "/#work" }}
+            className={styles.header}
+          />
+        </div>
 
-        {/* 2 · Meta strip — identical on every case. Six fields, fixed order. */}
-        <section className={styles.metaSection}>
-          <div className={styles.metaGrid}>
-            {meta.map((m) => (
-              <div key={m.label}>
-                <p className={styles.metaLabel}>{m.label}</p>
-                <p className={styles.metaValue}>{m.value}</p>
-              </div>
+        <Band>
+          <Row>
+            <Col at={1} span={8}>
+              <Statement>Non-emergency medical transport for rural people getting to treatment.</Statement>
+            </Col>
+            <Col at={5} span={4}>
+              <Copy>
+                <p>Across Arizona and New Mexico, one of the barriers to getting better is distance. You have to get there.</p>
+              </Copy>
+            </Col>
+            <Col at={9} span={4}>
+              <Copy>
+                <p>
+                  I was hired for the brand. Most of my work went into the business behind it, building four strong pillars for the company to stand
+                  on before anything reached a lender.
+                </p>
+              </Copy>
+            </Col>
+          </Row>
+          <Facts
+            items={[
+              { name: "Role", value: "Brand & Design Strategist" },
+              { name: "Team", value: "1 designer, 1 founder" },
+              { name: "Region", value: "Arizona, New Mexico" },
+              { name: "Stage", value: "Funded" },
+            ]}
+          />
+        </Band>
+
+        <Band title="Four pillars">
+          <Row>
+            <Col at={8} span={5}>
+              <Copy>
+                <p>
+                  A rider here has almost nothing to go on. There’s no app history and no reviews. There’s a van, a driver, and whatever the thing
+                  looks like. So I argued for brand first, while the operations got worked out in parallel.
+                </p>
+              </Copy>
+            </Col>
+          </Row>
+          <div className={styles.pillars}>
+            <ol>
+              {PILLARS.map((pillar, index) => (
+                <li key={pillar.name}>
+                  <span className={cx("text-display", styles.numeral)} aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3 className={cx("text-display", styles.pillar)}>{pillar.name}</h3>
+                    <p className="text-body">{pillar.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <Figure
+              className={styles.memo}
+              src={`${IMG}/four-findings-infographic.webp`}
+              alt="Page from the validation memo: four findings on the transport claim, covering regulation, market, funding and unit economics"
+              caption="Page from the validation memo behind the four pillars."
+            />
+          </div>
+        </Band>
+
+        <Band title="The money moved" tone="ink">
+          <Row>
+            <Col at={1} span={4}>
+              <Statement>Same money, different door.</Statement>
+              <p className={cx("text-body", styles.under)}>
+                The Nation holds the grant, and transport is an allowable service under it. So the same dollars come in as contracted revenue instead
+                of startup capital. The raise survived. The structure changed.
+              </p>
+            </Col>
+            <Col at={5} span={8}>
+              <img
+                src={`${IMG}/sources-and-uses.webp`}
+                alt="Before and after the correction. Before, a third of the raise is a grant marked ineligible. After, the same line is a tribal subcontract marked contracted revenue."
+                width={1000}
+                height={680}
+                loading="lazy"
+                className={styles.full}
+              />
+            </Col>
+          </Row>
+        </Band>
+
+        <img
+          src={`${IMG}/dsp-10-deck-01-cover.jpg`}
+          alt="Cover of the pitch deck: the words Pitch Deck in canyon clay over a black and white photograph"
+          width={1600}
+          height={898}
+          loading="lazy"
+          className={styles.full}
+        />
+        <Band>
+          <Row>
+            <Col at={1} span={7}>
+              <h2 className={cx("text-display", kit.title, styles.tight)}>The pitch</h2>
+            </Col>
+            <Col at={8} span={5}>
+              <p className="text-body">The documents are where the argument was made. The deck is where it was delivered.</p>
+            </Col>
+          </Row>
+          <Road />
+          <div className={styles.slides} role="region" aria-label="Two slides from the deck, scroll sideways on a phone" tabIndex={0}>
+            {SLIDES.map((slide) => (
+              <img key={slide.file} src={`${IMG}/${slide.file}`} alt={slide.alt} width={800} height={450} loading="lazy" />
             ))}
           </div>
-        </section>
+          <p className={cx(quiet, styles.note)}>Slides 1, 3 and 4, shown as delivered under the retired name. Slide 2 is redrawn as the map above.</p>
+        </Band>
 
-        {/* 3 · The situation — prose plus a fact rail that declares the boundary of the work. */}
-        <section className={styles.situation}>
-          <p className={styles.eyebrow}>The situation</p>
-          <div className={styles.situationGrid}>
-            <div className={styles.prose}>
-              <p className={styles.proseLead}>
-                Across Arizona and New Mexico, one of the quietest barriers to getting better is
-                embarrassingly literal. You have to get there. Someone decides to go to treatment,
-                referred by a facility or reaching out on their own, then has to physically arrive. That
-                distance is where the decision can slip away.
+        <Band tone="stone" flush="bottom">
+          <img
+            src={`${IMG}/application.webp`}
+            alt="Side view of a cream passenger van with the door open and a ramp out, the old wordmark in canyon clay on the back panel"
+            width={1310}
+            height={447}
+            loading="lazy"
+            className={styles.van}
+          />
+          <Row>
+            <Col at={8} span={5}>
+              <p className="text-body">
+                The wrap keeps the mark small and the ramp visible. The van has to read as medical transport, not as a shuttle.
               </p>
-              <p>
-                So the work started early. Before operations, before logistics, before the company was
-                fully real, it needed an identity solid enough to build the rest around, and concrete
-                enough to raise money against. The brand guidelines were commissioned to support an
-                investor pitch. I&rsquo;d rather say that plainly than dress it up. This identity&rsquo;s
-                first job was making a company that didn&rsquo;t exist yet legible to the people deciding
-                whether to fund it.
-              </p>
-              <p>
-                You can&rsquo;t ask someone at the toughest moment of their life to trust a service that
-                carries them hundreds of miles. You also can&rsquo;t ask an investor to fund one.
-              </p>
-            </div>
-            <div className={styles.factRail}>
-              {facts.map((f) => (
-                <div key={f.k} className={styles.fact}>
-                  <p className={styles.factKey}>{f.k}</p>
-                  <p className={styles.factValue}>{f.v}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+            </Col>
+          </Row>
+        </Band>
+        <ul className={styles.swatches}>
+          {SWATCHES.map((swatch) => (
+            <li key={swatch.name} className={cx(swatch.light && styles.light)} style={{ "--share": swatch.share, background: swatch.hex } as CSSProperties}>
+              <span className="text-subhead">{swatch.name}</span>
+              <span className="text-data">{swatch.hex}</span>
+            </li>
+          ))}
+        </ul>
 
-        {/* 4 · The reframe — full-bleed band 1 of 2. */}
-        <section>
-          <div className={styles.band}>
-            <blockquote className={styles.bandQuote}>
-              For a pitch where trust is the entire product, the brand isn&rsquo;t decoration. It&rsquo;s
-              the first promise the business makes before it can keep any of the others.
-            </blockquote>
-          </div>
-          <div className={styles.section}>
-            <div className={styles.prose}>
-              <p>
-                The usual sequence is operations first and brand later. Get the vans moving, dress it up
-                once there&rsquo;s revenue. I argued for the opposite, and not because I like designing
-                things. The argument is specific to this sector.
-              </p>
-              <p>
-                A rider here has almost nothing to go on. No app history, no reviews, and no credit from a
-                specific and independent community. There&rsquo;s a van, a driver, and whatever the thing
-                looks like. For the length of that first ride, the visual system isn&rsquo;t sitting on top
-                of the trust. It&rsquo;s the whole supply.
-              </p>
-              <p>
-                So we went brand first while the operational side got worked out in parallel. A logo
-                system. A high-desert palette of canyon clay, desert turquoise and sun gold, picked to
-                carry place and warmth without ever sounding casual about a serious thing. A typographic
-                scale. A named set of real-world applications, specified but not yet produced: vehicle,
-                card, uniform, badge, social. And the line the whole brand rests on,{" "}
-                <em className={styles.proseAccent}>
-                  <strong>safe passage, every mile.</strong>
-                </em>
-              </p>
-              <p>
-                One bar governed all of it. Person-first, never stigmatizing. Warm, never flippant.
-                Trustworthy at a glance, because a glance is the entire budget.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 5 · The interface — strategy documents lead. Identity is subordinate and late. */}
-        <section>
-          <div className={styles.sectionFlush}>
-            <p className={styles.eyebrow}>The interface</p>
-            <p className={styles.proseSingle}>
-              The deliverable people expect from a branding engagement is a logo file. The deliverable
-              that actually mattered here was a decision packet: a validation memo, a lender-ready
-              business plan, a business model canvas, and a sequenced roadmap with stop-work gates in it.
-              The brand came after, and it came out of those documents rather than the other way around.
-            </p>
-
-            {/* Module A — four findings, diligence memo exhibit */}
-            <figure className={styles.figureNarrow}>
-              <ExhibitFrame exhibit={fourFindings} />
-              <figcaption className={styles.figCaption}>{fourFindings.label}</figcaption>
-            </figure>
-
-            <div className={`${styles.prose} ${styles.proseAfterFigure}`}>
-              <p>
-                The regulatory environment was the big one. Between 2019 and 2023, bad actors defrauded
-                Arizona&rsquo;s Medicaid agency of roughly $2.8 billion by billing for fake addiction
-                treatment, and the scheme ran on transporting Native people from reservations to
-                Phoenix-area facilities. AHCCCS suspended more than 300 providers and froze new NEMT
-                enrollment until December 2024. This business is the same shape as the fraud. Same route,
-                same population, same billing codes.
-              </p>
-              <p>
-                The market claim was overstated. The original framing said no reliable solution existed on
-                this corridor. Four providers already serve it, including the Nation&rsquo;s own program.
-                Lenders check that.
-              </p>
-              <p>
-                And the unit economics had a hole in them. Medicaid pays for loaded miles only, which means
-                a member has to be in the vehicle. A one-way Phoenix run is around 250 loaded miles and
-                roughly $385 in revenue. The empty drive home pays nothing. The whole business turns on
-                backhaul, so the financial model carries an explicit loaded-leg ratio with a sensitivity
-                table. At the conservative floor with no backhaul, per-vehicle margin goes negative. That
-                scenario is printed in the plan instead of buried, because a lender who finds it themselves
-                stops trusting the rest of the numbers.
-              </p>
-            </div>
-          </div>
-
-          {/* Module B — funding restructure, typeset as a before/after comparison */}
-          <div className={styles.sectionFlush}>
-            <figure className={styles.figureWide}>
-              <ExhibitFrame exhibit={sourcesAndUses} />
-            </figure>
-          </div>
-
-          <div className={styles.sectionFlush}>
-            <h3 className={styles.subhead}>Then the model changed</h3>
-            <div className={styles.prose}>
-              <p>
-                At a founder meeting on June 20 the plan shifted. Instead of running the long
-                reservation-to-Phoenix corridor, the company would anchor on one partnered treatment
-                network as its primary client and layer Medicaid and private trips on top of that
-                contracted base. The canvas I wrote two days later documents the new model, and every line
-                in it is tagged FACT, ASSUMPTION, or VERIFY, with a ranked verification queue at the end
-                listing which unknown moves the model most. The billing path sits at number one, because
-                that single answer reshapes the entire revenue section.
-              </p>
-              <p>
-                I&rsquo;d rather hand a founder a document that admits what it doesn&rsquo;t know yet than
-                one that reads as finished and isn&rsquo;t.
-              </p>
-            </div>
-          </div>
-
-          {/* Module C — verification queue excerpt */}
-          <div className={styles.sectionFlushTight}>
-            <figure className={styles.figureMid}>
-              <ExhibitFrame exhibit={verificationQueue} />
-            </figure>
-          </div>
-
-          {/* Where the brand fits — subordinate, late, half weight */}
-          <div className={styles.sectionFlush}>
-            <h3 className={styles.subhead}>Where the brand fits</h3>
-            <p className={styles.proseSingle}>
-              The brand guidelines exist to serve the pitch. That is stated on the cover of the file
-              itself. The palette, the type scale, and the two lockups make a company that doesn&rsquo;t
-              operate yet legible to people deciding whether to fund it, which is a narrow job and a real
-              one. Five application slots are named and one of them has been produced.
-            </p>
-
-            <div className={styles.peerGrid}>
-              <figure className={styles.peerFigure}>
-                <div className={styles.peerFrame}>
-                  <ExhibitFrame exhibit={logo} className={styles.logoImg} />
-                  <span className={styles.badgeAccent}>Retired name</span>
-                </div>
-                <figcaption className={styles.peerCaption}>
-                  <p className={styles.peerKicker}>01 — Logo</p>
-                  <p className={styles.peerBody}>
-                    Primary and reversed lockups, with clear-space and minimum-size rules.
-                  </p>
-                  <p className={`${styles.peerBody} ${styles.peerBodyMuted}`}>
-                    Shown as delivered, under the retired name. Redrawing it waits on a naming decision
-                    that belongs to the founder and to the community the name refers to.
-                  </p>
-                </figcaption>
-              </figure>
-
-              <figure className={styles.peerFigure}>
-                <div className={`${styles.peerFrame} ${styles.swatchFrame}`}>
-                  {swatches.map((s) => (
-                    <div key={s.role} className={styles.swatch} style={{ background: s.hex }}>
-                      <p className={styles.swatchRole} style={{ color: s.on }}>
-                        {s.role}
-                      </p>
-                      <p className={styles.swatchHex} style={{ color: s.on }}>
-                        {s.hex}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-                <figcaption className={styles.peerCaption}>
-                  <p className={styles.peerKicker}>02 — Color</p>
-                  <p className={styles.peerBody}>
-                    Six swatches with role labels, hex, RGB, usage notes, and a WCAG AA line.
-                  </p>
-                  <p className={`${styles.peerBody} ${styles.peerBodyMuted}`}>
-                    Color was specified as an operating system with rules, not chosen as a mood.
-                  </p>
-                </figcaption>
-              </figure>
-            </div>
-
-            {/* Module F — applications: one produced, four still reserved */}
-            <figure className={styles.applicationFigure}>
-              <div className={styles.applicationPanel}>
-                <span className={styles.badgeMuted}>Application</span>
-                <ExhibitFrame exhibit={applicationVan} />
-              </div>
-              <figcaption className={styles.peerCaption}>
-                <p className={styles.peerKicker}>03 — Applications</p>
-                <p className={styles.applicationBody}>
-                  Vehicle livery, rendered. The wrap keeps the mark small and the ramp visible — the van
-                  has to read as medical transport, not as a shuttle.
-                </p>
-                <p className={`${styles.applicationBody} ${styles.peerBodyMuted}`}>
-                  One of five named application slots. Business card, uniform, badge, and social are still
-                  empty placeholders in the file. This one carries the retired name too.
-                </p>
-              </figcaption>
-            </figure>
-          </div>
-
-          {/* Deck module — after the strategy work, at reduced weight */}
-          <div className={styles.sectionFlush}>
-            <div className={styles.deckHead}>
-              <h3 className={styles.subheadInline}>The pitch deck</h3>
-              <span className={styles.badgeMuted}>Deck · 7 slides</span>
-            </div>
-            <p className={styles.proseSingle}>
-              The documents are where the argument was made. The deck is where it was delivered. It
-              carries the retired wordmark on its cover, which is the naming decision made visible: the
-              most finished thing in the project is the thing that has to change.
-            </p>
-            <div className={styles.deckGrid}>
-              {slides.map((s) => (
-                <figure key={s.file} className={styles.slideFigure}>
-                  <img
-                    src={`${IMG_DIR}/${s.file}`}
-                    alt={s.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className={styles.slideImg}
-                  />
-                  <figcaption className={styles.figCaption}>{s.cap}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-
-          {/* Key design moments — full-bleed band 2 of 2 */}
-          <div className={styles.momentsBand}>
-            <div className={styles.momentsInner}>
-              <p className={styles.eyebrow}>Key design moments</p>
-              {moments.map((m) => (
-                <div key={m.num} className={styles.moment}>
-                  <p className={styles.momentNum}>{m.num}</p>
-                  <div>
-                    <h4 className={styles.momentTitle}>{m.title}</h4>
-                    <p className={styles.momentBody}>{m.body}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 6 · What became possible — live, unresolved. Body weight only. */}
-        <section className={styles.possible}>
-          <p className={styles.eyebrow}>What became possible</p>
-          <div className={`${styles.prose} ${styles.proseOffset}`}>
-            <p>The pitch landed. The deck went out and there are conversations continuing off the back of it.</p>
-            <p>
-              That&rsquo;s the honest ceiling of what I can claim right now. Nothing is signed, no money
-              has moved, and no vehicle has driven anywhere. Every figure in the plan is a projection built
-              to make an argument about the future, not a record of anything that happened. I&rsquo;m not
-              going to dress a live conversation up as a closed round.
-            </p>
-            <p>
-              What I can point at is why the room stayed. The plan a founder walks in with has its own
-              weakest scenario printed inside it, a market claim that survives a five-minute check, a
-              funding structure resting on sources the company is actually eligible for, and a compliance
-              architecture that answers the first question any regulator on this corridor is going to ask.
-              The brand made all of that look like a company instead of an idea. But the reason the numbers
-              held up under questioning is that they had already been taken apart once, by me, before
-              anyone else got the chance.
-            </p>
-            <p>
-              The four corrections were the deliverable. Three of them would have surfaced later
-              regardless, in a lender&rsquo;s diligence or an enrollment denial, which is a considerably
-              more expensive room to find out in.
-            </p>
-          </div>
-        </section>
-
-        {/* 7 · Reflection */}
-        <section className={styles.reflection}>
-          <div className={styles.reflectionInner}>
-            <p className={styles.eyebrow}>Reflection</p>
-            <div className={`${styles.prose} ${styles.proseOffset}`}>
-              <p>
-                I was hired to build a brand and spent most of the engagement writing documentation. That
-                turned out to be the job. You can&rsquo;t make something look trustworthy on top of a plan
-                that a lender will take apart in ten minutes, and the parts of this that will matter most
-                to the founder are the four corrections, not the color ramp.
-              </p>
-              <p>
-                It also showed me where design work ends. A brand can make a company legible before it
-                exists. It can&rsquo;t make it exist, and it can&rsquo;t fix a funding structure resting on
-                a grant the company isn&rsquo;t eligible for. Knowing which problem you&rsquo;re actually
-                looking at is most of the value.
-              </p>
-              <p>
-                The name is still open, and it&rsquo;s the right kind of open. The canvas already calls it
-                a placeholder. That decision belongs to the founder and to the community the name refers
-                to, not to the person who drew the wordmark.
-              </p>
-            </div>
-          </div>
-        </section>
+        <Band>
+          <Row>
+            <Col at={1} span={4}>
+              <h2 className={cx("text-display", kit.title, styles.tight)}>Funded</h2>
+            </Col>
+            <Col at={5} span={8}>
+              <Statement>The pitch worked. The business got its investments.</Statement>
+            </Col>
+          </Row>
+          <Row>
+            <Col at={1} span={4}>
+              <h3 className="text-subhead">Now called Wellgo</h3>
+              <Copy>The company has a new name, Wellgo, and a new look. This study will get another update to show it.</Copy>
+            </Col>
+            <Col at={5} span={4}>
+              <h3 className="text-subhead">The 2027 roadmap</h3>
+              <Copy>The goal for 2027 is revenue. The trips are paid through insurance, so profit comes later than the work.</Copy>
+            </Col>
+            <Col at={9} span={4}>
+              <h3 className="text-subhead">What I learned</h3>
+              <Intro>You can’t make something look trustworthy on top of a plan a lender will take apart in ten minutes.</Intro>
+            </Col>
+          </Row>
+        </Band>
       </article>
-
-      {/* Curated prev/next from the design, rather than the order-based default. */}
-      <CaseNav
-        prevHref="/work"
-        prevKicker="Back to index"
-        prevTitle="The full archive — nine problems"
-        nextHref="/work/vmc-aesthetics"
-        nextTitle="VMC Aesthetics — a clinic rebuilt around one system"
-      />
-    </div>
+      <NextCase title="Security assessment" href="/work/security-assessment-tool" count="03 of 9" />
+    </>
   );
 }

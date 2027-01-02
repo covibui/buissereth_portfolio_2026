@@ -1,16 +1,25 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { isDeckPath } from "@/lib/deck";
 import type { SiteConfig } from "@/lib/types";
 import styles from "./Footer.module.css";
 
-export default function Footer({ config }: { config: SiteConfig }) {
+/** `year` comes from the server, so the browser never disagrees with the built page. */
+export default function Footer({ config, year }: { config: SiteConfig; year: number }) {
   const { cta, links } = config.footer;
+  const pathname = usePathname();
+
+  // The slide pages close with a contact slide instead.
+  if (isDeckPath(pathname)) return null;
 
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.top}>
           <div>
-            <p className={`text-eyebrow ${styles.ctaLabel}`}>{cta.label}</p>
-            <h2 className={`text-serif-xl ${styles.ctaHeadline}`}>{cta.headline}</h2>
+            <p className={`text-label ${styles.ctaLabel}`}>{cta.label}</p>
+            <h2 className={`text-lead ${styles.ctaHeadline}`}>{cta.headline}</h2>
           </div>
           <a href={`mailto:${config.email}`} className={styles.email}>
             {config.email}
@@ -18,7 +27,7 @@ export default function Footer({ config }: { config: SiteConfig }) {
         </div>
         <div className={styles.bottom}>
           <span>
-            &copy; {new Date().getFullYear()} {config.name}
+            &copy; {year} {config.name}
           </span>
           <ul className={styles.links}>
             {links.map((link) => (

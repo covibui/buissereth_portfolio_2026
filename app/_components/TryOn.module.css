@@ -1,0 +1,122 @@
+.portrait {
+  overflow: visible;
+}
+
+.face {
+  position: absolute;
+  left: 26.5%;
+  top: 10%;
+  width: 56%;
+  height: 56%;
+}
+
+/* Color only, so the painting's light and shadow stay. */
+.tint {
+  position: absolute;
+  left: 30%;
+  top: 12%;
+  width: 46%;
+  height: 52%;
+  background: var(--shade);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mix-blend-mode: soft-light;
+  transition: opacity 0.3s ease, background-color 0.5s ease;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.shades {
+  display: grid;
+  grid-template-columns: repeat(2, 60px);
+  gap: 20px 24px;
+  border: 0;
+}
+
+.shades legend {
+  margin-bottom: var(--space-16);
+}
+
+.shades label {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--shade);
+  border: 1px solid var(--paper-40);
+  cursor: pointer;
+}
+
+.shades label:has(:checked) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.shades label:has(:focus-visible) {
+  outline: 2px solid var(--paper);
+  outline-offset: 4px;
+}
+
+.shades input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.compare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.compare button {
+  min-height: 44px;
+  padding: 0 var(--space-16);
+  border: 1px solid var(--paper);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.compare button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (min-width: 1101px) and (min-aspect-ratio: 1 / 1) and (max-height: 860px) {
+  .shades {
+    grid-template-columns: repeat(2, 44px);
+    gap: 14px 20px;
+  }
+
+  .shades label {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 1100px), (max-aspect-ratio: 1 / 1) {
+  .portrait {
+    aspect-ratio: 340 / 392;
+  }
+
+  .controls {
+    gap: var(--space-24);
+  }
+
+  .shades {
+    grid-template-columns: repeat(auto-fit, 44px);
+    justify-content: space-between;
+    row-gap: var(--space-16);
+  }
+
+  .shades label {
+    width: 44px;
+    height: 44px;
+  }
+}

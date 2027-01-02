@@ -1,80 +1,944 @@
-.featured {
-  max-width: var(--container);
-  margin: 0 auto;
-  /* --hero-gap scales the space between the hero and the first case with the
-     hero's clamped type, and keeps that gap identical across Home/Work/Personal. */
-  padding: var(--hero-gap) var(--gutter) var(--space-80);
+/* 01 Cover: painting, then the title, then the trees cut from the same painting. */
+.stage {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--slide-h) * 0.884);
+  overflow: hidden;
+  /* Fades as the page scrolls on. --p runs from 0 in place to 1 out of sight. */
+  opacity: calc(1 - var(--p, 0) * 1.25);
 }
 
-.featuredHeader {
+.canvas {
+  position: absolute;
+  /* Always wider and taller than the stage, whatever shape the window takes. What
+     doesn't fit is cropped 40% from the top, so the title stays on the sky. */
+  --stage-h: calc(var(--slide-h) * 0.884);
+  --wide: max(100vw, calc(var(--stage-h) * 1.68));
+  top: calc((var(--stage-h) - var(--wide) * 905 / 1440) * 0.4);
+  left: calc((100vw - var(--wide)) * 0.5);
+  width: var(--wide);
+  aspect-ratio: 1440 / 905;
+}
+
+.canvas img {
+  max-width: none;
+}
+
+.back,
+.front {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.back {
+  height: 100%;
+  translate: 0 calc(var(--p, 0) * 22vh);
+}
+
+.front {
+  bottom: 0;
+  translate: 0 calc(var(--p, 0) * -2vh);
+}
+
+.coverTitle {
+  position: absolute;
+  top: calc(272 / 905 * 100%);
+  right: calc(48 / 1440 * 100%);
+  --lead: 0.835;
+  color: rgb(32, 9, 4);
+  text-align: right;
+  translate: 0 calc(var(--p, 0) * 12vh);
+  opacity: calc(1 - var(--p, 0) * 1.8);
+}
+
+.coverTitle span:first-child {
+  margin-right: 0.38em;
+}
+
+.coverMeta {
+  position: absolute;
+  top: calc(112 / 1024 * 100%);
+  right: calc(48 / 1440 * 100%);
+  color: var(--ink);
+  text-align: right;
+}
+
+.coverMeta span {
+  display: block;
+}
+
+/* 02 Introduction */
+.statement {
+  text-wrap: pretty;
+}
+
+.boxed {
+  position: relative;
+  display: inline-block;
+}
+
+.boxGrow {
+  inset: 0 -0.08em -0.06em -0.12em;
+  transform-origin: top left;
+}
+
+:global(html[data-motion]) .intro[data-in] .boxGrow {
+  transition: scale 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s;
+}
+
+:global(html[data-motion]) .intro:not([data-in]) .boxGrow {
+  scale: 0;
+}
+
+.flower {
+  top: auto;
+  bottom: calc(56 / 1024 * 100%);
+  left: auto;
+  right: calc(-260 * var(--u));
+  overflow: clip;
+}
+
+/* The flowers grow up from the footer line. */
+:global(html[data-motion]) .intro[data-in] .flower img {
+  transition: translate 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s;
+}
+
+:global(html[data-motion]) .intro:not([data-in]) .flower img {
+  translate: 0 102%;
+}
+
+.roles {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-24);
-  border-bottom: 1px solid var(--hairline);
-  padding-bottom: var(--space-16);
+  gap: var(--space-96);
+}
+
+.roles dt {
   margin-bottom: var(--space-8);
 }
 
-.featuredLabel {
-  color: var(--muted);
-  letter-spacing: 0.22em;
+.line {
+  position: absolute;
+  left: calc(100% + 0.08em);
+  top: 0;
+  width: 1em;
+  height: 1em;
 }
 
-.featuredCta {
-  text-decoration: none;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 600;
+/* 03 Index. The line lands where the introduction's line leaves, at any window shape. */
+.index .indexLine {
+  left: calc(48 / 1440 * 100% + 512 * var(--u));
+  width: calc(42 * var(--u));
+}
+
+.numeral {
+  overflow: hidden;
+}
+
+.numeral > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--paper);
+}
+
+/* The painting comes up behind the number. */
+:global(html[data-motion] [data-stage][data-in]) .numeral img {
+  transition: clip-path 1.6s cubic-bezier(0.6, 0, 0.2, 1) 0.2s, scale 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+}
+
+:global(html[data-motion]) .numeral img {
+  clip-path: inset(0);
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) .numeral img {
+  clip-path: inset(100% 0 0);
+  scale: 1.15;
+}
+
+.dotEnd,
+.dotStart {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.dotEnd {
+  right: -8px;
+  bottom: -8px;
+}
+
+.dotStart {
+  left: -8px;
+  top: -8px;
+}
+
+/* 04 VMC */
+.vmcArt > div {
+  left: calc(var(--x) * var(--u));
+}
+
+.vmcArt .letters {
+  position: absolute;
+  top: calc(446 / 1024 * 100%);
+  left: calc(26 * var(--u));
+  color: var(--paper);
+  letter-spacing: -0.09em;
+}
+
+/* Three paintings slide up behind the letters at three speeds. The letters are
+   the color of the page, so the paintings are what reveals them. */
+.vmcArt > div {
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+.picked {
+  position: absolute;
+  inset: 0;
+}
+
+:global(html[data-motion]) .vmc .vmcArt img {
+  clip-path: inset(0);
+}
+
+:global(html[data-motion]) .vmc[data-in] .vmcArt img {
+  transition: clip-path var(--rise, 1.4s) cubic-bezier(0.3, 0.6, 0.2, 1) 0.2s, translate var(--rise, 1.4s) cubic-bezier(0.3, 0.6, 0.2, 1) 0.2s;
+}
+
+:global(html[data-motion]) .vmc:not([data-in]) .vmcArt img {
+  clip-path: inset(0 0 100%);
+  translate: 0 100%;
+}
+
+.vmcArt > div:nth-child(2) {
+  --rise: 2.4s;
+}
+
+.vmcArt > div:nth-child(3) {
+  --rise: 1.9s;
+}
+
+.made {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--space-16);
+  margin-top: var(--space-8);
+  list-style: none;
+}
+
+.outcomes {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.outcomes div {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-16);
+}
+
+.outcomes dt {
+  line-height: 1.3;
+}
+
+/* 05 Vitality: the branch comes in from the right, then the name writes itself. */
+.vitalityArt {
+  overflow: clip;
+}
+
+:global(html[data-motion]) .vitality[data-in] .branch {
+  transition: translate 2.2s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1.2s ease;
+}
+
+:global(html[data-motion]) .vitality:not([data-in]) .branch {
+  translate: 34% 0;
+  opacity: 0;
+}
+
+.vitalityTitle {
+  --wipe: 2.4s;
+}
+
+.vitalityTitle h2 {
+  line-height: 0.9;
+}
+
+/* Darkens the corner under the white text, which fell to 2.5:1 on the bare painting. */
+.vitalityShade {
+  position: absolute;
+  inset: 50% 0 0 45%;
+  background: radial-gradient(farthest-side at 75% 68%, rgba(28, 26, 23, 0.82) 45%, transparent);
+}
+
+.vitalityLine {
+  color: var(--paper);
+}
+
+.vitalityLine > a,
+.passageCopy > a,
+.copy > a {
+  margin-top: var(--space-24);
+}
+
+/* 06 Safe Passage */
+.panel {
+  background: var(--ink);
+}
+
+.ship {
+  color: var(--paper);
+}
+
+.pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
   color: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  border-bottom: 2px solid var(--ink);
-  padding-bottom: var(--space-4);
-  transition: color 0.15s ease, border-color 0.15s ease;
+  font-weight: 800;
 }
 
-.featuredCta:hover,
-.featuredCta:focus-visible {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+/* A pin drops, lands, and its finding opens. */
+:global(html[data-motion]) .passage[data-in] .pin {
+  transition: translate 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) var(--delay, 0ms), opacity 0.2s ease var(--delay, 0ms);
 }
 
-.archiveTeaser {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: var(--space-112) var(--gutter);
+:global(html[data-motion]) .passage:not([data-in]) .pin {
+  translate: 0 -90px;
+  opacity: 0;
+}
+
+.findings {
+  position: absolute;
+  left: calc(907 / 1440 * 100%);
+  top: calc(462 / 1024 * 100%);
+  width: calc(485 / 1440 * 100%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-24) var(--space-40);
+  color: var(--paper);
+  list-style: none;
+}
+
+.findings li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+}
+
+.findings p {
+  grid-column: 2;
+}
+
+/* 07 Statement */
+.hands {
+  opacity: 0.5;
+}
+
+.gap {
+  margin-top: 0.3em;
+}
+
+.hundred {
+  display: contents;
+}
+
+:global(html[data-motion]) .decisions[data-in] .focus {
+  transition: filter 2.4s ease var(--delay, 0ms), opacity 1.8s ease var(--delay, 0ms);
+}
+
+:global(html[data-motion]) .decisions:not([data-in]) .focus {
+  filter: blur(24px);
+  opacity: 0;
+}
+
+/* 08 Point of view: four petals, as in the logo. */
+.petals {
+  position: absolute;
+  right: calc(40 / 1440 * 100%);
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  grid-template-columns: repeat(2, calc(400 * var(--u)));
+  grid-auto-rows: calc(400 * var(--u));
+}
+
+.petal {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-32);
-  align-items: flex-end;
-  justify-content: space-between;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding: 0 calc(54 * var(--u));
 }
 
-.archiveHeadline {
-  max-width: 18ch;
-  text-wrap: balance;
+.outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.archiveCta {
-  flex: none;
-  text-decoration: none;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 600;
+.outline path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 1 1;
+}
+
+.petal p {
+  line-height: 1.4;
+}
+
+.petalArt {
+  position: relative;
+  margin: calc(8 * var(--u));
+}
+
+/* The fourth petal: a cursor drags the corner-radius handle in from the top right,
+   and the square picture rounds into a petal. */
+.morph {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50% 50% 0 50%;
+}
+
+.radius {
+  position: absolute;
+  top: 29%;
+  right: 29%;
+  width: 0;
+  height: 0;
+}
+
+.radius i {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 3px solid var(--accent);
+}
+
+.radiusCursor {
+  left: 2px;
+  top: 2px;
+}
+
+:global(html[data-motion]) .pov[data-in] .outline path {
+  transition: stroke-dashoffset 1s cubic-bezier(0.45, 0, 0.3, 1) var(--delay, 0ms);
+}
+
+:global(html[data-motion]) .pov:not([data-in]) .outline path {
+  stroke-dashoffset: 1;
+}
+
+:global(html[data-motion]) .pov[data-in] .petal > :not(svg) {
+  transition: opacity 0.7s ease calc(var(--delay, 0ms) + 500ms);
+}
+
+:global(html[data-motion]) .pov:not([data-in]) .petal > :not(svg) {
+  opacity: 0;
+}
+
+:global(html[data-motion]) .pov[data-in] .petalArt {
+  transition: opacity 0.7s ease 2.9s;
+}
+
+:global(html[data-motion]) .pov:not([data-in]) .petalArt {
+  opacity: 0;
+}
+
+:global(html[data-motion]) .pov[data-in] .morph {
+  transition: border-radius 1.6s cubic-bezier(0.5, 0, 0.2, 1) 3.8s;
+}
+
+:global(html[data-motion]) .pov[data-in] .radius {
+  transition: top 1.6s cubic-bezier(0.5, 0, 0.2, 1) 3.8s, right 1.6s cubic-bezier(0.5, 0, 0.2, 1) 3.8s;
+}
+
+:global(html[data-motion]) .pov:not([data-in]) .morph {
+  border-radius: 0;
+}
+
+:global(html[data-motion]) .pov:not([data-in]) .radius {
+  top: 5%;
+  right: 5%;
+}
+
+/* 10 to 12: two cases to a slide */
+.anchor {
+  position: absolute;
+  top: 0;
+}
+
+.heat {
+  position: absolute;
+  left: 41.4%;
+  top: 8.7%;
+  width: 56%;
+  height: 78%;
+  display: grid;
+  grid-template: repeat(5, 1fr) / repeat(5, 1fr);
+  gap: 4px;
+}
+
+.heat i {
+  background: rgba(28, 26, 23, 0.72);
+}
+
+.heat i[data-level="1"] {
+  background: rgba(234, 88, 12, 0.6);
+}
+
+.heat i[data-level="2"] {
+  background: var(--accent);
+}
+
+.worst {
+  position: absolute;
+  left: 63.2%;
+  top: 39.2%;
+  width: 23.6%;
+  height: 16.6%;
+}
+
+.routes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.routes path {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.documented {
+  stroke: var(--ink);
+  stroke-dasharray: 8 7;
+}
+
+.actual {
+  stroke: var(--accent);
+  stroke-dasharray: 1;
+}
+
+.routes .pen {
+  stroke: #fff;
+  stroke-width: 8;
+  stroke-dasharray: 1 1;
+}
+
+/* The documented route goes straight there. The real one takes its time. */
+:global(html[data-motion] [data-stage][data-in]) .pen {
+  transition: stroke-dashoffset 0.9s linear 0.4s;
+}
+
+:global(html[data-motion] [data-stage][data-in]) .actual {
+  transition: stroke-dashoffset 3s ease-in-out 1.4s;
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) :is(.pen, .actual) {
+  stroke-dashoffset: 1;
+}
+
+.stop {
+  fill: var(--paper);
+  stroke: var(--accent);
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tag {
+  position: absolute;
+  padding: 2px var(--space-8);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tagAccent {
+  background: var(--accent);
   color: var(--ink);
-  border-bottom: 2px solid var(--ink);
-  padding-bottom: var(--space-4);
-  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.archiveCta:hover,
-.archiveCta:focus-visible {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+.threads ul {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+}
+
+.threads li {
+  position: absolute;
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  background: var(--paper);
+}
+
+/* A pin drops in, then its thread opens out of it. */
+:global(html[data-motion]) .threads li {
+  clip-path: inset(0);
+}
+
+:global(html[data-motion] [data-stage][data-in]) .threads li {
+  transition: translate 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) var(--delay, 0ms), opacity 0.2s ease var(--delay, 0ms),
+    clip-path 0.7s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--delay, 0ms) + 600ms);
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) .threads li {
+  translate: 0 -60px;
+  opacity: 0;
+  clip-path: inset(0 calc(100% - 60px) calc(100% - 60px) 0 round 30px);
+}
+
+.threads li:nth-child(1) {
+  left: 4.5%;
+  top: 6%;
+  width: 45%;
+}
+
+.threads li:nth-child(2) {
+  right: 4%;
+  top: 34%;
+  width: 40%;
+}
+
+.threads li:nth-child(3) {
+  left: 16%;
+  bottom: 7%;
+  width: 44%;
+}
+
+.comment {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: var(--space-8);
+}
+
+.comment strong {
+  display: block;
+  font-weight: 800;
+}
+
+.initials {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.home {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.rule {
+  height: 1px;
+  background: var(--ink);
+}
+
+.flow {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  list-style: none;
+  text-align: center;
+  background: linear-gradient(var(--ink), var(--ink)) top / 1px 100% no-repeat;
+}
+
+/* The line reaches down and each step lands on it. */
+:global(html[data-motion] [data-stage][data-in]) .flow {
+  transition: background-size 3s linear 0.5s;
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) .flow {
+  background-size: 1px 0;
+}
+
+.flow span {
+  display: inline-block;
+  padding: 2px var(--space-16);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.flow li:last-child span {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 1100px), (max-aspect-ratio: 1 / 1) {
+  .line {
+    display: none;
+  }
+
+  .stage {
+    height: 100%;
+  }
+
+  .canvas {
+    --stage-h: 100svh;
+    /* Keeps the mountain in frame. */
+    left: calc((100vw - var(--wide)) * 0.21);
+  }
+
+  .coverTitle {
+    top: max(150px, 21svh);
+    z-index: 1;
+    right: auto;
+    left: 24px;
+    text-align: left;
+    font-size: min(calc(var(--fm) * min(100vw / 390, 1.5px)), 17svh);
+  }
+
+  .coverTitle span:first-child {
+    margin-right: 0;
+  }
+
+  .coverMeta {
+    top: 88px;
+    right: 24px;
+  }
+
+  .intro {
+    justify-content: flex-start;
+    padding-bottom: 46svh;
+  }
+
+  .flower {
+    position: absolute;
+    right: -30%;
+    bottom: 0;
+    width: 120%;
+  }
+
+  .flower img {
+    height: 42svh;
+    object-position: left bottom;
+  }
+
+  .roles {
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .numeral {
+    height: 34svh;
+  }
+
+  .index {
+    padding-top: 0;
+  }
+
+  .index .numeral {
+    height: 40svh;
+  }
+
+  .vmcArt {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr 1fr;
+    align-items: end;
+    margin-inline: calc(-1 * var(--gutter));
+    height: 44svh;
+  }
+
+  .vmcArt > div {
+    left: auto;
+  }
+
+  .vmcArt > div:nth-child(1) {
+    height: 58%;
+  }
+
+  .vmcArt > div:nth-child(2) {
+    height: 92%;
+  }
+
+  .vmcArt > div:nth-child(3) {
+    height: 52%;
+  }
+
+  .vmcArt .letters {
+    top: auto;
+    bottom: 12px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .vitality {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+
+  .vitalityArt {
+    height: max(52svh, 320px);
+    flex: none;
+  }
+
+  .vitalityTitle {
+    position: absolute;
+    top: min(26svh + 24px, max(52svh, 320px) - 200px);
+    left: var(--gutter);
+  }
+
+  .vitalityShade {
+    display: none;
+  }
+
+  .vitalityLine {
+    color: var(--ink);
+  }
+
+  .panel {
+    display: none;
+  }
+
+  .route {
+    margin: var(--space-40) calc(-1 * var(--gutter)) calc(-1 * var(--space-64));
+    padding: 0 var(--gutter) var(--space-80);
+    background: var(--ink);
+  }
+
+  .ship {
+    aspect-ratio: 5 / 4;
+  }
+
+  .findings {
+    position: static;
+    width: auto;
+    grid-template-columns: 1fr;
+    margin-top: var(--space-32);
+  }
+
+  .hands {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+  }
+
+  .hands img {
+    height: 100%;
+  }
+
+  .petals {
+    position: static;
+    translate: none;
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    gap: var(--space-24);
+  }
+
+  .outline {
+    display: none;
+  }
+
+  .petal {
+    min-height: 200px;
+    padding: var(--space-24) var(--space-40);
+    border: 1px solid var(--ink);
+  }
+
+  .petal:nth-child(1) {
+    border-radius: 0 100px 100px 100px;
+  }
+
+  .petal:nth-child(2) {
+    border-radius: 100px 0 100px 100px;
+  }
+
+  .petal:nth-child(3) {
+    border-radius: 100px 100px 100px 0;
+  }
+
+  .petalArt {
+    width: 70%;
+    aspect-ratio: 1;
+    justify-self: center;
+    margin: var(--space-8);
+  }
+
+  .pair > div {
+    justify-content: flex-start;
+  }
+
+  /* Art that opens a screen starts right under the header. */
+  .pair .numeral,
+  .pair .threads {
+    margin-top: calc(-1 * var(--space-24));
+  }
+
+  .risk {
+    aspect-ratio: 546 / 392;
+  }
+
+  .map {
+    aspect-ratio: 720 / 452;
+  }
+
+  .threads ul {
+    position: relative;
+    display: grid;
+    gap: var(--space-8);
+    padding: var(--space-24);
+  }
+
+  .threads > img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .threads li:nth-child(n) {
+    position: static;
+    width: auto;
+  }
+
+  .flow {
+    gap: var(--space-16);
+  }
+}
+
+/* Stacked but wide: the trees stand on the left, so the title keeps to the right. */
+@media (max-width: 1100px) and (min-aspect-ratio: 1 / 1) {
+  .coverTitle {
+    top: max(128px, 24svh);
+    left: auto;
+    right: var(--gutter);
+    text-align: right;
+  }
+}
+
+/* A phone on its side: the label line gives the title its room. */
+@media (max-width: 1100px) and (max-height: 500px) {
+  .canvas {
+    top: 0;
+  }
+
+  .coverTitle {
+    top: 76px;
+    font-size: 15svh;
+  }
+
+  .coverMeta {
+    display: none;
+  }
 }

@@ -1,11 +1,8 @@
 ---
-title: "The Stardew Profit Calculator"
+title: "Stardew profit planner"
 slug: "stardew-calculator"
 order: 4
 category: "Tools"
 tags: ["Product", "Data"]
-image: "/images/personal/stardew-calculator/national-gallery-of-art-sMRvotSDoew-unsplash.jpg"
-imageLabel: "Stardew Calculator"
+summary: "A spreadsheet, then a class project at Drexel, that answers which crop in Stardew Valley is worth the days it takes."
 ---
-
-A planting tool that answers the only question that matters before the season ends: given the days left, what crop is actually worth the soil? A spreadsheet, rebuilt as an app.

@@ -1,0 +1,227 @@
+.opening {
+  margin-top: var(--space-64);
+  align-items: end;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+
+.counts dd {
+  font-size: clamp(48px, 7.6vw, 110px);
+  line-height: 1;
+}
+
+.head {
+  margin-bottom: var(--space-48);
+}
+
+.art {
+  height: clamp(300px, 50vw, 720px);
+}
+
+.review,
+.verdict {
+  margin-top: var(--space-64);
+}
+
+.verdict {
+  align-items: center;
+}
+
+.plate {
+  width: 100%;
+  height: auto;
+}
+
+/* The example: two inputs, a block of machines, one output, joined by belts. */
+
+.flow {
+  --belt: 8px solid var(--accent);
+  display: grid;
+  grid-template-columns: 4fr 6fr 4fr;
+  align-items: center;
+}
+
+.inputs {
+  display: grid;
+  gap: var(--space-48);
+}
+
+.amount {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
+}
+
+.amount::after {
+  content: "";
+  grid-row: 1;
+  grid-column: 2;
+  border-top: var(--belt);
+}
+
+.amount > :last-child {
+  grid-column: 1 / -1;
+}
+
+.figure {
+  font-size: clamp(56px, 6.6vw, 96px);
+  line-height: 0.9;
+}
+
+.output {
+  grid-template-columns: minmax(0, 1fr) max-content;
+}
+
+.output::after {
+  grid-column: 1;
+}
+
+.output > * {
+  grid-column: 2;
+}
+
+.output > :last-child {
+  grid-column: 2;
+}
+
+.machines {
+  display: grid;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.machines > div {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-8);
+}
+
+.machines i {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--paper-72);
+  font-style: normal;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-32) var(--space-24);
+  margin-top: var(--space-64);
+  list-style: none;
+}
+
+.steps h3 {
+  margin-bottom: var(--space-8);
+}
+
+/* The eleven-part factory: three ores on the left, what they become on the right. */
+
+.chain {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: var(--space-48) var(--space-64);
+  margin-top: var(--space-64);
+}
+
+.rates {
+  display: grid;
+  column-gap: var(--space-48);
+  margin-top: var(--space-8);
+  list-style: none;
+}
+
+.out .rates {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rates li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-8);
+  background: linear-gradient(var(--ink), var(--ink)) left bottom / calc(var(--share) * 100%) 4px no-repeat;
+}
+
+.out .rates li {
+  background-image: linear-gradient(var(--accent), var(--accent));
+}
+
+.rate {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.problems {
+  columns: 2;
+  column-gap: var(--space-64);
+  list-style: none;
+}
+
+.problems li {
+  break-inside: avoid;
+  padding-bottom: var(--space-40);
+}
+
+.problems p {
+  max-width: 52ch;
+}
+
+@media (max-width: 900px) {
+  .chain,
+  .out .rates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .problems {
+    columns: 1;
+  }
+
+  /* Two sentences, so they keep their own lines. */
+  .header h1 {
+    font-size: clamp(40px, 11.8vw, 72px);
+  }
+
+  .header h1 > span {
+    display: block;
+  }
+
+  .counts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-32);
+  }
+
+  .inputs {
+    gap: var(--space-24);
+  }
+
+  .amount::after {
+    display: none;
+  }
+
+  .output {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .output > :nth-child(n) {
+    grid-column: 1;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

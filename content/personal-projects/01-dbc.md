@@ -1,13 +1,8 @@
 ---
-title: "Immortalizing the Family Cookbook"
+title: "The DelBuiCo Cookbook"
 slug: "del-buico-cookbook"
 order: 1
-category: "Cooking"
-tags: ["Web", "Branding", "Live"]
-image: "/images/personal/del-buico-cookbook/the-metropolitan-museum-of-art-gqiepFM5MRE-unsplash.jpg"
-imageLabel: "Del Buico Cookbook"
-liveUrl: ""
-caseHref: "/personal/del-buico-cookbook"
+category: "App"
+tags: ["Web", "Content model"]
+summary: "One place for the food my family actually cooks, rebuilt around the form that takes a recipe in."
 ---
-
-Forty-seven family recipes pulled out of a shoebox of index cards and into one site built to be cooked from, not just admired — so the food outlives the handwriting.

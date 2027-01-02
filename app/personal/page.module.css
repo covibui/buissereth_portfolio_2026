@@ -1,8 +1,495 @@
-.projects {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: var(--hero-gap) var(--gutter) var(--space-112);
+.boxed {
+  position: relative;
+  display: inline-block;
+}
+
+/* Cover: the painting lags behind the type and is the last to fade. */
+.coverArt {
+  overflow: clip;
+}
+
+.coverArt img {
+  translate: 0 calc(var(--p, 0) * 18vh);
+  opacity: calc(1 - max(var(--p, 0) - 0.35, 0) * 1.5);
+}
+
+.coverTitle {
+  opacity: calc(1 - var(--p, 0) * 1.8);
+}
+
+.titleBox {
+  inset: -0.02em -0.1em 0.02em -0.1em;
+  transform-origin: top left;
+}
+
+.titleCursor {
+  left: calc(100% + 0.16em);
+  top: calc(100% + 0.06em);
+}
+
+/* The cursor pulls the box open, then lets go of the corner. */
+:global(html[data-motion]) .cover[data-in] .titleBox {
+  transition: clip-path 1.2s cubic-bezier(0.5, 0, 0.2, 1) 0.6s;
+}
+
+:global(html[data-motion]) .titleBox {
+  clip-path: inset(-10px);
+}
+
+:global(html[data-motion]) .cover:not([data-in]) .titleBox {
+  clip-path: inset(-10px calc(100% + 10px) calc(100% + 10px) -10px);
+}
+
+:global(html[data-motion]) .cover[data-in] .titleCursor {
+  transition: left 1.2s cubic-bezier(0.5, 0, 0.2, 1) 0.6s, top 1.2s cubic-bezier(0.5, 0, 0.2, 1) 0.6s;
+}
+
+:global(html[data-motion]) .cover:not([data-in]) .titleCursor {
+  left: -0.1em;
+  top: -0.05em;
+}
+
+/* Seven loose cutouts on one thread */
+.toys {
+  list-style: none;
+}
+
+.toy {
+  position: absolute;
+  left: calc(var(--x) / 1440 * 100%);
+  top: calc(var(--y) / 1024 * 100%);
+  width: max(calc(var(--w) * var(--u)), 230px);
+}
+
+.toy a {
+  display: block;
+  text-decoration: none;
+  transition: opacity 0.3s ease, translate 0.3s ease;
+}
+
+/* Hover lifts one cutout and quiets the rest. */
+@media (hover: hover) {
+  .toys:has(a:hover) a:not(:hover) {
+    opacity: 0.35;
+  }
+
+  .toy a:hover {
+    translate: 0 -8px;
+  }
+}
+
+.toy a > span {
+  display: block;
+}
+
+.toyArt {
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.round .toyArt {
+  border-radius: 50%;
+}
+
+.toy .toyName {
+  line-height: 1.35;
+}
+
+.toy img {
+  transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.toy a:hover img,
+.toy a:focus-visible img {
+  scale: 1.05;
+}
+
+.splitArt {
+  overflow: clip;
+}
+
+.copy > * + * {
+  margin-top: var(--space-16);
+}
+
+.quote > p {
+  margin-top: var(--space-16);
+}
+
+/* The recipe page slides up over the painting. */
+:global(html[data-motion]) .split[data-in] .recipe {
+  transition: translate 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s, opacity 0.5s ease 0.3s;
+}
+
+:global(html[data-motion]) .split:not([data-in]) .recipe {
+  translate: 0 60vh;
+  opacity: 0;
+}
+
+/* Pan de Jamón: the painting fades up into the ink behind the title. */
+:global(html[data-motion]) .pan[data-in] .panArt img {
+  transition: opacity 2.2s ease 0.2s;
+}
+
+:global(html[data-motion]) .pan:not([data-in]) .panArt img {
+  opacity: 0;
+}
+
+/* The box snaps onto the loaf, then its label owns up. */
+:global(html[data-motion]) .pan[data-in] .loaf {
+  transition: scale 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 2.2s, opacity 0.2s ease 2.2s;
+}
+
+:global(html[data-motion]) .pan:not([data-in]) .loaf {
+  scale: 1.5;
+  opacity: 0;
+}
+
+:global(html[data-motion] [data-stage][data-in]) :is(.loaf, .rotated) b {
+  transition: opacity 0.5s ease 3s;
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) :is(.loaf, .rotated) b {
+  opacity: 0;
+}
+
+.panArt img {
+  mask-image: linear-gradient(transparent, #000 45%);
+}
+
+.loaf {
+  position: absolute;
+  left: 36.6%;
+  top: 24%;
+  width: 28%;
+  height: 38%;
+}
+
+/* Stardew: 28 days, seven to a row */
+.days {
+  position: absolute;
+  left: 7.6%;
+  right: 4%;
+  top: 40%;
+  bottom: 12%;
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(7, 1fr);
+  border: 1px solid var(--ink);
+}
+
+.days > span {
+  position: relative;
+  padding: 0 var(--space-8);
+  outline: 0.5px solid var(--ink);
+  background: rgba(244, 241, 234, 0.35);
+}
+
+.days > span:last-child {
+  background: var(--accent);
+}
+
+/* The grid is empty until each day passes. The last one is the harvest. */
+:global(html[data-motion]) .split[data-in] .days > span {
+  transition: background-color 0.35s ease var(--delay, 0ms), color 0.2s ease var(--delay, 0ms);
+}
+
+:global(html[data-motion]) .split:not([data-in]) .days > span {
+  background-color: transparent;
+  color: transparent;
+}
+
+.days b {
+  display: block;
+  letter-spacing: 0.06em;
+}
+
+.figure {
+  margin: var(--space-8) 0 var(--space-24);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: var(--space-24) var(--space-48);
+}
+
+.facts div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+/* Satisfactory: four stops on one line */
+.nodes {
+  list-style: none;
+}
+
+.nodes li {
+  position: absolute;
+  left: calc(var(--x) / 1440 * 100%);
+  top: calc(var(--y) / 1024 * 100%);
   display: flex;
   flex-direction: column;
-  gap: var(--section-gap);
+  padding: var(--space-8) var(--space-16);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.nodes li > span:last-child {
+  line-height: 1.4;
+}
+
+/* Typed like a company notice. */
+:global(html[data-motion]) .split[data-in] .typed {
+  transition: opacity 0.01s linear var(--delay, 0ms);
+}
+
+:global(html[data-motion]) .split:not([data-in]) .typed {
+  opacity: 0;
+}
+
+.nodes li:first-child {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.disc img {
+  border-radius: 50%;
+}
+
+.rounds {
+  display: flex;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.rounds i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.rounds i:last-child {
+  background: transparent;
+  border: 2px solid var(--accent);
+}
+
+.rotated {
+  position: absolute;
+  left: 54.4%;
+  top: 46%;
+  width: 24.5%;
+  height: 20%;
+}
+
+.rotatedCursor {
+  left: calc(100% + 2px);
+  top: calc(100% + 2px);
+}
+
+/* The collage lands slightly off, then settles. The box picks the square and asks. */
+:global(html[data-motion] [data-stage][data-in]) .collage {
+  transition: translate 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s, rotate 1.3s cubic-bezier(0.3, 1.5, 0.5, 1) 0.2s, scale 1.3s ease 0.2s;
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) .collage {
+  translate: 30% 4%;
+  rotate: 5deg;
+  scale: 1.12;
+}
+
+:global(html[data-motion] [data-stage][data-in]) .rotated {
+  transition: scale 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 1.9s, opacity 0.2s ease 1.9s;
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) .rotated {
+  scale: 1.5;
+  opacity: 0;
+}
+
+/* Steps light in order. */
+:global(html[data-motion] [data-stage][data-in]) .steps li {
+  transition: opacity 0.5s ease var(--delay, 0ms);
+}
+
+:global(html[data-motion] [data-stage][data-in]) .steps li > span {
+  transition: background-color 0.5s ease var(--delay, 0ms), scale 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--delay, 0ms);
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) .steps li {
+  opacity: 0.3;
+}
+
+:global(html[data-motion] [data-stage]:not([data-in])) .steps li > span {
+  background-color: transparent;
+  scale: 0.7;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-16);
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 56px 100px 1fr;
+  align-items: center;
+}
+
+.steps li > span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.steps h3 {
+  font-size: inherit;
+}
+
+@media (max-width: 1100px), (max-aspect-ratio: 1 / 1) {
+  .cover {
+    justify-content: flex-end;
+  }
+
+  .coverArt {
+    position: absolute;
+    inset: 56px 0 32svh;
+    margin: 0;
+  }
+
+  .coverTitle {
+    margin-bottom: auto;
+  }
+
+  .toys {
+    position: relative;
+    display: grid;
+    gap: var(--space-24);
+    padding-left: var(--space-24);
+    border-left: 1.5px solid var(--accent);
+  }
+
+  .toy {
+    position: static;
+    width: auto;
+  }
+
+  .toy a {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: var(--space-16);
+    align-content: center;
+  }
+
+  .toyArt {
+    grid-row: 1 / 3;
+    width: 96px;
+    height: 72px;
+    margin: 0;
+  }
+
+  .round .toyArt {
+    width: 80px;
+    height: 80px;
+  }
+
+  .toy a > span:nth-child(2) {
+    align-self: end;
+  }
+
+  .split,
+  .phoenix {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+
+  .splitArt {
+    height: 46svh;
+    flex: none;
+  }
+
+  .recipe {
+    margin-top: -20svh;
+  }
+
+  .panArt {
+    order: 5;
+    height: 46svh;
+    margin-bottom: calc(-1 * var(--space-64));
+  }
+
+  .pan {
+    justify-content: space-between;
+  }
+
+  .slider {
+    height: 52svh;
+    flex: none;
+  }
+
+  .phoenixCopy {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  .days {
+    left: 6%;
+    right: 6%;
+    top: 24%;
+    bottom: 6%;
+  }
+
+  .days > span {
+    padding: 0 4px;
+  }
+
+  .facts {
+    gap: var(--space-16) var(--space-24);
+  }
+
+  .nodes {
+    display: grid;
+    gap: var(--space-8);
+    margin-top: -30svh;
+  }
+
+  .nodes li {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: fit-content;
+  }
+
+  .nodes li:nth-child(even) {
+    justify-self: end;
+  }
+
+  .disc {
+    width: 70vw;
+    align-self: center;
+  }
+
+  .disc img {
+    aspect-ratio: 1;
+  }
+
+  .steps li {
+    grid-template-columns: 48px 84px 1fr;
+    align-items: start;
+  }
+}
+
+/* The link under a slide's copy. */
+.read {
+  margin-top: var(--space-16);
 }

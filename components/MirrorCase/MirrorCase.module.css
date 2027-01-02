@@ -1,0 +1,50 @@
+.opening {
+  position: relative;
+}
+
+.lede {
+  max-width: 46ch;
+  margin-top: var(--space-48);
+}
+
+.disc {
+  width: min(560px, 100%);
+  aspect-ratio: 1;
+  margin: calc(-1 * var(--space-96)) 0 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.beside {
+  align-self: center;
+}
+
+.beside h3 {
+  margin-bottom: var(--space-8);
+}
+
+.screen {
+  border: 1px solid var(--hairline);
+}
+
+.count {
+  font-size: clamp(72px, 10vw, 144px);
+  line-height: 1;
+  margin-top: var(--space-16);
+}
+
+.after {
+  max-width: 56ch;
+  margin-top: var(--space-32);
+}
+
+.quote {
+  font-size: clamp(40px, 5.8vw, 84px);
+  max-width: 16em;
+}
+
+@media (max-width: 900px) {
+  .disc {
+    margin-top: var(--space-48);
+  }
+}
