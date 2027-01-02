@@ -135,7 +135,8 @@ Supporting neutrals, which are not extra colors: `--ink: #1c1a17`, `--muted: #6b
 |---|---|---|
 | ArrowLink | `@/components/ArrowLink` | `children`, `href?` (omit inside a parent link), `direction?: "forward" \| "back"`, `className?` |
 | Figure | `@/components/Figure` | `caption?`, `src?` and `alt?`, or `children`, `className?` |
-| CaseDiagram | `@/components/CaseDiagram` | `slug`, `decorative?`; also exports `hasDiagram(slug)` and `diagramCaption(slug)` |
+| Tiles | `@/components/CorporateCase/Tiles` | `Bento`, `Tile` (`label`, `tone`, `cols`, `rows`, `wide`), `Say`, `Screens` (`caption`, `screens`) |
+| Exhibits | `@/components/CorporateCase/Exhibits` | the drawn figures of cases 04 to 09 |
 | Button | `@/components/Button` | `children`, `href` or `onClick`, `variant?: "solid" \| "outline"`, `ariaLabel?`, `className?` |
 | Toast | `@/components/Toast` | `message: { text, duration? } \| null`, `onDismiss`, `className?` (the parent positions it) |
 | CopyEmailButton | `@/components/CopyEmailButton` | `email`, `children`, `ariaLabel?`, `className?`, `toastClassName?` |
@@ -193,7 +194,7 @@ Each case is a component named `...Case` that takes no props, with its copy writ
 - Every figure proves a claim in the text beside it. If it proves nothing, cut it.
 - Every figure has an Archivo caption that states the finding: "One project in sixteen is red," not "Dashboard screenshot."
 - **Diagrams** use paper, ink, muted and hairline, with accent on one element. Lines are 1px or 2px. Labels are Archivo, 12px or larger as displayed.
-- Diagrams for cases without publishable screens live in `components/CaseDiagram`, keyed by slug. Set `cover` on a case to replace its diagram with real art.
+- The drawn figures of cases 04 to 09 live in `components/CorporateCase/Exhibits`. Real screens go through `Screens`.
 - Build diagrams as inline SVG or components, so text stays sharp and readable by screen readers. Do not bake text into a PNG.
 - **Real data only.** Never invent a metric, a user quote or a chart value. A diagram of a process or structure needs no numbers. Mark illustrative values "Illustrative."
 - **NDA:** EPAM clients are never named, and no client logo or identifiable screen appears. Phoenix home: no homeowner name, occupation or address.
@@ -260,7 +261,7 @@ The source is the Figma page "Case studies". All sixteen pages are built from `@
 **Three kinds**
 
 - **01 to 03, featured:** editorial. Large jumps in scale, pictures that bleed, uneven columns. Each has its own module.
-- **04 to 09, EPAM:** one quiet grid, in the same order every time. Only the content changes. Client names and screens stay out.
+- **04 to 09, EPAM:** one quiet grid, in the same order every time. Opening, lead figure, problem, approach, tiles, decisions, screens, outcome, what I learned.
 - **Personal:** each page takes its shape from its subject, such as a calendar, a menu or a belt line.
 
 **Grid and spacing:** 12 columns with a 24 gap, and the page gutter on both sides. `Col at` and `span` place a block. At 900px and below every block takes the full width. Bands have 96 above and below on desktop and 64 on a phone (`--case-gap`).
@@ -283,4 +284,8 @@ Single numerals, formulas and titles cut from a painting are artwork and sit out
 
 **Wide screens on a phone** scroll sideways inside their own box, which takes keyboard focus. Tables stack, and each cell names its column.
 
-**Privacy:** no staff, client, founder or family names beyond what is published. Prototype data is made up and the page says so. Phoenix never shows an address, a lot, a name or a photo of the real house. The VMC email templates are not ours to show.
+**Tiles:** flat blocks on the 12-column grid, 24 apart, in sand, tan, ink or ruled paper. Every tile states a fact or shows a real screen. At 900 and below the grid has two columns; on a phone, one. Charts and flows turn to read down the page instead of shrinking.
+
+**Screens:** cases 04 to 09 show real screens as flattened exports with the client's name, product names and testers' names and faces covered. Never commit an uncovered original. On a phone a desktop screen keeps a readable width and scrolls in its own box, or shows only the part that matters (`focus`).
+
+**Privacy:** no client names in cases 04 to 09, and no staff, client, founder or family names beyond what is published. Prototype data is made up and the page says so. Phoenix never shows an address, a lot, a name or a photo of the real house. The VMC email templates are not ours to show.

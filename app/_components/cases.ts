@@ -14,7 +14,7 @@ export const INDEX_CASES: IndexCase[] = [
   { slug: "dine-safe-passage", name: "Safe Passage", client: "Safe Passage NEMT", kind: "Branding & strategy", when: "2026", href: "#safe-passage" },
   { slug: "security-assessment-tool", name: "Security assessment", client: "An enterprise security organization", kind: "Product design", when: "EPAM", href: "#security-assessment" },
   { slug: "virtual-tryon-component-library", name: "Virtual try-on", client: "A global cosmetics company", kind: "Design systems", when: "EPAM", href: "#virtual-try-on" },
-  { slug: "asset-movement-delivery", name: "Asset movement", client: "A logistics organization", kind: "Service design", when: "EPAM", href: "#asset-movement" },
+  { slug: "asset-movement-delivery", name: "Asset movement", client: "A financial services company", kind: "UX/UI", when: "EPAM", href: "#asset-movement" },
   { slug: "branch-communication-vision", name: "Branch communication", client: "A financial services institution", kind: "Product vision", when: "EPAM", href: "#branch-communication" },
   { slug: "internal-content-hub", name: "Internal content hub", client: "An enterprise organization", kind: "Content strategy", when: "EPAM", href: "#content-hub" },
   { slug: "ux-showcase", name: "UX research arc", client: "A major cloud-data platform", kind: "UX research", when: "EPAM", href: "#ux-research" },

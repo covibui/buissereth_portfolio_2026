@@ -96,51 +96,65 @@
   outline-offset: 12px;
 }
 
-/* What we don't know */
+/* The pitch and the identity */
 
-.unknowns {
-  margin-top: var(--space-24);
+.road {
+  position: relative;
+  margin-top: var(--space-48);
+  padding-bottom: var(--space-40);
+  background: #e8e2d6;
+}
+
+.road svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+}
+
+.miles {
+  padding: var(--space-32) 2.2% 0;
+  font-size: clamp(72px, 10vw, 144px);
+  line-height: 0.95;
+}
+
+.road .start,
+.road .end {
+  position: absolute;
+  font-weight: 800;
+}
+
+.road .start {
+  left: 2.5%;
+  top: 48%;
+}
+
+.road .end {
+  right: 2.5%;
+  top: 29%;
+}
+
+.road ol {
+  display: grid;
+  grid-template-columns: 29.2fr 21.7fr 19.8fr 29.3fr;
+  margin-top: 12px;
   list-style: none;
 }
 
-.unknowns li {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 128px;
-  gap: var(--space-16);
-  padding-block: var(--space-16);
-  border-bottom: 1px solid var(--hairline);
+.road li {
+  max-width: 274px;
+  padding-right: var(--space-24);
 }
 
-.hot {
-  color: var(--accent);
+.road li:first-child {
+  grid-column: 2;
 }
-
-.state::before {
-  content: "";
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin-right: var(--space-8);
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-}
-
-.verify::before {
-  border-color: var(--accent);
-  background: var(--accent);
-}
-
-.fact::before {
-  background: var(--ink);
-}
-
-/* The pitch and the identity */
 
 .slides {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-24);
-  margin-top: var(--space-48);
+  margin-top: var(--space-24);
 }
 
 .slides img {
@@ -201,12 +215,94 @@
 }
 
 @media (max-width: 720px) {
-  .unknowns li {
-    grid-template-columns: 32px minmax(0, 1fr);
+  .road {
+    isolation: isolate;
+    padding: var(--space-24) var(--space-16);
   }
 
-  .state {
-    grid-column: 2;
+  .road svg {
+    display: none;
+  }
+
+  .miles {
+    padding: 0;
+    margin-bottom: var(--space-24);
+  }
+
+  .road .start,
+  .road .end {
+    position: relative;
+    inset: auto;
+    padding-left: 56px;
+  }
+
+  /* One straight road, with a stop at each end and a cross at each break. */
+  .road ol {
+    display: block;
+    margin: 0;
+    padding-block: var(--space-32);
+  }
+
+  .road li {
+    position: relative;
+    max-width: none;
+    padding: 0 0 var(--space-32) 56px;
+  }
+
+  .road li:last-child {
+    padding-bottom: 0;
+  }
+
+  .road li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 32px;
+    bottom: 0;
+    width: 28px;
+    background:
+      repeating-linear-gradient(#e8e2d6 0 14px, transparent 14px 26px) 50% 0 / 2px 100% no-repeat,
+      var(--ink);
+  }
+
+  .road li:last-child::before {
+    bottom: calc(-1 * var(--space-32));
+  }
+
+  .road li::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 2px;
+    width: 22px;
+    height: 22px;
+    background:
+      linear-gradient(45deg, transparent 43%, var(--accent) 43% 57%, transparent 57%),
+      linear-gradient(-45deg, transparent 43%, var(--accent) 43% 57%, transparent 57%);
+  }
+
+  .start::before,
+  .end::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -5px;
+    width: 28px;
+    height: 28px;
+    border: 9px solid var(--ink);
+    border-radius: 50%;
+    background: #e8e2d6;
+  }
+
+  .start::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    z-index: -1;
+    top: 9px;
+    width: 28px;
+    height: 35px;
+    background: var(--ink);
   }
 
   .slides {

@@ -1,12 +1,12 @@
-import HubScreen from "@/app/_components/HubScreen";
-import CaseDiagram, { diagramCaption } from "@/components/CaseDiagram";
 import Figure from "@/components/Figure";
 import type { CorporateCaseData } from ".";
+import { AssetTiles, BranchTiles, HubSearch, HubTiles, Routes, SecurityTiles, Study, TestResults, Threads, TryOnTiles, Wireframes } from "./Exhibits";
+import Shades from "./Shades";
+import { Screens } from "./Tiles";
 import styles from "./CorporateCase.module.css";
 
-/* The copy of cases 04 to 09, from the Figma page "Case studies". Client names
-   and client screens stay out. Screens that can't be published are described or
-   drawn again, and the captions say so. */
+/* The copy of cases 04 to 09, from the Figma page "Case studies". Real screens are
+   flattened exports with the client's name covered. Never add an uncovered one. */
 
 const SECURITY = "/images/work/security-assessment-tool";
 
@@ -29,14 +29,9 @@ function Crop({ file, size, from, width, ratio, alt }: { file: string; size: [nu
   );
 }
 
-const THREADS = [
-  { from: "Branch associate", initials: "BA", text: "My scanner isn’t detected. Who do I ask?" },
-  { from: "Home office", initials: "HO", text: "Send it to us from the hub. We answer in about 30 minutes." },
-  { from: "Home office", initials: "HO", text: "A stock split affects some of your clients. I added 34 tasks to your list." },
-  { from: "Branch associate", initials: "BA", text: "Found it in the hub. No call needed." },
-];
-
-const EPAM = "EPAM, 2021 to 2023";
+const WORK = "/images/work";
+const YEARS = "2021 to 2023";
+const EPAM = `EPAM, ${YEARS}`;
 
 export const CORPORATE_CASES: Record<string, CorporateCaseData> = {
   "security-assessment-tool": {
@@ -53,18 +48,20 @@ export const CORPORATE_CASES: Record<string, CorporateCaseData> = {
     lead: {
       caption: "Seven days to resolve an issue, the limit the team set, and the one red project that needs attention.",
       body: (
-        <Crop
-          file="insights-filters.webp"
-          size={[1364, 1651]}
-          from={[213, 812]}
-          width={1035}
-          ratio={0.64}
-          alt="The dashboard: a seven-day average resolution time, its threshold slider, a project heatmap with one red tile, and the trend chart"
-        />
+        <div className={styles.wide} role="region" aria-label="The dashboard, scrolls sideways on a phone" tabIndex={0}>
+          <Crop
+            file="insights-filters.webp"
+            size={[1364, 1651]}
+            from={[213, 812]}
+            width={1035}
+            ratio={0.64}
+            alt="The dashboard: a seven-day average resolution time, its threshold slider, a project heatmap with one red tile, and the trend chart"
+          />
+        </div>
       ),
     },
     problem: [
-      "New applications shipped faster than anyone could evaluate them. The team had no reliable way to answer the question that matters each morning: of everything we own, what is the most dangerous thing right now?",
+      "New applications shipped faster than anyone could evaluate them. The team needed to know: what is the most dangerous thing right now?",
       "So reviews were scheduled by instinct and by rotation. The team could spend two careful weeks on something low-stakes while an exposed application sat unassessed.",
     ],
     approach: [
@@ -72,6 +69,7 @@ export const CORPORATE_CASES: Record<string, CorporateCaseData> = {
       { claim: "Say when a review is needed", text: "It moves at-risk applications to the front of the line. It also tells the team when a healthy one can wait." },
       { claim: "Use one frame for every signal", text: "Resolution time, training hours and open issues all use the same layout. Learn to read one and you can read the rest." },
     ],
+    bento: <SecurityTiles />,
     detail: (
       <div className={styles.lenses}>
         <Figure caption="Issue resolution time. Amber, seven days.">
@@ -86,7 +84,7 @@ export const CORPORATE_CASES: Record<string, CorporateCaseData> = {
       </div>
     ),
     decisions: [
-      { choice: "The threshold belongs to the user", why: "Green, amber and red sit on a slider the organization sets. The tool makes the team say what bad means, then holds them to it." },
+      { choice: "The threshold belongs to the user", why: "Green, amber and red sit on a slider the organization sets. The tool establishes the acceptable ranges and the team sticks to that foundation." },
       { choice: "No number appears without a reference", why: "Each trend shows actual, average and recommended. A score of 8.1 means little alone. Next to a recommended 9.5, it’s an argument." },
       { choice: "The heatmap answers the morning question", why: "Sixteen project tiles, one of them red. You find the problem before you read a word." },
     ],
@@ -105,7 +103,7 @@ export const CORPORATE_CASES: Record<string, CorporateCaseData> = {
     ),
     outcome: [
       "We delivered a working prototype that lets a security team see its own exposure and point its time at what the data flags.",
-      "It was a proof of concept and wasn’t deployed while I was there, so there are no adoption figures to report.",
+      "It was a proof of concept and wasn’t deployed while I was on the project, so there are no adoption figures to report.",
     ],
     learned: [
       "I’d revisit the default thresholds. A slider only helps if the team has some basis for where to put it, and I treated that as a settings problem.",
@@ -123,9 +121,12 @@ export const CORPORATE_CASES: Record<string, CorporateCaseData> = {
       { name: "Role", value: "Experience Designer" },
       { name: "Scope", value: "Proof of concept" },
       { name: "Client", value: "A global cosmetics company" },
-      { name: "Platforms", value: "Mobile and desktop" },
+      { name: "Year", value: YEARS },
     ],
-    lead: { caption: diagramCaption("virtual-tryon-component-library") ?? "", body: <CaseDiagram slug="virtual-tryon-component-library" /> },
+    lead: {
+      caption: "Six skin tones and a before option. A painting stands in for the model here. The real screens are further down.",
+      body: <Shades src={`${WORK}/virtual-tryon-component-library/portrait.webp`} />,
+    },
     problem: [
       "Makeup is different for everybody, and color shows up differently on everybody. A swatch on a product page shows the shade. It doesn’t show the shade on you.",
       "The shopper has to guess, and the only way to check is to buy it first.",
@@ -135,11 +136,22 @@ export const CORPORATE_CASES: Record<string, CorporateCaseData> = {
       { claim: "Keep the face still", text: "Four shades sit on the same face at once. The only thing that changes is the color." },
       { claim: "Build one library", text: "The screens come from one component library that covers mobile and desktop." },
     ],
+    bento: <TryOnTiles />,
     decisions: [
       { choice: "A bare-face option comes first", why: "It gives every shade something to be compared against." },
       { choice: "Try-on sits beside add to bag", why: "A shopper can compare for as long as they want. Nothing about the try-on requires a purchase." },
       { choice: "Six tones in the model picker", why: "Color shows up differently on everybody, so one model can’t stand in for every shopper." },
     ],
+    closing: (
+      <Screens
+        caption="The mobile try-on, the model picker and the shade finder. The client’s name and product names are removed."
+        screens={[
+          { src: `${WORK}/virtual-tryon-component-library/mobile-try-on.webp`, alt: "Three phones: an empty grid of four faces waiting for a shade, one face with lips, eyes and face tabs, and the same face in four shades", width: 1344, height: 780, full: true },
+          { src: `${WORK}/virtual-tryon-component-library/choose-a-model.webp`, alt: "A product page with the model picker open: six models with different skin tones beside the shade list", width: 1320, height: 854, phone: 760 },
+          { src: `${WORK}/virtual-tryon-component-library/find-your-shade.webp`, alt: "The shade finder: a wall of portraits beside three tips for matching a foundation", width: 1320, height: 854, phone: 760 },
+        ]}
+      />
+    ),
     outcome: [
       "This was a proof of concept for one brand. It didn’t ship, so there are no sales or usage numbers to report.",
       "It shows how a shopper could compare shades on a face like theirs before paying for one.",
@@ -149,79 +161,82 @@ export const CORPORATE_CASES: Record<string, CorporateCaseData> = {
 
   "asset-movement-delivery": {
     number: "06",
-    meta: `Logistics, service design / ${EPAM}`,
-    title: ["Mapping how assets really move,", "then designing the delivery", "around it"],
-    intro: "The written delivery process and the one drivers and dispatch used no longer matched. I mapped how assets really moved, then redesigned the delivery around that.",
+    meta: `Financial services, UX/UI, wireframing / ${EPAM}`,
+    title: ["How assets", "really move"],
+    intro: "I worked on the overhaul of an internal system that financial advisors use to move assets.",
     facts: [
       { name: "Role", value: "Experience Designer" },
-      { name: "Scope", value: "Process mapping, delivery flow" },
-      { name: "Client", value: "A logistics organization" },
-      { name: "Users", value: "Drivers and dispatchers" },
+      { name: "Client", value: "A financial services company" },
+      { name: "Users", value: "Financial advisors" },
+      { name: "Year", value: YEARS },
     ],
-    lead: { caption: diagramCaption("asset-movement-delivery") ?? "", body: <CaseDiagram slug="asset-movement-delivery" /> },
+    lead: { caption: "The same journey before and after feedback. Drawn over a Hokusai print.", body: <Routes /> },
     problem: [
-      "The official process no longer matched what happened on the ground. Dispatchers and drivers had built their own workarounds to keep things moving, and the software wasn’t designed around any of them.",
+      "I joined for nine months, in the delivery phase, when the main design was already set. My job was to design everything for one type of asset transfer, including the small changes, the special use cases and every screen in that experience.",
     ],
     approach: [
-      { claim: "Map what people do", text: "I drew the flow as it was practiced, next to the documented one." },
-      { claim: "Trace each workaround", text: "Every workaround pointed back to a constraint that caused it. Those constraints became the brief." },
-      { claim: "Design the delivery around it", text: "The tool was designed to match the job people were already doing." },
+      { claim: "Work in sprints", text: "I talked with the project managers and designers in regular sprints." },
+      { claim: "Draw each change", text: "I wireframed the change, collected feedback and revised it." },
+      { claim: "Finish every screen", text: "I designed the special use cases and the remaining screens for the transfer." },
     ],
+    bento: <AssetTiles />,
     decisions: [
-      { choice: "Start from the practiced flow", why: "The documented process no longer described the job." },
-      { choice: "Look for the constraint", why: "A workaround is a symptom. What caused it is the thing to design for." },
-      { choice: "Share wireframes with everyone", why: "Designers, product managers and developers looked at the same drawings, so the intent reached the build." },
+      { choice: "Use wireframes as the shared reference", why: "Everyone gave feedback on the same wires." },
+      { choice: "Get feedback early", why: "The project managers have a specific idea we must illustrate." },
+      { choice: "Design the special use cases", why: "Some transfers don’t follow the usual steps, so they needed their own screens." },
     ],
-    outcome: ["The delivery experience now starts from how the work happens, which closes the gap between the documented process and the practiced one."],
+    closing: (
+      <Figure caption="An example of the wireframes, drawn for this page. It isn’t the client’s system.">
+        <Wireframes />
+      </Figure>
+    ),
+    outcome: ["I was a contractor working inside the client’s environment, so I no longer have access to the screens."],
+    learned: [
+      "The delivery phase was tedious at times, but it gave me a much better understanding of what it takes to bring a project to completion. I learned how much coordination, documentation, and follow-through goes into getting the work out of design and into practice.",
+    ],
     next: { title: "Branch communication", href: "/work/branch-communication-vision" },
   },
 
   "branch-communication-vision": {
     number: "07",
     meta: `Financial services, product vision / ${EPAM}`,
-    title: ["How a branch", "gets an answer from", "the home office"],
+    title: ["A support hub", "for branch associates"],
     intro: "Three scenarios for how branch associates and the home office reach each other, so getting help no longer depends on who picks up.",
     facts: [
       { name: "Role", value: "Experience Designer" },
       { name: "Scope", value: "Product vision" },
       { name: "Client", value: "A financial services institution" },
-      { name: "Users", value: "Branch associates and the home office" },
+      { name: "Year", value: YEARS },
     ],
-    lead: {
-      caption: "The three scenarios as messages. They are written for this figure.",
-      body: (
-        <div className={styles.threads}>
-          <img src="/images/deck/branch.webp" alt="" />
-          <ol>
-            {THREADS.map((message) => (
-              <li key={message.text}>
-                <span className="text-data" aria-hidden="true">
-                  {message.initials}
-                </span>
-                <div>
-                  <p className="text-data">{message.from}</p>
-                  <p className="text-body">{message.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ),
-    },
+    lead: { caption: "The three scenarios as comment threads. Messages are written for this figure.", body: <Threads /> },
     problem: [
-      "Getting help from the home office depended on who picked up. Leadership wanted to modernize how the branches and the home office talk, but everyone pictured that differently.",
+      "Getting help from the home office depended on who picked up. Leadership wanted to modernize how the branches and the home office talk, but modernization was a large leap.",
     ],
     approach: [
       { claim: "Find the answer alone", text: "An associate has a scanning problem and finds the fix in the hub." },
       { claim: "Ask from the same place", text: "A harder question goes to the home office from the hub, and the associate can see where it is." },
       { claim: "Tell every branch at once", text: "A stock split affects some clients. One notice reaches every branch with its tasks attached." },
     ],
+    bento: <BranchTiles />,
     decisions: [
-      { choice: "Show scenes instead of a strategy deck", why: "A picture of an ordinary day gives people something specific to argue with." },
-      { choice: "Cover three sizes of problem", why: "One person, one question to the home office, and the whole network. If one hub handles all three, it can be built." },
+      { choice: "Start from a specific problem", why: "Each scenario solves a specific problem, such as a scanner that isn’t detected." },
+      { choice: "Cover three sizes of problem", why: "An associate can fix the first one alone, the second needs the home office, and the third affects every branch." },
       { choice: "Attach the tasks to the notice", why: "A branch that reads the notice already knows what to do next." },
     ],
+    closing: (
+      <Screens
+        caption="The stock split notice with its 34 tasks, the options for asking the home office, and the hub beside a client’s account. The client’s name is removed."
+        screens={[
+          { src: `${WORK}/branch-communication-vision/stock-split-notice.webp`, alt: "A branch inbox with a stock split notice open and a button that adds its 34 tasks", width: 1872, height: 1158, full: true, phone: 1000 },
+          { src: `${WORK}/branch-communication-vision/help-options.webp`, alt: "Help options: request a callback, send a message, or call, each with an estimated wait", width: 1224, height: 978, phone: 860 },
+          { src: `${WORK}/branch-communication-vision/solution-hub.webp`, alt: "A client’s account page with the hub open beside it, showing payout options for an inherited IRA", width: 1224, height: 978, phone: 860 },
+        ]}
+      />
+    ),
     outcome: ["A product vision for one hub that carries questions up to the home office and notices down to the branches."],
+    learned: [
+      "I had great mentorship on this project, with the trust and freedom to take the lead on meaningful design decisions. I grew more confident in my ability to work through problems independently, evaluate solutions, and take ownership of the finer details. Having such a substantial role in shaping the design made this a project I was particularly proud of.",
+    ],
     next: { title: "Content hub", href: "/work/internal-content-hub" },
   },
 
@@ -234,31 +249,40 @@ export const CORPORATE_CASES: Record<string, CorporateCaseData> = {
       { name: "Role", value: "Experience Designer" },
       { name: "Scope", value: "Screens and final prototype" },
       { name: "Client", value: "An enterprise organization" },
-      { name: "Users", value: "Research teams and their leaders" },
+      { name: "Year", value: YEARS },
     ],
     lead: {
-      caption: "The hub, redrawn. Press Overview for what a leader sees and Search for what a researcher sees.",
-      body: (
-        <div className={styles.hub}>
-          <HubScreen />
-        </div>
-      ),
+      caption: "One search brings back four kinds of results. The counts are samples from the prototype, and the client’s name is removed.",
+      body: <HubSearch />,
     },
     problem: [
       "Independent research teams kept their work in different places, so other teams couldn’t find it.",
-      "The easy answer was to move everything into one new place. People don’t give up their tools because a memo asked them to.",
+      "The answer was a solution where research teams own their research and keep it. Other teams and executives can open it without running into issues with access, storage or other technical problems.",
     ],
     approach: [
       { claim: "Leave the files where they are", text: "The hub reads from the sources each team already uses." },
-      { claim: "Put one search on top", text: "Documents, projects, themes and vendors all come back from the same field." },
+      { claim: "Search across every team", text: "Documents, projects, themes and vendors all come back from the same field." },
       { claim: "Give two readers two views", text: "Leaders get the overview. Researchers can open the documents behind it." },
     ],
+    bento: <HubTiles />,
     decisions: [
-      { choice: "Connect the sources and leave them in place", why: "Nobody has to migrate before the hub is useful." },
+      { choice: "Connect the sources and leave them in place", why: "Research teams do not have to migrate before the hub is useful." },
       { choice: "One search for every file type", why: "Documents and videos come back together, wherever they’re stored." },
       { choice: "Separate the overview from the results", why: "The two readers want almost opposite things: one file, or the shape of everything." },
     ],
-    outcome: ["I designed the screens and built the final prototype."],
+    closing: (
+      <Screens
+        caption="The home page and the search results. The client’s name is removed."
+        screens={[
+          { src: `${WORK}/internal-content-hub/home-page.webp`, alt: "The full home page: search, news and events, a followed theme with its conversation, and trending themes", width: 762, height: 1098, share: 491, phone: 680 },
+          { src: `${WORK}/internal-content-hub/search-results.webp`, alt: "Results for customer service, grouped into documents, vendors and themes, with filters on the left", width: 1462, height: 1416, share: 731, phone: 900 },
+        ]}
+      />
+    ),
+    outcome: ["I designed the screens and built the final prototype in Axure."],
+    learned: [
+      "I volunteered to manage the prototype, though I had never used Axure, and I learned it within a week. Since the design kept changing, I had to adapt the prototype each time. Afterward, I made a decision tree to help the team choose the right prototyping tool for a project.",
+    ],
     next: { title: "UX research", href: "/work/ux-showcase" },
   },
 
@@ -271,24 +295,41 @@ export const CORPORATE_CASES: Record<string, CorporateCaseData> = {
       { name: "Role", value: "Experience Designer" },
       { name: "Scope", value: "Landing page and sign-up" },
       { name: "Team", value: "A small EPAM team" },
-      { name: "Client", value: "A major cloud-data platform" },
+      { name: "Year", value: YEARS },
     ],
-    lead: { caption: diagramCaption("ux-showcase") ?? "", body: <CaseDiagram slug="ux-showcase" /> },
+    lead: { caption: "The order of the study, from a review of the page to the second round of testing.", body: <Study /> },
     problem: [
-      "A cloud data service had a landing page and a sign-up that people who don’t write code also had to get through.",
-      "The page spoke the language of the developers who built it.",
+      "We wanted to win UX work with this client, so we wanted to impress them. We chose an experience where the “front door” was turning away some potential users.",
+      "That front door was the landing page and the sign-up. They were written for developers, and not everyone who needs the service is one.",
     ],
     approach: [
       { claim: "Check it against the heuristics", text: "We reviewed the landing page and sign-up against Nielsen’s ten principles." },
-      { claim: "Interview people and write personas", text: "We talked to people with different titles and backgrounds. Two personas came out of it." },
-      { claim: "Test it, fix it, test it again", text: "Two rounds of usability testing, with a prototype for each persona at the end." },
+      { claim: "Check the personas with people", text: "We talked to professionals with different titles and backgrounds to see if the personas were accurate." },
+      { claim: "Test it, fix it, test it again", text: "Small business owners tested the sign-up. We built two prototypes from that and tested them with the same people." },
     ],
+    bento: <TestResults />,
     decisions: [
       { choice: "Study the front door first", why: "A new user who trips on the sign-up never sees the service behind it." },
       { choice: "Use three methods", why: "When the review, the interviews and the tests point to the same problem, it’s a finding." },
       { choice: "Make two prototypes", why: "A small business owner and a large company needed different ways in." },
     ],
-    outcome: ["Two personas, and a prototype for each."],
-    next: { title: "VMC Aesthetics", href: "/work/vmc-aesthetics" },
+    closing: (
+      <Screens
+        caption="The sign-up question that customizes the page, the landing page layout, and the notes from both tests. The client’s name is removed, and the landing page is blurred for the same reason."
+        screens={[
+          { src: `${WORK}/ux-showcase/sign-up.webp`, alt: "Step three of the sign-up asks for the person’s main goal and opens a list of industries", width: 1224, height: 956, focus: [0.27, 0.46] },
+          { src: `${WORK}/ux-showcase/landing-blurred.webp`, alt: "The landing page layout, blurred", width: 612, height: 478 },
+          { src: `${WORK}/ux-showcase/first-test.webp`, alt: "Notes from the first test: five people, ten fields, and a problem marked in most of them", width: 1872, height: 743, full: true, phone: 1680 },
+          { src: `${WORK}/ux-showcase/second-test.webp`, alt: "Notes from the second test: the same five people, with almost every field marked as working", width: 1872, height: 653, full: true, phone: 1680 },
+        ]}
+      />
+    ),
+    outcome: [
+      "Two prototypes, one for a small business owner and one for a large company. The same people came back for the second round. Their feedback was positive, and they pointed out what could still be better.",
+    ],
+    learned: [
+      "This was a research-heavy project. The heuristic review gave us a list of issues, but the usability tests explained them. For example, people stopped at verification because nobody had told them why a free trial needed a credit card. Since the same people came back for the second test, we could compare their reactions at each step.",
+    ],
+    next: { title: "The cookbook", href: "/personal/del-buico-cookbook" },
   },
 };

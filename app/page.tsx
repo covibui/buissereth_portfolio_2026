@@ -409,7 +409,7 @@ export default async function HomePage() {
       <Slide id="asset-movement" label="Asset movement and branch communication" header="solid" className={styles.pair}>
         <Half>
           <At x={48} y={112} w={624}>
-            <p className={meta}>06 / A logistics organization</p>
+            <p className={meta}>06 / A financial services company</p>
           </At>
           <At x={48} y={144} w={624}>
             <h2 className={cx(headline, deck.run)} style={size(48, 40, 1.05)}>
@@ -419,13 +419,13 @@ export default async function HomePage() {
           </At>
           <At x={48} y={272} w={624} className={styles.copy}>
             <p className={deck.body}>
-              The written delivery process and the one drivers and dispatch used no longer matched. I mapped how assets really moved,
-              then redesigned the delivery around that.
+              I worked on the overhaul of an internal system that financial advisors use to move assets. I joined for nine months, in the
+              delivery phase, and designed everything for one type of asset transfer.
             </p>
             <ArrowLink href="/work/asset-movement-delivery">Read the case</ArrowLink>
           </At>
           <At x={720} y={64} w={720} h={452} className={cx(deck.bleed, styles.map)}>
-            <Painting src="route" alt="Japanese landscape print with two routes drawn over it: a straight documented one, and the longer one people actually took" />
+            <Painting src="route" alt="Japanese landscape print with two routes drawn over it: a straight first draft, and the longer one after feedback" />
             <svg viewBox="0 0 720 452" className={styles.routes} aria-hidden="true">
               {/* A dashed line can't draw itself, so a solid one uncovers it. */}
               <mask id="documented-pen" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="452">
@@ -438,10 +438,10 @@ export default async function HomePage() {
               ))}
             </svg>
             <span className={cx("text-data", styles.tag, deck.fade)} style={{ left: "29%", top: "60%", ...after(1200) }}>
-              Documented
+              First draft
             </span>
             <span className={cx("text-data", styles.tag, styles.tagAccent, deck.fade)} style={{ left: "72%", top: "71%", ...after(3600) }}>
-              Actual
+              After feedback
             </span>
           </At>
         </Half>

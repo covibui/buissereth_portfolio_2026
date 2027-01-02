@@ -11,7 +11,7 @@ const IMG = "/images/personal/mirror-study";
 const CHANGES = [
   ["They couldn’t find how to change a recipe.", "Every part of the cake has its own Change recipe button."],
   ["The bake log came up right after a long bake.", "It’s optional now. Each saved cake has a small link for adding notes."],
-  ["They didn’t know where to go next.", "Every step ends with a button that names the next one."],
+  ["They didn’t know where to go next.", "There were improvements made in the flow to guide the user."],
   ["New bakers may not own a springform pan or a mixer.", "The shopping list covers equipment too, and gives a stand-in for each tool."],
 ];
 

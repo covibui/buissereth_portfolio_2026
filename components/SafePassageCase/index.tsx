@@ -17,19 +17,54 @@ const PILLARS = [
   { name: "Compliance", text: "The route matched a past fraud case, so audits had to be part of the plan. That became the reason to pick this provider." },
 ];
 
-const UNKNOWNS = [
-  { line: "How the trips get billed", note: "Everything else depends on this answer.", state: "Verify" },
-  { line: "How many trips the treatment network sends", note: "No signed source yet.", state: "Assumption" },
-  { line: "How often the van has a rider on the way back", note: "An estimate until vans are on the road.", state: "Assumption" },
-  { line: "Medicaid transport enrollment is open again", note: "It reopened in December 2024.", state: "Fact" },
-  { line: "Who can hold the grant", note: "Tribes and tribal organizations only.", state: "Fact" },
-];
-
 const SLIDES = [
-  { file: "dsp-11-deck-02-problem.jpg", alt: "Slide 2: the distance between a treatment bed and the person who needs it" },
   { file: "dsp-12-deck-03-solution.jpg", alt: "Slide 3: a branded van in a canyon landscape over three commitments" },
   { file: "dsp-13-deck-04-competition.jpg", alt: "Slide 4: how people get moved today, next to what this service wins on" },
 ];
+
+/** Where the trip breaks down. `at` is the place on the road, as a share of its width. */
+const BREAKS = [
+  { at: 29.2, name: "No public transit", text: "There isn’t a public route along the 320 miles." },
+  { at: 50.9, name: "No ride home", text: "Many households on the Navajo Nation don’t have a vehicle." },
+  { at: 70.7, name: "A missed intake bed", text: "The facility isn’t paid for the slot, and the person is at risk of relapse." },
+];
+
+const ROAD = ["M60 120C190 60 250 200 372 200", "M412 196C520 170 540 66 664 84", "M704 94C800 132 800 262 930 262", "M970 256C1100 226 1110 120 1284 120"];
+
+/** The 320 miles. On a phone the road runs down the page instead. */
+function Road() {
+  return (
+    <div className={styles.road}>
+      <h3 className={cx("text-display", styles.miles)}>320 miles</h3>
+      <p className={cx("text-data", styles.start)}>Navajo Nation</p>
+      <svg viewBox="0 40 1344 300" aria-hidden="true">
+        {ROAD.map((d) => (
+          <g key={d}>
+            <path d={d} stroke="#1c1a17" strokeWidth="34" />
+            <path d={d} stroke="#e8e2d6" strokeWidth="2.5" strokeDasharray="18 14" />
+          </g>
+        ))}
+        <path d="M60 120h0M1284 120h0" stroke="#1c1a17" strokeWidth="52" strokeLinecap="round" />
+        <path d="M60 120h0M1284 120h0" stroke="#e8e2d6" strokeWidth="18" strokeLinecap="round" />
+        {([[392, 200], [684, 88], [950, 261]] as const).map(([x, y]) => (
+          <g key={x}>
+            <path d={`M${x - 11} ${y - 11}l22 22M${x + 11} ${y - 11}l-22 22`} stroke="#ea580c" strokeWidth="5" />
+            <path d={`M${x} ${y + 34}V340`} stroke="#1c1a17" />
+          </g>
+        ))}
+      </svg>
+      <ol>
+        {BREAKS.map((item) => (
+          <li key={item.name} style={{ "--at": `${item.at}%` } as CSSProperties}>
+            <h4 className="text-subhead">{item.name}</h4>
+            <p className="text-body">{item.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p className={cx("text-data", styles.end)}>Treatment in Phoenix</p>
+    </div>
+  );
+}
 
 const SWATCHES = [
   { name: "Canyon clay", hex: "#C2562F", share: 340, light: true },
@@ -140,38 +175,6 @@ export default function SafePassageCase() {
           </Row>
         </Band>
 
-        <Band>
-          <Row>
-            <Col at={1} span={6}>
-              <h2 className={quiet}>Ranked by how much the answer changes the model</h2>
-              <ol className={styles.unknowns}>
-                {UNKNOWNS.map((item, index) => (
-                  <li key={item.line}>
-                    <span className={cx(kit.statement, index === 0 && styles.hot)} aria-hidden="true">
-                      {index + 1}
-                    </span>
-                    <div>
-                      <h3 className={index === 0 ? kit.intro : "text-subhead"}>{item.line}</h3>
-                      <p className="text-body">{item.note}</p>
-                    </div>
-                    <p className={cx("text-subhead", styles.state, styles[item.state.toLowerCase()])}>{item.state}</p>
-                  </li>
-                ))}
-              </ol>
-            </Col>
-            <Col at={8} span={5}>
-              <Statement as="blockquote">
-                I’d rather hand a founder a document that admits what it doesn’t know yet than one that reads as finished and isn’t.
-              </Statement>
-              <p className={cx("text-body", styles.under)}>
-                Every line in the business model is marked as a fact, an assumption or something to verify. The open ones are ranked by how much the
-                answer would change the numbers. How the trips get billed is first.
-              </p>
-              <p className={cx(quiet, styles.under)}>Five lines from the business model. Partner and facility names removed.</p>
-            </Col>
-          </Row>
-        </Band>
-
         <img
           src={`${IMG}/dsp-10-deck-01-cover.jpg`}
           alt="Cover of the pitch deck: the words Pitch Deck in canyon clay over a black and white photograph"
@@ -189,12 +192,13 @@ export default function SafePassageCase() {
               <p className="text-body">The documents are where the argument was made. The deck is where it was delivered.</p>
             </Col>
           </Row>
-          <div className={styles.slides} role="region" aria-label="Three slides from the deck, scroll sideways on a phone" tabIndex={0}>
+          <Road />
+          <div className={styles.slides} role="region" aria-label="Two slides from the deck, scroll sideways on a phone" tabIndex={0}>
             {SLIDES.map((slide) => (
               <img key={slide.file} src={`${IMG}/${slide.file}`} alt={slide.alt} width={800} height={450} loading="lazy" />
             ))}
           </div>
-          <p className={cx(quiet, styles.note)}>Slides 1 to 4, shown as delivered under the retired name.</p>
+          <p className={cx(quiet, styles.note)}>Slides 1, 3 and 4, shown as delivered under the retired name. Slide 2 is redrawn as the map above.</p>
         </Band>
 
         <Band tone="stone" flush="bottom">

@@ -6,7 +6,7 @@ import { CORPORATE_CASES } from "./cases";
 import styles from "./CorporateCase.module.css";
 
 /* Cases 04 to 09 share one plain grid: opening, figure, problem, approach,
-   decisions, outcome. Only the content changes. */
+   tiles, decisions, screens, outcome. Only the content changes. */
 
 export interface CorporateCaseData {
   number: string;
@@ -17,9 +17,12 @@ export interface CorporateCaseData {
   lead: { body: ReactNode; caption: string };
   problem: string[];
   approach: { claim: string; text: string }[];
-  /** Extra pictures between the approach and the decisions. */
+  /** The drawn tiles after the approach. */
+  bento?: ReactNode;
+  /** Extra pictures between the tiles and the decisions. */
   detail?: ReactNode;
   decisions: { choice: string; why: string }[];
+  /** The screens, or what stands in for them. */
   closing?: ReactNode;
   outcome: string[];
   learned?: string[];
@@ -68,6 +71,7 @@ export default function CorporateCase({ slug }: { slug: string }) {
           </ol>
         </Section>
 
+        {entry.bento && <Band flush="top">{entry.bento}</Band>}
         {entry.detail && <Band flush="top">{entry.detail}</Band>}
 
         <Section title="Decisions">

@@ -1,10 +1,10 @@
 ---
-title: "Mapping how assets really move, then designing the delivery around it"
+title: "How assets really move"
 slug: "asset-movement-delivery"
-client: "A logistics organization"
+client: "A financial services company"
 year: "EPAM, 2021 to 2023"
-disciplines: ["Logistics", "Service Design"]
-summary: "The written delivery process and the one drivers and dispatch used no longer matched. I mapped how assets really moved, then redesigned the delivery around that."
+disciplines: ["Financial Services", "UX/UI"]
+summary: "The overhaul of an internal system that financial advisors use to move assets. Nine months in the delivery phase, designing everything for one type of transfer."
 order: 6
 featured: false
 ---

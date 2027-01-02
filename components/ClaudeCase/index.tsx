@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import cx from "classnames";
 import ArrowLink from "@/components/ArrowLink";
-import { Band, Col, Copy, NextCase, Opening, Row, Statement, kit } from "@/components/Case";
+import { Band, Col, Copy, Intro, NextCase, Opening, Row, Statement, kit } from "@/components/Case";
 import { Painting } from "@/components/Deck";
 import styles from "./ClaudeCase.module.css";
 
@@ -66,8 +66,10 @@ export default function ClaudeCase() {
         <Band title="Where I’m using it">
           <Row>
             <Col at={1} span={4}>
-              <p className={cx("text-display", styles.count)}>5</p>
-              <p className="text-body">documents for the Satisfactory planner, before any screens.</p>
+              <Copy>
+                <Intro>I use it for everything, especially grunt work.</Intro>
+                <p>I try not to rely on it too much, so I keep my skills sharp.</p>
+              </Copy>
             </Col>
             <Col at={6} span={7}>
               <ol className={styles.caught}>

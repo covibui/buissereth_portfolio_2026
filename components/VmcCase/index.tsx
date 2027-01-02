@@ -237,39 +237,6 @@ export default function VmcCase() {
           </Row>
         </Band>
 
-        <Band tone="tan">
-          <Row>
-            <Col at={1} span={6}>
-              <h2 className={cx("text-display", kit.title)}>Safe Zones</h2>
-              <Statement>The staff make their own posts.</Statement>
-              <dl className={cx("text-body", styles.reasons)}>
-                <div>
-                  <dt className={quiet}>What I did</dt>
-                  <dd>Each template marks where text and logos can go. On a story, the top 250 and bottom 350 pixels stay empty.</dd>
-                </div>
-                <div>
-                  <dt className={quiet}>Why</dt>
-                  <dd>
-                    Instagram puts its own buttons over those areas. With the zones marked, a post still looks right after the app crops it, and
-                    nobody has to wait for a designer.
-                  </dd>
-                </div>
-                <div>
-                  <dt className={quiet}>What it gave up</dt>
-                  <dd>Close to a third of each story can’t hold text, so headlines have to be short.</dd>
-                </div>
-              </dl>
-            </Col>
-            <Col at={8} span={4}>
-              <Figure
-                src={`${IMG}/story-template.webp`}
-                alt="Story template with the top 250 and bottom 350 pixels marked as safe zones, and the headline between them"
-                caption="The profile name covers the top band. The reply bar covers the bottom one."
-              />
-            </Col>
-          </Row>
-        </Band>
-
         <Band title="Write it Down">
           <Trio
             did="Written procedures for booking and billing, and policies for cancellations, refunds and unpaid balances."
@@ -317,7 +284,7 @@ export default function VmcCase() {
               </li>
             ))}
           </ul>
-          <p className={quiet}>One square is one recurring task. The front desk carries the most.</p>
+          <p className={quiet}>One square is one recurring task.</p>
           <div className={styles.after}>
             <Table
               label="Three smaller rules"

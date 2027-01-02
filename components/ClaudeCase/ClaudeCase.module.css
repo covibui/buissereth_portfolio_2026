@@ -38,12 +38,6 @@
   margin-top: var(--space-48);
 }
 
-.count {
-  font-size: clamp(144px, 21vw, 300px);
-  line-height: 0.85;
-  margin-bottom: var(--space-16);
-}
-
 .caught {
   display: grid;
   gap: var(--space-40);
